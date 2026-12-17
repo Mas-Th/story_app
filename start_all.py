@@ -114,7 +114,7 @@ def main() -> int:
         for server in servers:
             name = server["name"]
             log_path = LOG_DIR / f"{name}.log"
-            log_file = log_path.open("w", encoding="utf-8")
+            log_file = log_path.open("a", encoding="utf-8")
             log_files.append(log_file)
             try:
                 process = subprocess.Popen(
@@ -142,16 +142,17 @@ def main() -> int:
             print(f"Đã khởi động {name} (PID {process.pid}); log: logs/{name}.log")
 
         print("Đang chạy tất cả server. Nhấn Ctrl+C để dừng cả nhóm.", flush=True)
-        while True:
-            for name, process in processes:
-                return_code = process.poll()
-                if return_code is not None:
-                    print(
-                        f"\nServer {name} đã dừng (mã {return_code}); đang dừng các server còn lại.",
-                        flush=True,
-                    )
-                    return 1 if return_code else 0
+        running = dict(processes)
+        failed = False
+        while running:
+            for name, process in list(running.items()):
+                code = process.poll()
+                if code is not None:
+                    print(f"Server {name} đã dừng (mã {code}).", flush=True)
+                    failed |= code != 0
+                    del running[name]
             time.sleep(0.25)
+        return int(failed)
     except KeyboardInterrupt:
         print("\nĐang dừng các server...", flush=True)
         return 0

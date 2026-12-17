@@ -10,7 +10,7 @@ bash run-local.sh
 Open <http://127.0.0.1:5678>. If that port is already in use, run it on 5679:
 
 ```bash
-N8N_PORT=5679 bash run-local.sh
+N8N_PORT=5680 bash run-local.sh
 ```
 
 The launcher binds n8n to loopback, stores its database and encryption settings
@@ -27,3 +27,6 @@ to the public internet without authentication and an HTTPS reverse proxy.
 
 Export workflows intended for source control to `workflows/` after reviewing
 them for credentials or personal data.
+
+The local task broker uses 127.0.0.1:5679. SQLite uses two read connections.
+Node access to environment variables and bare Git repositories is disabled by default.

@@ -23,7 +23,7 @@
     "typescript": "5.9.3"
   },
   "scripts": {
-    "dev": "node ./node_modules/@remotion/cli/remotion-cli.js studio",
+    "dev": "node --require ./studio-local.cjs ./node_modules/@remotion/cli/remotion-cli.js studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"
