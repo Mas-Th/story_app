@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "mien-suong",
+  "voice_id": "Anh Khôi",
+  "scenes": [
+    {"id":"01", "title":"Miền sương", "text":"Sương sớm tan dần trên đỉnh núi.", "motion":"push"},
+    {"id":"02", "title":"Quỹ đạo", "text":"Một vòng sáng hiện ra.", "motion":"still", "three":true}
+  ]
+}

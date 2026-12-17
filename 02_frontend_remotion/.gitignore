@@ -2,3 +2,5 @@ node_modules/
 .remotion/
 build/
 output/
+/public/asset/*
+!/public/asset/.gitkeep

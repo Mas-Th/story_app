@@ -12,3 +12,4 @@ Config.setStudioPort(3000);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
+Config.setChromiumOpenGlRenderer("swangle");

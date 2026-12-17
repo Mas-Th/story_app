@@ -1,0 +1,115 @@
+{
+  "$defs": {
+    "Motion": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "maximum": 2,
+          "minimum": 1,
+          "title": "From",
+          "type": "number"
+        },
+        "to": {
+          "maximum": 2,
+          "minimum": 1,
+          "title": "To",
+          "type": "number"
+        },
+        "pan": {
+          "maximum": 25,
+          "minimum": -25,
+          "title": "Pan",
+          "type": "number"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "pan"
+      ],
+      "title": "Motion",
+      "type": "object"
+    },
+    "Shot": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "caption": {
+          "title": "Caption",
+          "type": "string"
+        },
+        "frames": {
+          "exclusiveMinimum": 0,
+          "title": "Frames",
+          "type": "integer"
+        },
+        "motion": {
+          "$ref": "#/$defs/Motion"
+        },
+        "image": {
+          "anyOf": [
+            {
+              "pattern": "^asset/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+\\.jpg$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Image"
+        },
+        "audio": {
+          "pattern": "^asset/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+\\.wav$",
+          "title": "Audio",
+          "type": "string"
+        },
+        "three": {
+          "title": "Three",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "caption",
+        "frames",
+        "motion",
+        "image",
+        "audio",
+        "three"
+      ],
+      "title": "Shot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/Shot"
+      },
+      "minItems": 1,
+      "title": "Scenes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "scenes"
+  ],
+  "title": "Timeline",
+  "type": "object"
+}

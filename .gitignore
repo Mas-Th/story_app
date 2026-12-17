@@ -9,3 +9,7 @@ __pycache__/
 backups/
 *.wav
 *.mp4
+
+04_*/briefs/*.json
+04_*/inbox/*
+!04_*/inbox/.gitkeep

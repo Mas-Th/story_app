@@ -4,3 +4,5 @@ vieneu==3.7.1
 
 tokenizers==0.22.2
 huggingface-hub==1.33.0
+Pillow==13.0.0
+httpx==0.29.0

@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import hashlib
+import json
+import wave
+from importlib.metadata import version
 from pathlib import Path
 from threading import Lock
-from uuid import uuid4
 
 from app.core.settings import settings
 from app.services.contracts import (
@@ -55,15 +58,32 @@ class VieneuTtsEngine:
             )
 
         settings.tts_output_dir.mkdir(parents=True, exist_ok=True)
-        audio_id = uuid4().hex
-        output_path = settings.tts_output_dir / f"{audio_id}.wav"
-        try:
-            # Serialize CPU inference so concurrent requests do not overcommit RAM.
-            with self._inference_lock:
-                audio = model.infer(text, voice=voice_id)
-                model.save(audio, str(output_path))
-        except Exception as exc:
-            output_path.unlink(missing_ok=True)
-            raise TTSUnavailableError(f"Speech generation failed: {exc}") from exc
+        key = json.dumps([self.name, version("vieneu"), voice_id, text]).encode()
+        audio_id = hashlib.sha256(key).hexdigest()
+        path = settings.tts_output_dir / f"{audio_id}.wav"
+        temp = path.with_suffix(".partial.wav")
+        with self._inference_lock:
+            if not valid_wav(path):
+                try:
+                    model.save(model.infer(text, voice=voice_id), str(temp))
+                    if not valid_wav(temp):
+                        raise TTSUnavailableError("Invalid WAV")
+                    temp.replace(path)
+                except OSError:
+                    raise
+                except Exception as exc:
+                    raise TTSUnavailableError("Speech generation failed") from exc
+                finally:
+                    temp.unlink(missing_ok=True)
+        return AudioResult(audio_id, voice_id or "default", path)
 
-        return AudioResult(audio_id, voice_id or "default", output_path)
+
+def valid_wav(path: Path) -> bool:
+    try:
+        with wave.open(str(path)) as wav:
+            frames = wav.getnframes()
+            size = frames * wav.getnchannels() * wav.getsampwidth()
+            data = wav.readframes(frames)
+            return wav.getframerate() == 48000 and len(data) == size and any(data)
+    except (FileNotFoundError, wave.Error, EOFError):
+        return False

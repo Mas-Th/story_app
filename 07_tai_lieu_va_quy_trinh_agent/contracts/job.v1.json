@@ -1,0 +1,113 @@
+{
+  "$defs": {
+    "Scene": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 42,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "image": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]+\\.(png|jpg|jpeg|webp)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Image"
+        },
+        "brief": {
+          "default": "",
+          "maxLength": 600,
+          "title": "Brief",
+          "type": "string"
+        },
+        "three": {
+          "default": false,
+          "title": "Three",
+          "type": "boolean"
+        },
+        "motion": {
+          "default": "push",
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+          "title": "Motion",
+          "type": "string"
+        },
+        "pause_ms": {
+          "default": 300,
+          "maximum": 5000,
+          "minimum": 0,
+          "title": "Pause Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "text"
+      ],
+      "title": "Scene",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "id": {
+      "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "voice_id": {
+      "anyOf": [
+        {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Voice Id"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/Scene"
+      },
+      "maxItems": 300,
+      "minItems": 1,
+      "title": "Scenes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "scenes"
+  ],
+  "title": "Job",
+  "type": "object"
+}

@@ -1,0 +1,7 @@
+{
+  "still": {"from": 1, "to": 1, "pan": 0},
+  "push": {"from": 1, "to": 1.14, "pan": 0},
+  "pull": {"from": 1.14, "to": 1, "pan": 0},
+  "left": {"from": 1.14, "to": 1.14, "pan": -6},
+  "right": {"from": 1.14, "to": 1.14, "pan": 6}
+}

@@ -2,7 +2,6 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -22,7 +21,9 @@ def load_settings() -> Settings:
         output_dir = PROJECT_ROOT / output_dir
 
     return Settings(
-        cors_origins=tuple(origin.strip() for origin in origins.split(",") if origin.strip()),
+        cors_origins=tuple(
+            origin.strip() for origin in origins.split(",") if origin.strip()
+        ),
         tts_output_dir=output_dir,
     )
 

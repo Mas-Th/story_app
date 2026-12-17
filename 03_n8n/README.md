@@ -30,3 +30,9 @@ them for credentials or personal data.
 
 The local task broker uses 127.0.0.1:5679. SQLite uses two read connections.
 Node access to environment variables and bare Git repositories is disabled by default.
+
+## Dựng video local
+
+Mẫu [local-render.json](workflows/local-render.json) chạy thủ công. Import từ file vào phiên n8n local nếu cần. Không ghi đè WF1_Write hoặc WF2_Image. Node Execute Command gọi đúng một lệnh cố định trên máy đã cài dự án. Nếu node này bị tắt, dùng CLI ở README gốc. Không ghép dữ liệu từ webhook, tiêu đề hay lời thoại vào lệnh shell. Khi đổi job, sửa đường dẫn cố định sau khi kiểm tra file.
+
+Mã thoát 0 và dòng cuối stdout là đường dẫn MP4. Khi lỗi, xem output/<job>/state.json ở 02. Chỉ một pipeline chạy mỗi lúc. Không bật tự thử lại trong n8n vì 01 và 07 đã xử lý lỗi tạm thời.

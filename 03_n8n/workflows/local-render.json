@@ -1,0 +1,28 @@
+{
+  "name": "Local · Render demo v1",
+  "active": false,
+  "settings": {"executionOrder": "v1"},
+  "nodes": [
+    {
+      "id": "6ad6cbb5-4648-4128-99d7-293ed44929b6",
+      "name": "Manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "78547bfe-c0cf-4f84-bafa-cfd7dfbc7fb6",
+      "name": "Render locally",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [260, 0],
+      "parameters": {
+        "command": "cd /home/thieu/youtube && ./produce.sh 07_tai_lieu_va_quy_trinh_agent/examples/demo.json"
+      }
+    }
+  ],
+  "connections": {
+    "Manual": {"main": [[{"node": "Render locally", "type": "main", "index": 0}]]}
+  }
+}

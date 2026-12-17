@@ -1,25 +1,27 @@
-import { CalculateMetadataFunction, Composition } from "remotion";
+import { Composition } from "remotion";
+import { Timeline } from "./remotion/10_RENDER_ENGINE";
+import { demo, duration, format } from "./remotion/01_VIDEO_CONFIG";
 
-type Props = {};
+export const MyComposition = () => (
+  <Composition
+    id="MyComp"
+    component={Timeline}
+    {...format}
+    defaultProps={demo}
+    durationInFrames={duration(demo)}
+    calculateMetadata={({ props }) => ({ durationInFrames: duration(props) })}
+  />
+);
 
-const calculateMetadata: CalculateMetadataFunction<Props> = () => {
-  return {};
-};
-
-export const MyComposition = () => {
-  return (
-    <Composition
-      id="MyComp"
-      component={MyComponent}
-      durationInFrames={60}
-      fps={30}
-      width={1280}
-      height={720}
-      calculateMetadata={calculateMetadata}
-    />
-  );
-};
-
-export const MyComponent: React.FC<Props> = () => {
-  return null;
-};
+import { Artwork } from "./remotion/04_ELEMENT_ENGINE";
+export const Plate = ({ three, phase }: { three: boolean; phase: number }) => (
+  <div
+    style={{
+      width: format.width,
+      height: format.height,
+      background: "#071727",
+    }}
+  >
+    <Artwork scene={{ ...demo.scenes[0], three }} t={phase} />
+  </div>
+);

@@ -1,47 +1,46 @@
-# YouTube video project
+# YouTube local · Từ lời dẫn đến MP4
 
-```text
-youtube/
-├── 01_backend_tts/        FastAPI + VieNeu local speech API
-├── 02_frontend_remotion/  Remotion composition and rendering
-└── 03_n8n/                n8n workflows and local automation
-```
-
-## Start all servers
-
-From a terminal, run one command:
+Chạy tại `~/youtube`. Một job JSON mô tả các cảnh theo thứ tự. Lệnh dưới đây dùng lại server TTS hiện có hoặc mở một API tạm khi cần âm thanh mới. Không cần mở Studio hoặc n8n để xuất video.
 
 ```bash
 cd ~/youtube
-./start-all.sh
+./produce.sh 07_tai_lieu_va_quy_trinh_agent/examples/demo.json
 ```
 
-The servers run together in that terminal. Their log lines are prefixed with
-the server name and also saved separately under `logs/`. Press `Ctrl+C` to stop
-all of them. Edit `servers.json` to add, remove, or disable a server.
-Studio uses studio-local.cjs to bind to 127.0.0.1. Verify the listening address with ss after upgrading Remotion.
+Kết quả mẫu nằm trong `02_frontend_remotion/output/mien-suong/`. Chỉ dùng `final.mp4` khi `state.json` ghi `done` cho đúng phiên bản job. Thêm `--prepare-only` để dừng sau khi chuẩn bị ảnh, giọng và timeline.
 
-- Backend API: <http://127.0.0.1:8000/docs>
-- Remotion Studio: <http://localhost:3000>
-- n8n: <http://127.0.0.1:5678>
+```mermaid
+flowchart TD
+    A[Job v1 từ CLI hoặc n8n] --> B[07 Kiểm tra và khóa]
+    B --> C[04 Brief và ảnh nguồn]
+    C --> D[05 Kiểm tra và chuẩn hóa ảnh]
+    D --> E[01 Giọng đọc tuần tự]
+    E --> F[07 Timeline v1]
+    G[06 Chuyển động] --> F
+    F --> H[02 Remotion 2D hoặc Three.js]
+    H --> I[ffprobe xác nhận MP4]
+    I --> J[final.mp4]
+    B -.-> K[state.json]
+    D -.-> K
+    E -.-> K
+    I -.-> K
+    K -. chạy lại cùng job .-> B
+```
 
-The backend API is versioned at `/api/v1`, documented by OpenAPI, and bound to
-`127.0.0.1:8000`. Remotion should read the backend contract from
-`01_backend_tts/README.md`; generated WAVs are returned by the API and also
-stored under `01_backend_tts/outputs/`.
+| Thành phần | Trách nhiệm |
+|---|---|
+| [01 Backend](01_backend_tts/README.md) | API, hàng đợi, giọng và lỗi |
+| [02 Remotion](02_frontend_remotion/README.md) | 10 mô-đun dựng phim, 2D và 3D |
+| [03 n8n](03_n8n/README.md) | Workflow mẫu chạy cùng CLI |
+| [04 Tài nguyên](04_kiem_soat_tai_nguyen_va_xay_dung_hinh_anh/README.md) | Nhận ảnh, tạo ảnh nền, lập brief |
+| [05 Chuyển đổi](05_chuyen_doi_hinh_anh_va_kiem_tra/README.md) | Chuẩn hóa, kiểm tra ảnh |
+| [06 Chuyển động](06_thu_vien_chuyen_dong/README.md) | Preset camera |
+| [07 Điều phối](07_tai_lieu_va_quy_trinh_agent/README.md) | Hợp đồng, khôi phục, bàn giao |
+| [AGENTS.md](AGENTS.md) | Điểm bắt đầu cho agent |
 
-The on-device VieNeu-TTS v3 Turbo model is selected for its built-in Vietnamese
-voices, bilingual Vietnamese/English support, CPU/ONNX runtime, and Apache-2.0
-commercial-use terms for preset voices and generated audio. The Python SDK is
-pinned to keep the API and voice roster stable.
+## Vận hành
 
-n8n setup and its loopback-only launcher are documented in `03_n8n/README.md`.
-
-## Verification
-
-Run `01_backend_tts/.venv/bin/python 01_backend_tts/smoke_test.py` with the API running.
-This creates two WAVs in the backend outputs directory and checks two invalid requests.
-Health reports tokenizer compatibility and model loading. Use the smoke test to verify synthesis.
-Run `npm run lint` in 02_frontend_remotion to check TypeScript and ESLint.
-Logs append across launches. A stopped service leaves its peers running.
-If started as a transient user unit, stop it with `systemctl --user stop youtube-local` before launching manually.
+- `./verify.sh` kiểm tra thư viện, API giả lập, phục hồi, schema, ESLint và TypeScript. `./verify.sh --render` chạy thêm job mẫu, có sử dụng cache.
+- `./start-all.sh` mở [TTS](http://127.0.0.1:8000/docs), [Studio](http://127.0.0.1:3000) và [n8n](http://127.0.0.1:5678). Dừng bằng Ctrl+C ở terminal đó. Không khởi động thêm khi CLI đang dùng API tạm. Kiểm tra log riêng trong `logs/` nếu dịch vụ dừng.
+- Cài mới trên Linux với Python 3.12, Node 22.13+, npm, ffmpeg và ffprobe. Tạo venv bằng `python3 -m venv 01_backend_tts/.venv` rồi chạy `01_backend_tts/.venv/bin/python -m pip install -r 01_backend_tts/requirements.txt`. Trong 02 chạy `npm ci` và `npx remotion browser ensure`. n8n CLI chỉ cần khi dùng 03 hoặc chạy cả nhóm. Lần đầu cần mạng để tải trình duyệt và model.
+- Chỉ lưu mã, hợp đồng và mẫu không chứa bí mật vào Git. Dữ liệu n8n, WAV, ảnh nguồn, timeline và output cần được sao lưu riêng theo nhu cầu.
