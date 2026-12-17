@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import signal
@@ -105,6 +106,17 @@ def stop_servers(processes: list[tuple[str, subprocess.Popen[str]]]) -> None:
 def main() -> int:
     servers = read_server_config()
     LOG_DIR.mkdir(parents=True, exist_ok=True)
+    with (LOG_DIR / ".launcher.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("Dự án đã có phiên chạy. Không mở thêm máy chủ.")
+            print("Xem nhật ký trong logs/. Nếu chạy nền, dùng systemctl --user status youtube-local")
+            return 0
+        return run_servers(servers)
+
+
+def run_servers(servers: list[dict[str, Any]]) -> int:
     env = node_path_environment()
     processes: list[tuple[str, subprocess.Popen[str]]] = []
     log_threads: list[threading.Thread] = []
@@ -141,7 +153,7 @@ def main() -> int:
             log_threads.append(thread)
             print(f"Đã khởi động {name} (PID {process.pid}); log: logs/{name}.log")
 
-        print("Đang chạy tất cả server. Nhấn Ctrl+C để dừng cả nhóm.", flush=True)
+        print("Đã gửi lệnh khởi động. Nhấn Ctrl+C để dừng cả nhóm.", flush=True)
         running = dict(processes)
         failed = False
         while running:
