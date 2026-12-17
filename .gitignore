@@ -1,0 +1,11 @@
+logs/
+__pycache__/
+*.py[cod]
+
+.venv-old/
+.env
+.env.*
+!.env.example
+backups/
+*.wav
+*.mp4

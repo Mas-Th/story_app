@@ -1,0 +1,1 @@
+"""YouTube project FastAPI backend."""

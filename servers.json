@@ -1,0 +1,22 @@
+{
+  "servers": [
+    {
+      "name": "01_backend_tts",
+      "cwd": "01_backend_tts",
+      "command": ["./run-local.sh"],
+      "enabled": true
+    },
+    {
+      "name": "02_frontend_remotion",
+      "cwd": "02_frontend_remotion",
+      "command": ["npm", "run", "dev", "--", "--no-open", "--ipv4"],
+      "enabled": true
+    },
+    {
+      "name": "03_n8n",
+      "cwd": "03_n8n",
+      "command": ["./run-local.sh"],
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+"""Concrete speech-engine adapters."""
