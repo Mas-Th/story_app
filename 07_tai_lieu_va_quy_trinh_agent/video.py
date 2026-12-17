@@ -1,43 +1,120 @@
 import json
+import os
+import re
+import signal
 import subprocess
 from pathlib import Path
 
 FRONT = Path(__file__).resolve().parents[1] / "02_frontend_remotion"
 
 
-def render(props, path, frames):
-    cmd = [
-        "node",
-        "node_modules/@remotion/cli/remotion-cli.js",
-        "render",
-        "src/index.ts",
-        "MyComp",
-        str(path),
-        "--props=" + str(props),
-        "--concurrency=1",
-        "--gl=swangle",
-        "--codec=h264",
-        "--audio-codec=aac",
-        "--overwrite",
-    ]
-    log = props.with_name("render.log")
-    with log.open("ab") as out:
-        result = subprocess.run(
-            cmd, check=False, cwd=FRONT, stdout=out, stderr=subprocess.STDOUT
+def execute(cmd, log, cwd=FRONT, frames=0):
+    """Isolate the process group so a cancelled render cannot advance the pipeline."""
+    print(f"Nhật ký: {log}", flush=True)
+    with log.open("a") as out:
+        proc = subprocess.Popen(
+            cmd,
+            cwd=cwd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            start_new_session=True,
+            text=True,
+            errors="replace",
         )
-    if result.returncode:
-        raise RuntimeError(f"Remotion failed. See {log}")
-    probe = subprocess.check_output(
-        ["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(path)]
+        try:
+            last = -1
+            for line in proc.stdout:
+                out.write(line)
+                out.flush()
+                m = re.search(r"(Rendered|Encoded)\s+(\d+)/(\d+)", line)
+                if m:
+                    pct = int(m[2]) * 100 // max(1, int(m[3]))
+                elif frames and line.startswith("frame="):
+                    pct = int(line.split("=")[1]) * 100 // frames
+                else:
+                    continue
+                if pct > last:
+                    eta = (
+                        line.split("time remaining:")[-1].strip()
+                        if "time remaining:" in line
+                        else ""
+                    )
+                    print(
+                        f"  {pct}%" + (f" · còn khoảng {eta}" if eta else ""),
+                        flush=True,
+                    )
+                    last = pct
+            code = proc.wait()
+            if code:
+                raise RuntimeError(f"Lệnh kết thúc mã {code}. Xem {log}")
+        except BaseException:
+            if proc.poll() is None:
+                for sig in (signal.SIGTERM, signal.SIGKILL):
+                    try:
+                        os.killpg(proc.pid, sig)
+                    except ProcessLookupError:
+                        break
+                    try:
+                        proc.wait(timeout=4)
+                        break
+                    except subprocess.TimeoutExpired:
+                        continue
+            raise
+        finally:
+            proc.stdout.close()
+
+
+def render(props, path, log, film=False):
+    entry, comp = (
+        ("films/NguyetLau.tsx", "NguyetLau") if film else ("src/index.ts", "MyComp")
     )
-    streams = {s["codec_type"]: s for s in json.loads(probe)["streams"]}
-    v = streams["video"]
+    flags = (
+        ["--concurrency=5", "--muted", "--crf=17", "--jpeg-quality=96"]
+        if film
+        else ["--concurrency=1", "--audio-codec=aac"]
+    )
+    execute(
+        [
+            "node",
+            "node_modules/@remotion/cli/remotion-cli.js",
+            "render",
+            entry,
+            comp,
+            str(path),
+            "--props=" + str(props),
+            "--gl=swangle",
+            "--codec=h264",
+            "--overwrite",
+            *flags,
+        ],
+        log,
+    )
+
+
+def check(path, frames, muted=False):
+    streams = json.loads(
+        subprocess.check_output(
+            ["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(path)]
+        )
+    )["streams"]
+    v = next(s for s in streams if s["codec_type"] == "video")
     if (
         v["width"],
         v["height"],
         v["codec_name"],
         int(v["nb_frames"]),
         v["r_frame_rate"],
-        streams["audio"]["codec_name"],
-    ) != (1280, 720, "h264", frames, "30/1", "aac"):
-        raise ValueError("MP4 does not meet timeline contract")
+    ) != (1280, 720, "h264", frames, "30/1"):
+        raise ValueError("Sai định dạng hoặc thiếu khung hình")
+    if not muted:
+        audio = next((s for s in streams if s["codec_type"] == "audio"), {})
+        if (
+            audio.get("codec_name") != "aac"
+            or abs(float(audio["duration"]) - frames / 30) > 0.15
+        ):
+            raise ValueError("Thiếu AAC hoặc thời lượng âm thanh không khớp")
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-xerror", "-i", str(path), "-f", "null", "-"],
+        check=True,
+    )
+    return dict(frames=frames, duration=frames / 30)

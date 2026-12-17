@@ -39,3 +39,9 @@ flowchart LR
 - `public/asset/<id>/` chứa JPG và WAV dùng trong Studio. Không đặt thông tin nhạy cảm tại đây. `output/<id>/` chứa file dựng và checkpoint. Mỗi id có một bản kết quả hiện hành.
 - 1280 × 720, 30 fps. Frame của mỗi cảnh tính từ 0. Chuyển động 3D dùng thời gian theo frame, không dùng đồng hồ, useFrame hoặc số ngẫu nhiên. CLI dùng swangle trên CPU, concurrency 1. Cảnh 2D không tạo WebGL context. Phụ đề chia đều theo thời gian, chưa căn từng từ.
 - `studio-local.cjs` giới hạn Studio trên loopback bằng API nội bộ của Remotion 4.0.550. Khi nâng cấp cần kiểm tra cổng thực tế, phiên bản @remotion/three và kết xuất thử cảnh 3D.
+
+## Phát hành MP4
+
+Mỗi id sở hữu `versions/v001.mp4`, `versions/v001.json`, các số tăng dần, và bản sao độc lập `final.mp4`. Chỉ dùng CLI chung để cập nhật bản hiện hành. [Quy tắc phiên bản](../07_tai_lieu_va_quy_trinh_agent/README.md#phiên-bản).
+
+Riêng `films/NguyetLau.tsx` dùng 5 luồng Remotion, 5.400 frame và âm thanh do 12 phối riêng. Lệnh `npm run lint` kiểm tra TypeScript cả thư mục films. Preview MyComp trong Studio là bố cục chung, không thay thế bản dựng riêng của Nguyệt Lâu.

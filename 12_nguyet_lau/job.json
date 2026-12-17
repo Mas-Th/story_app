@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "id": "nguyet-lau",
+  "voice_id": "Anh Khôi",
+  "scenes": [
+    {
+      "id": "01",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Đêm Lâm Kiêu trở về kinh thành, cả nghìn ngọn đèn được thả xuống hồ. Chỉ có một con thuyền đi ngược dòng, tối đen như mực.",
+      "brief": "NL04",
+      "motion": "push",
+      "image": "NL04.png"
+    },
+    {
+      "id": "02",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Trên lầu cao, vị tướng trẻ vừa tháo thanh kiếm bên hông, đã thấy ba mỹ nhân vây quanh mình. Cả sảnh tiệc bỗng im phăng phắc.",
+      "brief": "NL00",
+      "motion": "left",
+      "image": "NL00.png"
+    },
+    {
+      "id": "03",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Người ta đồn, ai khiến ba vị chủ nhân của Nguyệt Lâu cùng nâng chén, người ấy có thể xin bất cứ điều gì.",
+      "brief": "NL00",
+      "motion": "pull",
+      "image": "NL00.png"
+    },
+    {
+      "id": "04",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Hồng Y phe phẩy quạt, nghiêng sát vào tai chàng. Tướng quân, đêm nay, chàng muốn gì ở ba chị em ta?",
+      "brief": "NL01",
+      "motion": "right",
+      "image": "NL01.png"
+    },
+    {
+      "id": "05",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Lâm Kiêu cúi xuống, cười rất khẽ. Ta muốn biết, tại sao ba con én trên quạt nàng đều đang bay về hướng bắc.",
+      "brief": "NL01",
+      "motion": "push",
+      "image": "NL01.png"
+    },
+    {
+      "id": "06",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Nụ cười của Hồng Y khựng lại. Nàng gấp quạt, gõ ba tiếng vào giáp vai chàng. Cuối cùng cũng có người nhìn đúng chỗ.",
+      "brief": "NL01",
+      "motion": "left",
+      "image": "NL01.png"
+    },
+    {
+      "id": "07",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Bên lan can, nàng áo xanh ôm đàn tì bà. Ánh trăng rơi trên bờ vai trần, theo từng nhịp tay mà lay động.",
+      "brief": "NL02",
+      "motion": "pull",
+      "image": "NL02.png"
+    },
+    {
+      "id": "08",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Nàng tên Thanh Trúc. Năm xưa, chính tiếng đàn của nàng đã dẫn đường cho đoàn quân của Lâm Kiêu vượt qua một thung lũng đầy sương.",
+      "brief": "NL02",
+      "motion": "right",
+      "image": "NL02.png"
+    },
+    {
+      "id": "09",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Khúc nhạc đêm nay vẫn thế. Chỉ khác, đến đoạn qua cầu, nàng cố tình bỏ mất một nhịp. Chàng chợt hiểu. Cầu đã bị cắt.",
+      "brief": "NL02",
+      "motion": "push",
+      "image": "NL02.png"
+    },
+    {
+      "id": "10",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Bạch Nguyệt kéo chàng ra tận cuối bến. Dải lụa trắng bay qua mắt chàng, rồi vén lên, để lộ chiếc thuyền không đèn.",
+      "brief": "NL03",
+      "motion": "left",
+      "image": "NL03.png"
+    },
+    {
+      "id": "11",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Trên thuyền có mười hai người thợ làm đèn. Họ bị nhốt dưới khoang. Qua khỏi chân cầu phía bắc, con thuyền sẽ lao thẳng xuống thác.",
+      "brief": "NL03",
+      "motion": "pull",
+      "image": "NL03.png"
+    },
+    {
+      "id": "12",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Vì sao các nàng lại chọn ta? Bạch Nguyệt nhướng mày. Vì cả kinh thành này, chỉ mình chàng dám phá hỏng tiệc mừng công của chính mình.",
+      "brief": "NL03",
+      "motion": "right",
+      "image": "NL03.png"
+    },
+    {
+      "id": "13",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Lâm Kiêu bật cười. Chàng giật lấy cây cung treo bên cột, bước lên lan can. Tấm áo choàng đen tung lên trong gió.",
+      "brief": "NL05",
+      "motion": "push",
+      "image": "NL05.png"
+    },
+    {
+      "id": "14",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Hồng Y tháo dải lụa đỏ ở thắt lưng, buộc nó vào đuôi tên. Nàng ghé sát vai chàng. Lần này, đừng có bắn trượt đấy.",
+      "brief": "NL05",
+      "motion": "left",
+      "image": "NL05.png"
+    },
+    {
+      "id": "15",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Thanh Trúc gảy một tiếng đàn thật cao. Trên mặt hồ, hàng trăm người chèo thuyền đồng loạt ngẩng đầu.",
+      "brief": "NL02",
+      "motion": "pull",
+      "image": "NL02.png"
+    },
+    {
+      "id": "16",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Dây cung bật mạnh. Một vệt đỏ rạch ngang trời đêm, cắm phập vào cột buồm của chiếc thuyền tối đen.",
+      "brief": "NL05",
+      "motion": "right",
+      "image": "NL05.png"
+    },
+    {
+      "id": "17",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Giữa nghìn ánh đèn, ai cũng nhìn thấy dải lụa ấy. Những chiếc thuyền nhỏ lập tức quay mũi, lao về phía lá cờ đỏ.",
+      "brief": "NL06",
+      "motion": "push",
+      "image": "NL06.png"
+    },
+    {
+      "id": "18",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Bạch Nguyệt đã đứng ở đầu chiếc thuyền nhanh nhất. Nàng tung dây. Lâm Kiêu đón lấy, quấn một vòng quanh trụ đá bên bờ.",
+      "brief": "NL06",
+      "motion": "left",
+      "image": "NL06.png"
+    },
+    {
+      "id": "19",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Sợi dây căng lên. Gót giày chàng trượt dài trên đá ướt. Rồi thêm một bàn tay nắm lấy dây. Thêm một bàn tay nữa.",
+      "brief": "NL06",
+      "motion": "pull",
+      "image": "NL06.png"
+    },
+    {
+      "id": "20",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Khi tiếng chuông canh ba ngân lên, chiếc thuyền dừng lại ngay mép thác. Từ dưới khoang, mười hai người lần lượt bước ra, bình an.",
+      "brief": "NL04",
+      "motion": "right",
+      "image": "NL04.png"
+    },
+    {
+      "id": "21",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Gần sáng, Lâm Kiêu mới được uống chén rượu đầu tiên. Ba mỹ nhân lại vây quanh chàng, lần này chẳng ai còn giấu điều gì sau quạt.",
+      "brief": "NL07",
+      "motion": "push",
+      "image": "NL07.png"
+    },
+    {
+      "id": "22",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Hồng Y chống cằm nhìn chàng. Lời hứa vẫn còn hiệu lực. Vàng bạc, binh thư, hay một nụ hôn? Chàng cứ chọn đi.",
+      "brief": "NL07",
+      "motion": "left",
+      "image": "NL07.png"
+    },
+    {
+      "id": "23",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Chàng ngắm ba gương mặt đang chờ đợi, rồi nghiêm trang đáp. Cho ta xin một bát mì nóng. Từ trưa đến giờ, ta chưa được ăn.",
+      "brief": "NL07",
+      "motion": "pull",
+      "image": "NL07.png"
+    },
+    {
+      "id": "24",
+      "title": "Một đêm ở Nguyệt Lâu",
+      "text": "Tiếng cười vang khắp Nguyệt Lâu. Và suốt nhiều năm về sau, mỗi lần tướng quân trở lại, trên bàn luôn có bốn bát mì, đặt sát bên nhau.",
+      "brief": "NL08",
+      "motion": "right",
+      "image": "NL08.png"
+    }
+  ]
+}

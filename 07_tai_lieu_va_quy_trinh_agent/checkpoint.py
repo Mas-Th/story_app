@@ -1,5 +1,6 @@
 import hashlib
 import json
+import tempfile
 from pathlib import Path
 
 
@@ -27,19 +28,22 @@ class Checkpoint:
     def mark(self, status, step, error=None):
         self.data.update(status=status, current=step, error=error)
         write(self.path, self.data)
-        print(status, step, flush=True)
+        if not step.startswith("validate/"):
+            print(status, step, flush=True)
 
     def produce(self, name, inputs, path, action):
         key = hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
         old = self.steps.get(name, {})
         if old.get("key") == key and path.is_file() and old["sha256"] == digest(path):
-            print("reuse", name, flush=True)
+            if name in ("picture", "mix"):
+                print("Dùng lại", name, flush=True)
             return old["sha256"]
         self.mark("running", name)
-        temp = path.with_suffix(".partial" + path.suffix)
-        action(temp)
-        checksum = digest(temp)
-        temp.replace(path)
+        with tempfile.TemporaryDirectory(dir=path.parent, prefix=".step-") as work:
+            temp = Path(work) / path.name
+            action(temp)
+            checksum = digest(temp)
+            temp.replace(path)
         self.steps[name] = {"key": key, "sha256": checksum}
         write(self.path, self.data)
         return checksum

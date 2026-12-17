@@ -44,3 +44,17 @@ flowchart TD
 - `./start-all.sh` mở [TTS](http://127.0.0.1:8000/docs), [Studio](http://127.0.0.1:3000) và [n8n](http://127.0.0.1:5678). Dừng bằng Ctrl+C ở terminal đó. Không khởi động thêm khi CLI đang dùng API tạm. Kiểm tra log riêng trong `logs/` nếu dịch vụ dừng.
 - Cài mới trên Linux với Python 3.12, Node 22.13+, npm, ffmpeg và ffprobe. Tạo venv bằng `python3 -m venv 01_backend_tts/.venv` rồi chạy `01_backend_tts/.venv/bin/python -m pip install -r 01_backend_tts/requirements.txt`. Trong 02 chạy `npm ci` và `npx remotion browser ensure`. n8n CLI chỉ cần khi dùng 03 hoặc chạy cả nhóm. Lần đầu cần mạng để tải trình duyệt và model.
 - Chỉ lưu mã, hợp đồng và mẫu không chứa bí mật vào Git. Dữ liệu n8n, WAV, ảnh nguồn, timeline và output cần được sao lưu riêng theo nhu cầu.
+
+## Quản lý bản dựng
+
+```bash
+bash 12_nguyet_lau/build.sh
+./versions.sh nguyet-lau
+./versions.sh nguyet-lau --restore v001
+```
+
+Lệnh đầu dựng hoặc dùng lại bản trùng nội dung. Lệnh thứ hai liệt kê phiên bản và kiểm tra SHA-256. Lệnh cuối chủ động đổi final.mp4 sang bản đã chọn. Dùng id khác thay cho nguyet-lau với dự án khác. [Chi tiết và phục hồi](07_tai_lieu_va_quy_trinh_agent/README.md#phiên-bản).
+
+Mỗi video nằm trong `02_frontend_remotion/output/<id>/`. Video hiện hành là final.mp4. Lịch sử ở versions/, nhật ký ở logs/. Không có tác vụ tự xóa phiên bản. Các bản này nằm cùng ổ đĩa, hãy sao lưu riêng khi cần giữ lâu dài.
+
+Trên Linux Mint mở System Monitor bằng `gnome-system-monitor`. Dùng `top` để xem tiến trình và `df -h .` để xem dung lượng trống. Khi dựng phim, tiến độ xuất hiện tại terminal.
