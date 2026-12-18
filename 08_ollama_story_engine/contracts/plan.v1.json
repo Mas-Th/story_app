@@ -1,0 +1,99 @@
+{
+  "$defs": {
+    "Person": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 45,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "role_and_goal": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Role And Goal",
+          "type": "string"
+        },
+        "relationship": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Relationship",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "role_and_goal",
+        "relationship"
+      ],
+      "title": "Person",
+      "type": "object"
+    },
+    "World": {
+      "additionalProperties": false,
+      "properties": {
+        "place_time": {
+          "maxLength": 220,
+          "minLength": 1,
+          "title": "Place Time",
+          "type": "string"
+        },
+        "constraints": {
+          "maxLength": 280,
+          "minLength": 1,
+          "title": "Constraints",
+          "type": "string"
+        }
+      },
+      "required": [
+        "place_time",
+        "constraints"
+      ],
+      "title": "World",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "world": {
+      "$ref": "#/$defs/World"
+    },
+    "characters": {
+      "items": {
+        "$ref": "#/$defs/Person"
+      },
+      "maxItems": 4,
+      "minItems": 1,
+      "title": "Characters",
+      "type": "array"
+    },
+    "opening": {
+      "maxLength": 220,
+      "minLength": 1,
+      "title": "Opening",
+      "type": "string"
+    },
+    "turning_point": {
+      "maxLength": 240,
+      "minLength": 1,
+      "title": "Turning Point",
+      "type": "string"
+    },
+    "ending": {
+      "maxLength": 260,
+      "minLength": 1,
+      "title": "Ending",
+      "type": "string"
+    }
+  },
+  "required": [
+    "world",
+    "characters",
+    "opening",
+    "turning_point",
+    "ending"
+  ],
+  "title": "Plan",
+  "type": "object"
+}

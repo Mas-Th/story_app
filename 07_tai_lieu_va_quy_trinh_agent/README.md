@@ -4,7 +4,7 @@
 
 1. Sao chép [demo.json](examples/demo.json) sang một file riêng. Dùng [Job v1](contracts/job.v1.json) làm chuẩn. Mỗi video có một id ổn định, mỗi cảnh có id duy nhất. Trình tự mảng là trình tự phát. Không dùng chung id cho hai dự án.
 2. Chọn voice_id từ API 01 hoặc bỏ qua. Mỗi cảnh gồm title tối đa 42 ký tự, text 1–500 ký tự. Chia đoạn dài tại dấu câu. Tùy chọn image, brief, three, motion và pause_ms từ 0 đến 5000. Không đặt đồng thời image và three=true.
-3. Chạy từ gốc bằng `./produce.sh <job.json> --prepare-only` nếu muốn duyệt trước. Nếu muốn chạy trọn vòng, bỏ cờ này. CLI tự mở TTS tạm ở 127.0.0.1:8000 khi cần và chỉ dừng tiến trình nó mở. Nên dùng API đang chạy nếu đã cấu hình .env riêng vì API tạm thừa hưởng môi trường shell.
+3. Chạy từ gốc bằng `./produce.sh <job.json> --prepare-only` nếu muốn duyệt trước. Nếu muốn chạy trọn vòng, bỏ cờ này. CLI tự mở TTS tạm ở 127.0.0.1 từ cổng 8000 đến 8003 khi cần và chỉ dừng tiến trình nó mở. Nên dùng API đang chạy nếu đã cấu hình .env riêng vì API tạm thừa hưởng môi trường shell.
 4. Kiểm tra `02_frontend_remotion/output/<id>/state.json`. Sau khi done, mở final.mp4 nghe thử giọng, xem ảnh cắt và chữ. Chưa có bước đăng YouTube.
 
 ```mermaid
@@ -91,6 +91,52 @@ Bên bờ, một chiếc thuyền vừa cập bến.
 ### Tài nguyên và khôi phục
 
 - 07/batch.py lưu hàng đợi trong 02_frontend_remotion/output/.queue/queue.sqlite bằng SQLite WAL. Giữ riêng tư vì có lời dẫn. Một id chỉ được chờ hoặc xử lý một lần. Mỗi lô có thư mục nhật ký riêng. 07/worker.py chạy công việc từng bước và sử dụng lại pipeline chung.
-- Các video trong cùng bước chạy đồng thời. Bước tiếp theo chờ bước trước kết thúc. Giới hạn dựa trên số luồng CPU và RAM còn khả dụng. Tối đa 4 tiến trình chuẩn hóa ảnh của các job khác nhau, 2 luồng công việc gửi yêu cầu âm thanh, 2 video dựng cùng lúc. Một engine TTS nhận tuần tự. Giới hạn số tiến trình không phải hạn mức bộ nhớ cứng.
-- Khóa .pipeline.lock điều phối mỗi đợt công việc. .bundle.lock chỉ khóa lúc Remotion đóng gói để tránh tranh chấp bộ nhớ đệm. Mỗi render chung tối đa 2 luồng Remotion, Nguyệt Lâu 5. Phim 12 ghép phụ đề và âm thanh với H.264 VAAPI trên Intel. Khi không khả dụng hoặc bản mã hóa không qua kiểm tra, chuyển sang libx264. Không ép dựng lại bản đã xác nhận chỉ vì thay bộ mã hóa.
+- Các video trong cùng bước chạy đồng thời. Bước tiếp theo chờ bước trước kết thúc. Giới hạn dựa trên số luồng CPU và RAM còn khả dụng. Trên máy 16 luồng với ít nhất 20 GiB RAM khả dụng, mặc định tối đa 6 job ảnh, 4 máy chủ TTS và 4 video dựng đồng thời. Các bước chạy ở thời điểm khác nhau. Giới hạn số tiến trình không phải hạn mức bộ nhớ cứng.
+- Khóa .pipeline.lock điều phối mỗi đợt công việc. .bundle.lock chỉ khóa lúc Remotion đóng gói để tránh tranh chấp bộ nhớ đệm. Chia tối đa 8 tab Remotion cho các video đang dựng trong lô. Phim 12 ghép phụ đề và âm thanh với H.264 VAAPI trên Intel. Khi không khả dụng hoặc bản mã hóa không qua kiểm tra, chuyển sang libx264. Không ép dựng lại bản đã xác nhận chỉ vì thay bộ mã hóa.
 - Nếu bị ngắt giữa chừng, không xóa cơ sở dữ liệu hoặc tệp khóa. Chờ worker cũ thoát, kiểm tra status rồi resume. Job đã hoàn tất một bước không làm lại bước đó. Các tệp đầu vào cần giữ ổn định đến cuối lô. Có lỗi trong một job thì job khác vẫn chạy. Xem kết quả ở output/<id>/final.mp4 và current.json.
+
+### Phim có thời lượng cố định
+
+Xem mẫu `13_loi_hen_moc_lan/job.json`. Với phim dùng Remotion mặc định, đặt `target_seconds` theo giây nguyên từ 1 đến 3600. Sau khi có giọng đọc và khoảng nghỉ, hệ thống chia đều số khung hình dư vào cuối từng cảnh ở 30 fps. Nếu lời dài quá, rút ngắn kịch bản theo thông báo rồi gửi lại. Bỏ trường này để giữ thời lượng tự nhiên.
+
+Đặt `soundtrack` thành `"rain"` để trộn tiếng mưa và nhạc nền sau khi dựng, trước khi xuất bản cục bộ. Bỏ trường này nếu chỉ cần giọng đọc.
+
+Đặt MocLan01.png đến MocLan04.png trong inbox của 04, chạy `./queue.sh add 13_loi_hen_moc_lan/job.json` rồi chạy WF1_Write một lần. WF1 gọi WF2_Image. Theo dõi bằng `./queue.sh status`, kiểm tra phiên bản bằng `./versions.sh loi-hen-moc-lan`. Khi bị ngắt, xem hướng dẫn khôi phục trong AGENTS.md ở thư mục gốc.
+
+
+### Nhiều bộ và nhiều chương
+
+Mỗi chương dùng id riêng như a-001, a-002, b-001. Với TXT, id là tên tệp bỏ đuôi. Với JSON, dùng trường id. Gom các bộ vào cùng một lần nhận lô. Ví dụ khi đã có bốn thư mục kịch bản, chạy từ gốc dự án
+
+```bash
+./queue.sh add A/ B/ C/ D/
+./queue.sh run
+```
+
+Có thể chạy WF1_Write thay cho dòng thứ hai. Kiểm tra bằng `./queue.sh status`. Job thêm sau khi nhận lô chờ lượt sau. Giữ một bộ điều phối cho mỗi lô. Khi thêm nhiều thư mục cùng lệnh, hệ thống tự xếp xen kẽ A-01, B-01, C-01, D-01, A-02… theo tên tệp trong từng thư mục. Hàng đợi bỏ qua bản trùng khớp đang chờ.
+
+- capacity.py tính ngân sách từ số luồng CPU được cấp và RAM khả dụng, chừa khoảng 4 GiB khi lập kế hoạch. Tối đa một máy chủ TTS trên 4 luồng và 4 GiB, một tab dựng trên 2 luồng và 2 GiB. Khi thiếu tài nguyên vẫn chạy tối thiểu một tác vụ. Không tự dừng tiến trình đã chạy.
+- Ví dụ 1 video nhận 8 tab, 2 video mỗi video 4 tab, 4 video mỗi video 2 tab. Phân bổ cố định theo nhóm tại đầu bước, không thu hồi tab giữa chừng. Một chương có nhiều cảnh gửi song song qua các máy chủ riêng và ghép lại theo thứ tự kịch bản. Mỗi máy chủ suy luận tuần tự. TTS chỉ mở trên loopback, kiểm tra dịch vụ trước khi dùng, đóng các tiến trình do lô tự mở. Giữ cổng 8000–8003 cho TTS. Khóa ghi WAV dùng chung giữa các tiến trình.
+- Giảm tải khi cần bằng `YT_TTS_SERVERS=2 YT_RENDER_TABS=4 ./queue.sh run`. Đặt biến trước khi khởi động n8n nếu dùng WF1. Dùng số nguyên dương. Các giá trị là trần cho cả bước. Theo dõi CPU và RAM bằng `top` và `free -h`. Xem nhật ký trong 02_frontend_remotion/output/<id>/logs.
+
+### Chờ, nhận kết quả và tiếp quản khi gián đoạn
+
+```text
+job JSON/TXT → SQLite (seq, SHA-256) → mã lô → bước → worker
+                                  ↑                    ↓
+                         ghi trạng thái ← kiểm tra biên nhận
+                                                ↓
+                              tệp tạm → đồng bộ đĩa → đổi tên
+```
+
+Mỗi công việc có số seq. Dùng bộ ba mã lô, seq và bước để đối chiếu. SQLite lưu nội dung kịch bản khi nhận và dùng WAL với synchronous FULL. Hình ảnh là tệp tham chiếu, được kiểm SHA từ bước brief. Giữ nguyên inbox, mã nguồn và cấu hình đến hết lô. Sao lưu dữ liệu và ảnh gốc riêng. Không xóa .queue, versions, tệp khóa hay biên nhận khi còn lô chờ.
+
+- Chạy `./queue.sh status` để lấy mã lô. Dùng `./queue.sh inspect MA_LO` để đọc JSON đầy đủ. jobs chứa tình trạng từng chương. steps chứa lần thử gần nhất, thời điểm UTC và chi tiết. running là lần khởi chạy gần nhất, không chứng minh tiến trình còn sống. Đối chiếu với logs và state.json của video. backoff là chờ thử lại. ack là bước có biên nhận. next cho biết vị trí bộ điều phối. Chỉ status bằng done mới xác nhận toàn bộ thành công.
+- Worker ghi biên nhận JSON trong output/.queue/MA_LO sau khi xử lý. Bộ điều phối xác minh mã lô, seq, bước và SHA trước khi chuyển trạng thái. Nếu mất phản hồi, gọi lại bước đã qua trả tình trạng hiện tại. Nếu bị ngắt trước khi có biên nhận, bước đó có thể chạy lại và dùng tệp hợp lệ đã lưu. Không có cam kết chỉ tính toán một lần.
+- TTS đợi tối đa 300 giây mỗi lần chờ I/O. Thử tối đa 4 lần với lỗi mạng, dữ liệu thiếu hoặc sai, HTTP 408, 429, 500, 502, 503, 504. Tôn trọng Retry-After dạng giây tới 120 giây hoặc chờ 1, 2, 4 giây. Kiểm mã âm thanh, WAV 48 kHz và SHA khi server cung cấp. Khi khởi động lô, chia việc lại trên các máy TTS sẵn sàng. Nếu tất cả vắng mặt sau 3 lượt, đưa job vào waiting.
+- Worker trả 75, mất biên nhận sau mã thoát 0 hoặc bị kết thúc bởi một số tín hiệu sẽ được thử lại tối đa 3 lượt tính cả lần đầu, cách 2 rồi 4 giây. Job khác được nhận lượt trong lúc chờ. Hết lượt, chương chờ riêng và chương còn lại đi tiếp. Lỗi dữ liệu cần xử lý riêng. Các bước cùng lô vẫn có điểm đồng bộ. Khóa sản xuất đợi đến khi được trả, có thể Ctrl+C để ngừng chờ.
+- Khi khôi phục, chạy `./queue.sh resume MA_LO` sau khi kiểm tra nguyên nhân. Lệnh khôi phục cả waiting trong lô và bỏ qua chương đã xong. Nếu failed, dùng `./queue.sh retry SO_SEQ` rồi `./queue.sh run` khi có thể dùng lại nội dung cũ. Nếu kịch bản sai, thêm tệp đã sửa bằng add. Nếu không ghi được SQLite hoặc hết đĩa, khắc phục trước khi resume. Không tự kích hoạt lịch.
+
+### Nhận chương từ 08
+
+`./story.sh check TEN_BO` đối chiếu bản chốt với Job v1 của 07, `./story.sh enqueue TEN_BO` nạp hàng đợi. Chỉ dùng thư mục jobs của bộ nếu cần thêm thủ công. Thư mục gốc của bộ còn chứa đề cương và thống kê ngoài hợp đồng video.

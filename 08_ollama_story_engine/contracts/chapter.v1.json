@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "Passage": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 1400,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "visual": {
+          "maxLength": 260,
+          "minLength": 1,
+          "title": "Visual",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "visual"
+      ],
+      "title": "Passage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "maxLength": 42,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/Passage"
+      },
+      "maxItems": 6,
+      "minItems": 2,
+      "title": "Scenes",
+      "type": "array"
+    },
+    "summary": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Summary",
+      "type": "string"
+    },
+    "unresolved": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Unresolved",
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "scenes",
+    "summary",
+    "unresolved"
+  ],
+  "title": "Chapter",
+  "type": "object"
+}

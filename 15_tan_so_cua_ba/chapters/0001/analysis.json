@@ -1,0 +1,19 @@
+{
+  "before": {
+    "words": 112,
+    "missing": [
+      "tiếng rè"
+    ],
+    "forbidden": [],
+    "repeated": 0
+  },
+  "flags": [],
+  "after": {
+    "words": 109,
+    "missing": [],
+    "forbidden": [],
+    "repeated": 0
+  },
+  "notes": "Giữ ảo giác nghe tên An, bỏ lời xác nhận ba đã gọi quá sớm. Cho Bình có lý do giữ đèn và đưa vết thương vào hành động.",
+  "head": "79b595a910ab9174af3c5a1d9acf395c0c6ed73b352f3821c01130aac85b5aca"
+}

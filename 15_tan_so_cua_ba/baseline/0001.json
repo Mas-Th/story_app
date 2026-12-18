@@ -1,0 +1,19 @@
+{
+  "title": "Tần số của ba",
+  "scenes": [
+    {
+      "text": "Gió bão đập mạnh vào mái lợp trạm radio, An cắm ắc quy vào máy thu, ánh đèn pin lấp ló trong bóng tối. Bình đang bó bột tay trái, tay kia cầm bút chì ghi chú. An lẩm bẩm: 'Ba ơi, con đang tìm anh, con đang tìm anh...'.",
+      "visual": "Bầu trời tối sầm, gió thổi xuyên qua mái lợp. An ngồi bên máy thu, tay run nhẹ, Bình ngồi bên cạnh, tay bó bột vươn ra, ánh đèn pin lấp ló trên mặt nước."
+    },
+    {
+      "text": "Máy thu bắt đầu rít lên, tiếng ồn nền lấn át. An vội vã điều chỉnh tần số, giọng khẽ: 'Bình ơi, có tiếng gì không?'. Bình nhíu mày, lắc đầu: 'Không, chỉ có tiếng sóng'. An thở dài, tay vẫn không ngừng thao tác trên máy thu.",
+      "visual": "Máy thu phát ra tiếng rít, An cúi đầu điều chỉnh tần số, Bình ngồi im lặng, ánh đèn pin phản chiếu lên mặt nước xô bể."
+    },
+    {
+      "text": "Đột nhiên, một tín hiệu yếu ớt vọng ra, tiếng nói chập chờn: '...trạm...mất...điện...'. An giật mình, giọng run: 'Bình ơi, có ai đó đang gọi...'. Bình vội vàng tắt loa, tiếng rè trong máy thu vẫn còn vang vọng, như lời nhắc nhở rằng họ chưa tìm thấy ba.",
+      "visual": "Loa phát ra tiếng rè, An và Bình nhìn nhau, ánh đèn pin sáng lên trong bóng tối, hình ảnh của hai người hiện rõ trên mặt nước."
+    }
+  ],
+  "summary": "Trạm mất điện, An và Bình cố gắng bắt tín hiệu. Họ nghe thấy một giọng nói yếu ớt, dường như là ba, nhưng tín hiệu bị ngắt. Họ chưa tìm thấy ba.",
+  "unresolved": "Tín hiệu đó có phải là ba không?"
+}

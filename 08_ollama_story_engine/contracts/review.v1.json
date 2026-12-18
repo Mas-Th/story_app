@@ -1,0 +1,26 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "issues": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 4,
+      "title": "Issues",
+      "type": "array"
+    },
+    "verdict": {
+      "maxLength": 240,
+      "minLength": 1,
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "required": [
+    "issues",
+    "verdict"
+  ],
+  "title": "Review",
+  "type": "object"
+}

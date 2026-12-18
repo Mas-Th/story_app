@@ -1,0 +1,39 @@
+{
+  "target_seconds": null,
+  "soundtrack": null,
+  "version": 1,
+  "id": "ben-khong-ten-0002",
+  "voice_id": null,
+  "scenes": [
+    {
+      "id": "001",
+      "title": "Chuyến đò lúc ba giờ",
+      "text": "Lâm lật tấm vé. Đò đang ở giữa sông. Mặt sau ghi: 'Đã trả bằng một đường kim'. Chú Tư nhìn ra bến, giọng trầm: 'Năm ngoái, chú đưa vợ đi sinh khuya. Má Lâm không lấy tiền đò, chỉ cho chú mượn áo mưa con'. Lâm nghẹn lời, lòng thầm biết má đã mất.",
+      "image": null,
+      "brief": "Một chiếc đò nhỏ lướt qua mặt nước trong sương sớm. Lâm nắm chặt tấm vé, ánh mắt chìm trong ký ức.",
+      "three": false,
+      "motion": "push",
+      "pause_ms": 300
+    },
+    {
+      "id": "002",
+      "title": "Chuyến đò lúc ba giờ",
+      "text": "Chú Tư xưng chú, gọi Lâm là con. Lâm đáp: 'Con gọi chú là chú'. Chú khẽ thở dài: 'Chú đi làm xa mới về. Không ngờ má đã mất...'. Lâm cúi đầu, lòng đau xé. Chú rút ra miếng vá, nói: 'Chú thêu tên con vào đây, để nhắc nhớ'.",
+      "image": null,
+      "brief": "Ánh sáng lờ mờ chiếu lên miếng vá hình cá xanh, chữ 'Lâm' được thêu tinh tế phía trong.",
+      "three": false,
+      "motion": "push",
+      "pause_ms": 300
+    },
+    {
+      "id": "003",
+      "title": "Chuyến đò lúc ba giờ",
+      "text": "Đò cập bến. Lâm cẩn thận vá áo lại, đặt miếng vá vào túi. Chú Tư bước xuống, gật đầu. Lâm không nói gì, chỉ nhìn theo bóng chú khuất dần trong sương. Tay nắm chặt tấm vé, lòng thầm cảm ơn má, như lời hứa đã được hoàn tất.",
+      "image": null,
+      "brief": "Sương sớm tan dần, ánh nắng lấp ló sau những hàng cây ven bến. Lâm đứng yên, tay nắm chặt tấm vé như nắm chặt một lời hứa.",
+      "three": false,
+      "motion": "push",
+      "pause_ms": 300
+    }
+  ]
+}

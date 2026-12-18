@@ -8,7 +8,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from checkpoint import digest, write
+from checkpoint import commit, digest, write
 
 
 def fingerprint(data):
@@ -21,7 +21,7 @@ def atomic_copy(source, dest, checksum):
         shutil.copyfile(source, staged)
         if digest(staged) != checksum:
             raise ValueError("Bản sao không khớp SHA-256")
-        staged.replace(dest)
+        commit(staged, dest)
 
 
 class Releases:

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import fcntl
 import hashlib
+import os
 import json
 import wave
 from importlib.metadata import version
@@ -61,8 +63,12 @@ class VieneuTtsEngine:
         key = json.dumps([self.name, version("vieneu"), voice_id, text]).encode()
         audio_id = hashlib.sha256(key).hexdigest()
         path = settings.tts_output_dir / f"{audio_id}.wav"
-        temp = path.with_suffix(".partial.wav")
-        with self._inference_lock:
+        temp = path.with_suffix(f".{os.getpid()}.partial.wav")
+        with (
+            self._inference_lock,
+            (path.parent / (".tts-" + audio_id[:2])).open("a") as lock,
+        ):
+            fcntl.flock(lock, fcntl.LOCK_EX)
             if not valid_wav(path):
                 try:
                     model.save(model.infer(text, voice=voice_id), str(temp))

@@ -1,0 +1,21 @@
+{
+  "world": {
+    "place_time": "Đêm khuya, thời gian 3 giờ sáng, miền sông nước Việt Nam",
+    "constraints": "Không có giấc mơ, không lời giảng đạo, không lời giải huyền bí"
+  },
+  "characters": [
+    {
+      "name": "Lâm",
+      "role_and_goal": "Người lái đò, người duy nhất biết về bí mật trong đêm. Mục tiêu: hoàn thành chuyến đò, giữ gìn lời hứa",
+      "relationship": "Không có quan hệ rõ ràng với khách, chỉ có một sự gặp gỡ định mệnh"
+    },
+    {
+      "name": "Khách",
+      "role_and_goal": "Người mang theo áo mưa của Lâm và vé đò. Mục tiêu: hoàn thành chuyến đò, thực hiện lời hứa",
+      "relationship": "Không quen biết, nhưng có mối liên hệ qua lời hứa và vật chứng"
+    }
+  ],
+  "opening": "Lâm đang trong chuyến đò buổi sáng, khi khách đến, mang theo áo mưa của chính anh và vé đò viết bằng chữ của người mẹ đã mất",
+  "turning_point": "Lâm nhận ra áo mưa và vé đò là vật chứng của một lời hứa, và khách là người đã hứa sẽ đưa anh đến nơi an nghỉ",
+  "ending": "Lâm và khách cùng nhau vượt sông, lời hứa được thực hiện, nhưng không có lời giải huyền bí, chỉ có sự kết thúc đời thường qua hành động và vật chứng"
+}

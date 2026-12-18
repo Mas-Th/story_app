@@ -13,3 +13,55 @@ backups/
 04_*/briefs/*.json
 04_*/inbox/*
 !04_*/inbox/.gitkeep
+
+/01_backend_tts/outputs/.tts-*
+
+/08_ollama_story_engine/database/.model.lock
+/*_*/memory.sqlite*
+
+cat >> .gitignore <<'EOF'
+
+# Python virtual environments
+.venv/
+venv/
+venv_*/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node.js / Remotion
+node_modules/
+dist/
+.npm/
+.cache/
+
+# AI model files
+*.gguf
+*.safetensors
+*.onnx
+*.pth
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+# n8n local data
+.n8n/
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+
+# Credentials
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Operating system
+.DS_Store
+Thumbs.db
+EOF

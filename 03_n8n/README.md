@@ -57,4 +57,12 @@ flowchart LR
 
 Mỗi node Execute Command gọi script cố định `03_n8n/worker.sh`. Chỉ mã lô dạng hex đi qua biểu thức. Nguồn kịch bản nằm ở máy local. Không ghép nội dung vào shell. Mỗi bước chỉ nhận đúng lô và đúng thứ tự. Lỗi riêng từng video ghi vào SQLite. Nếu cuối lô có video lỗi, workflow báo lỗi dù những video khác đã hoàn thành. Kiểm tra queue.sh status trước khi thử lại.
 
-Bấm Execute workflow tại WF1_Write. Nếu đã thêm job vào hàng chờ, WF1 lấy toàn bộ job đang chờ ở thời điểm bắt đầu. Nếu trống, nó đọc active-job.json với đường dẫn tương đối từ gốc dự án. Dùng file TXT hoặc JSON. WF1 kiểm tra nội dung được cung cấp, không tự sáng tác truyện. WF2 chuẩn bị ảnh có sẵn, không gọi dịch vụ tạo ảnh trên mạng. Không có lịch, webhook hay lệnh tự đăng video.
+Bấm Execute workflow tại WF1_Write. Nếu đã thêm job vào hàng chờ, WF1 lấy toàn bộ job đang chờ ở thời điểm bắt đầu. Nếu trống và không còn lô đang thực hiện, nó đọc active-job.json với đường dẫn tương đối từ gốc dự án. Dùng file TXT hoặc JSON. WF1 kiểm tra nội dung được cung cấp, không tự sáng tác truyện. WF2 chuẩn bị ảnh có sẵn, không gọi dịch vụ tạo ảnh trên mạng. Không có lịch, webhook hay lệnh tự đăng video.
+
+### Khi WF1 hoặc WF2 không nhận được phản hồi
+
+Dùng `./queue.sh status` và `./queue.sh inspect MA_LO` từ gốc dự án. `./queue.sh resume MA_LO` tiếp tục đúng lô sau khi kiểm tra nguyên nhân. Bước đã xác nhận có thể gọi lại với cùng mã lô. Nếu không có job mới và chỉ một lô chưa đi hết các bước, start nhận lại mã đó trước khi dùng active-job.json. Nếu có nhiều lô dở dang, chọn mã cụ thể. Khi đã đi hết các bước nhưng còn waiting hoặc failed, xem trạng thái từng chương và hướng dẫn trong 07. Không dùng start để lấy lại kết quả của một lô đã kết thúc.
+
+### Đầu vào truyện Ollama
+
+08 tạo nội dung trước khi WF1 nhận việc. Dùng `./story.sh check TEN_BO` và khi muốn sản xuất, `./story.sh enqueue TEN_BO` từ gốc youtube. WF1 và WF2 dùng hàng đợi chung. Không cần đổi active-job.json. Không có lịch tự sinh truyện.

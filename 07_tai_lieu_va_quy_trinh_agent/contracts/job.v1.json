@@ -69,6 +69,33 @@
   },
   "additionalProperties": false,
   "properties": {
+    "target_seconds": {
+      "anyOf": [
+        {
+          "maximum": 3600,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Seconds"
+    },
+    "soundtrack": {
+      "anyOf": [
+        {
+          "const": "rain",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Soundtrack"
+    },
     "version": {
       "const": 1,
       "title": "Version",

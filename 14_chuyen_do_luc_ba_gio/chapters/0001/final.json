@@ -1,0 +1,19 @@
+{
+  "title": "Người mặc áo của tôi",
+  "scenes": [
+    {
+      "text": "Ba giờ sáng, Lâm vừa tháo sợi xích buộc đò thì có tiếng gọi sau lưng.\n— Còn kịp qua bển không con?\nNgười đàn ông đứng trên bậc đá cuối cùng, nước từ vành nón chảy xuống chiếc áo mưa vàng. Lâm rọi đèn pin vào vạt áo bên trái. Một con cá bằng vải xanh nằm ngay chỗ anh từng mắc phải cái đinh ở mạn đò.",
+      "visual": "Bến đá miền Tây lúc ba giờ sáng, đèn pin chiếu lên miếng vá hình cá xanh trên áo mưa vàng."
+    },
+    {
+      "text": "— Chú mua cái áo này ở đâu vậy?\n— Mua đâu mà mua. Chú kiếm con gần cả tuần nay.\nÔng khách xưng là Tư, thợ may bên chợ huyện. Ông cởi áo, giũ nước ngoài mạn rồi gấp lại đặt lên ghế. Từ túi trong, ông rút ra một tấm vé đò bọc hai lượt ni lông.",
+      "visual": "Thợ may đứng tuổi giũ áo mưa bên mạn đò, trên tay là tấm vé gói ni lông."
+    },
+    {
+      "text": "Lâm đẩy sào cho đò rời bến. Dưới ánh đèn dầu, anh đọc được mấy chữ trên vé. “Một người lớn, một người nhỏ.” Chữ g cuối cùng móc ngược lên, quệt một đường dài dưới cả hàng. Ba tháng rồi anh mới lại thấy nét chữ của má.\n— Chú Tư, cái này…\n— Con lật mặt sau coi.",
+      "visual": "Cận cảnh tấm vé cũ trong tay người lái đò, phía xa là bến sông khuất dần trong mưa."
+    }
+  ],
+  "summary": "Lâm đón chú Tư tại bến, nhận lại áo mưa có miếng vá hình cá xanh và tấm vé ghi “Một người lớn, một người nhỏ” bằng nét chữ của má. Đò vừa rời bến. Chú Tư bảo Lâm lật mặt sau.",
+  "unresolved": "Vì sao chú Tư có áo và vé, và ai là người nhỏ?"
+}

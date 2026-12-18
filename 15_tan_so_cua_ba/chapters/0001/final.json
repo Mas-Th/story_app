@@ -1,0 +1,19 @@
+{
+  "title": "Tiếng rè",
+  "scenes": [
+    {
+      "text": "Điện tắt giữa lúc người trực bến đọc đến chiếc thuyền thứ mười ba. Bình chồm tới, quệt cánh tay trái bó bột vào mép bàn. An nghe em xuýt xoa trong tối.",
+      "visual": "Trạm vô tuyến ven biển mất điện, cậu học sinh đeo bột trắng ngồi sát bàn."
+    },
+    {
+      "text": "— Tới thuyền ba chưa chị?\n— Chưa. Rọi xuống đây cho chị.\nAn kẹp nốt sợi dây vào cọc ắc quy. Vạch sáng trên mặt máy thu nhích dần qua những con số mòn mất nửa.",
+      "visual": "Vệt sáng đèn pin trên cọc ắc quy và mặt số cũ."
+    },
+    {
+      "text": "Trong loa có tiếng ai gọi An. Cô áp tai vào lưới sắt.\n— Ba hả chị?\nAn ra hiệu im. Mái tôn vừa ngớt một trận mưa rào. Lần này cô nghe rõ lắm. Chỉ có tiếng rè.",
+      "visual": "An nghiêng tai bên chiếc loa lưới sắt dưới mái tôn ướt."
+    }
+  ],
+  "summary": "Trạm mất điện. An nối ắc quy, Bình bị bó bột tay trái. Hai chị em chưa nghe được tin thuyền ba.",
+  "unresolved": "Thuyền ba đang ở đâu?"
+}

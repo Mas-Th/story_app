@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "loi-hen-moc-lan",
+  "target_seconds": 60,
+  "soundtrack": "rain",
+  "voice_id": "Anh Khôi",
+  "scenes": [
+    {
+      "id": "01",
+      "title": "Mưa đêm",
+      "text": "Đêm ấy, giữa cơn mưa đầu hạ, vị tướng từng làm rung chuyển cả phương Bắc lại đứng ngẩn ngơ trước cửa phòng mình.",
+      "image": "MocLan01.png",
+      "motion": "push",
+      "pause_ms": 140
+    },
+    {
+      "id": "02",
+      "title": "Lời hẹn",
+      "text": "Hồng Y kéo chàng ngồi xuống bên màn gấm. Thanh Trúc tựa vào vai chàng, khẽ hỏi. Chàng còn nhớ lời hứa năm xưa không?",
+      "image": "MocLan01.png",
+      "motion": "left",
+      "pause_ms": 140
+    },
+    {
+      "id": "03",
+      "title": "Mão vàng",
+      "text": "Lâm Kiêu vừa định đáp, Hồng Y đã kiễng người, tháo chiếc mão vàng. Mái tóc dài của chàng đổ xuống vai nàng.",
+      "image": "MocLan02.png",
+      "motion": "pull",
+      "pause_ms": 140
+    },
+    {
+      "id": "04",
+      "title": "Bí mật",
+      "text": "Chàng từng hứa sẽ mang về cho mỗi người một báu vật. Vậy mà khi mở bàn tay ra, chàng chỉ có hai hạt giống.",
+      "image": "MocLan02.png",
+      "motion": "right",
+      "pause_ms": 140
+    },
+    {
+      "id": "05",
+      "title": "Vòng tay",
+      "text": "Thanh Trúc nhận ra ngay. Đó là hạt của cây mộc lan bên giếng cũ, nơi ba người đã chia tay mười năm trước.",
+      "image": "MocLan03.png",
+      "motion": "push",
+      "pause_ms": 140
+    },
+    {
+      "id": "06",
+      "title": "Mộc lan",
+      "text": "Chàng dang tay ôm cả hai vào lòng. Hồng Y bật cười. Tướng quân định bắt chúng ta đợi thêm mười năm để ngắm hoa sao?",
+      "image": "MocLan03.png",
+      "motion": "left",
+      "pause_ms": 140
+    },
+    {
+      "id": "07",
+      "title": "Bình minh",
+      "text": "Ngoài hiên, mưa vừa tạnh. Lâm Kiêu nhìn hai nàng, mỉm cười. Lần này, ta sẽ ở lại.",
+      "image": "MocLan04.png",
+      "motion": "pull",
+      "pause_ms": 140
+    },
+    {
+      "id": "08",
+      "title": "Ở lại",
+      "text": "Sáng mai, chúng ta cùng trồng. Đến ngày hoa nở, ta sẽ tự tay cài lên tóc hai nàng.",
+      "image": "MocLan04.png",
+      "motion": "still",
+      "pause_ms": 140
+    }
+  ]
+}

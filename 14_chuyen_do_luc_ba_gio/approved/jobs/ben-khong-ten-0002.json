@@ -1,0 +1,39 @@
+{
+  "target_seconds": null,
+  "soundtrack": null,
+  "version": 1,
+  "id": "ben-khong-ten-0002",
+  "voice_id": null,
+  "scenes": [
+    {
+      "id": "001",
+      "title": "Một người nhỏ",
+      "text": "Lâm lật tấm vé. “Đã trả bằng một đường kim.” — Hồi đó vợ chú đau bụng, chú cõng bả xuống tới đây thì bả đòi đẻ. Má con cầm lái, biểu chú ngồi ôm bả cho chắc. Qua bển, con nhỏ lọt lòng ngay trên cái ghế con đang ngồi. Lâm cúi nhìn. Thì ra đó là người nhỏ.",
+      "image": null,
+      "brief": "Giữa dòng sông tối, ánh đèn dầu nghiêng xuống tấm vé và chiếc ghế gỗ cũ.",
+      "three": false,
+      "motion": "push",
+      "pause_ms": 300
+    },
+    {
+      "id": "002",
+      "title": "Một người nhỏ",
+      "text": "— Bả lấy áo của con quấn cho hai mẹ con nó. Chú móc tiền, bả chỉ cái lỗ rách, nói ông thợ may vá giùm tui là huề. Chú hứa trả tận tay con, rồi theo ghe hàng đi miết. Bữa nay mới về. Chú Tư nghiêng đầu ngó về bờ bên kia. — Giờ này má con còn ngủ hả? — Dạ, má con mất hồi tháng bảy rồi chú. Bàn tay đang lần tìm gói thuốc trong túi áo chú Tư dừng lại.",
+      "image": null,
+      "brief": "Người thợ may ngồi im, tay dừng ở túi áo, mái chèo rẽ nước mưa.",
+      "three": false,
+      "motion": "push",
+      "pause_ms": 300
+    },
+    {
+      "id": "003",
+      "title": "Một người nhỏ",
+      "text": "Mũi đò chạm nhẹ vào cọc. Chú Tư đứng lên, chần chừ một lát rồi lộn trái vạt áo mưa cho Lâm coi. Sau lưng con cá xanh, ba chữ cái nhỏ xíu bằng chỉ trắng nằm sát nhau. Lâm. Chú bước lên bờ. Lâm xỏ tay vào áo, kéo vạt áo che kín chỗ ngồi còn ướt bên cạnh mình.",
+      "image": null,
+      "brief": "Cận cảnh tên Lâm bằng chỉ trắng sau miếng vá hình cá. Bàn tay người lái đò trải áo lên ghế trống.",
+      "three": false,
+      "motion": "push",
+      "pause_ms": 300
+    }
+  ]
+}

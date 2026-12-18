@@ -22,6 +22,7 @@ app.add_middleware(
         "X-Request-ID",
         "Retry-After",
         "X-TTS-Audio-Id",
+        "X-TTS-SHA256",
         "X-TTS-Voice",
         "X-TTS-Engine",
         "X-TTS-Sample-Rate",

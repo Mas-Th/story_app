@@ -31,6 +31,8 @@ class Scene(Strict):
 
 
 class Job(Strict):
+    target_seconds: int | None = Field(default=None, ge=1, le=3600)
+    soundtrack: Literal["rain"] | None = None
     version: Literal[1]
     id: Id
     voice_id: str | None = Field(default=None, min_length=1, max_length=100)

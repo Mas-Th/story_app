@@ -1,0 +1,19 @@
+{
+  "title": "Tần số của ba",
+  "scenes": [
+    {
+      "text": "Sóng biển dội mạnh vào bờ, gió thổi xuyên qua dãy nhà kho. An và Bình quấn chặt chăn, mắt không rời màn hình máy thu. Tiếng sóng vỗ dồn dập như tiếng gọi từ xa. Đột nhiên, màn hình lóe lên một tín hiệu yếu, giọng nói khản đặc vang lên: 'An... Bình...'. An run rẩy, nắm tay em. 'Ba!'",
+      "visual": "Màn hình máy thu lóe lên trong bóng tối, sóng biển vỗ dồn dập. Hai anh em ngồi bên nhau, ánh đèn pin lấp ló, tay nắm tay nhau."
+    },
+    {
+      "text": "Máy thu tiếp tục phát tín hiệu, nhưng giờ đây rõ ràng hơn. An gõ nhanh vào bàn phím: 'Tần số 435 MHz. Mã gõ: 1412'. Bình ghi lại từng con số. 'Ba đang ở bãi Đá Bạc!', An vừa nói vừa nhanh tay gọi đội cứu hộ. 'Mình biết rồi!', Bình đáp, tay run run ghi lại con số cuối cùng.",
+      "visual": "An gõ nhanh vào bàn phím, mắt không rời màn hình. Bình ghi lại từng con số, tay run run, ánh đèn pin lấp ló trên mặt."
+    },
+    {
+      "text": "Đội cứu hộ báo đã tìm thấy thuyền. An và Bình chạy ra cầu cảng, gió thổi mạnh vào mặt. Ba đứng đó, tay còn lành, nắm chặt sổ ghi chú. Bình đưa sổ cho ba, giọng nghẹn ngào: 'Ba ơi...'. Ba mỉm cười, mở sổ, đọc từng trang. An ôm chặt em, nước mắt rơi. Ba ôm lấy hai chị em, gió thổi qua, tay nắm tay nhau.",
+      "visual": "Ba đứng ở cầu cảng, tay lành, nắm sổ ghi chú. Bình đưa sổ cho ba, An ôm em, ba ôm hai chị em, gió thổi qua, tay nắm tay nhau."
+    }
+  ],
+  "summary": "An và Bình nhận ra tần số và mã gõ của ba, gọi đội cứu hộ. Thuyền ba được tìm thấy. Hai chị em đón ba ở cầu cảng, ba ôm lấy họ.",
+  "unresolved": "Không"
+}

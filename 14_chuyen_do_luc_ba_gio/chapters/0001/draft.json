@@ -1,0 +1,19 @@
+{
+  "title": "Chuyến đò lúc ba giờ",
+  "scenes": [
+    {
+      "text": "Lâm ngồi trên con thuyền nhỏ, tay điều khiển mái chèo, mắt dõi theo những vệt nước lấp lánh dưới ánh đèn dầu. Mưa nhỏ rơi liên hồi, khiến không khí trong lành và ẩm ướt. Đò đang trôi giữa dòng sông, chỉ có tiếng nước và tiếng mưa vang lên. Một người khách bước lên, áo mưa vàng, miếng vá hình con cá ló rõ. Lâm thoáng quan sát, ánh mắt dừng lại ở chiếc áo đó. Anh chợt nhận ra, đó là áo của mình.",
+      "visual": "Một con thuyền nhỏ trôi giữa dòng sông, ánh đèn dầu lấp lánh. Người khách mặc áo mưa vàng bước lên, miếng vá hình cá ló ra từ áo."
+    },
+    {
+      "text": "Lâm bước đến, tay nắm chặt tay lái. Người khách không nói gì, chỉ đưa cho anh một tấm vé. Lâm lật ngửa, mặt trước là chữ 'Mẹ Lâm'. Anh thoáng ngập ngừng, nhưng không dám hỏi. Chú Tư bước lên, tay cầm một chiếc áo mưa vàng, ánh mắt trầm lặng. 'Con lấy lại áo đi, nó đã ở đây lâu rồi.' Anh gật đầu, tay nhận áo, không nói một lời.",
+      "visual": "Chú Tư bước lên thuyền, tay đưa chiếc áo mưa vàng. Ánh mắt anh trầm lặng, tay Lâm nắm chặt tay lái."
+    },
+    {
+      "text": "Chú Tư đưa tấm vé ra, mặt trước là chữ 'Mẹ Lâm'. Anh lật lại, mặt sau ghi: 'Đã trả bằng một đường kim.' Lâm nghe chú nói, giọng không vui: 'Năm ngoái mẹ con cho chú mượn áo đưa vợ đi sinh, không lấy tiền đò. Chú hứa vá áo rồi trả tận tay người chủ.' Anh im lặng, tay nắm chặt tấm vé. Chú đi làm ăn xa mới về, không biết mẹ Lâm đã mất. Lâm nhìn tấm vé, bỗng thấy bên trong miếng vá con cá có thêu tên mình.",
+      "visual": "Lâm nắm chặt tấm vé, ánh mắt nhìn vào miếng vá con cá. Tên mình được thêu mờ trên đó."
+    }
+  ],
+  "summary": "Lâm lái đò, phát hiện chiếc áo mưa của mình trên người khách. Chú Tư trả áo, đưa tấm vé cũ. Lâm nhận vé, tay nắm chặt. Chú kể về mối quan hệ với mẹ Lâm, không biết bà đã mất. Lâm phát hiện miếng vá con cá có thêu tên mình.",
+  "unresolved": "Miếng vá con cá có thêu tên Lâm, nhưng tại sao mẹ anh lại cho chú Tư mượn áo? Và cái tên đó có ý nghĩa gì?"
+}

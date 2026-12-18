@@ -1,0 +1,88 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "beat": {
+      "maxLength": 800,
+      "minLength": 1,
+      "title": "Beat",
+      "type": "string"
+    },
+    "need": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Need",
+      "type": "array"
+    },
+    "avoid": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Avoid",
+      "type": "array"
+    },
+    "requires": {
+      "additionalProperties": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "default": {},
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Requires",
+      "type": "object"
+    },
+    "set": {
+      "additionalProperties": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "default": {},
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Set",
+      "type": "object"
+    },
+    "open": {
+      "additionalProperties": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "default": {},
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Open",
+      "type": "object"
+    },
+    "close": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Close",
+      "type": "array"
+    },
+    "recall": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Recall",
+      "type": "array"
+    }
+  },
+  "required": [
+    "beat"
+  ],
+  "title": "Beat",
+  "type": "object"
+}

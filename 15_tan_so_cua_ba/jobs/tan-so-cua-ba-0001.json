@@ -1,0 +1,39 @@
+{
+  "target_seconds": null,
+  "soundtrack": null,
+  "version": 1,
+  "id": "tan-so-cua-ba-0001",
+  "voice_id": null,
+  "scenes": [
+    {
+      "id": "001",
+      "title": "Tiếng rè",
+      "text": "Điện tắt giữa lúc người trực bến đọc đến chiếc thuyền thứ mười ba. Bình chồm tới, quệt cánh tay trái bó bột vào mép bàn. An nghe em xuýt xoa trong tối.",
+      "image": null,
+      "brief": "Trạm vô tuyến ven biển mất điện, cậu học sinh đeo bột trắng ngồi sát bàn.",
+      "three": false,
+      "motion": "push",
+      "pause_ms": 300
+    },
+    {
+      "id": "002",
+      "title": "Tiếng rè",
+      "text": "— Tới thuyền ba chưa chị? — Chưa. Rọi xuống đây cho chị. An kẹp nốt sợi dây vào cọc ắc quy. Vạch sáng trên mặt máy thu nhích dần qua những con số mòn mất nửa.",
+      "image": null,
+      "brief": "Vệt sáng đèn pin trên cọc ắc quy và mặt số cũ.",
+      "three": false,
+      "motion": "push",
+      "pause_ms": 300
+    },
+    {
+      "id": "003",
+      "title": "Tiếng rè",
+      "text": "Trong loa có tiếng ai gọi An. Cô áp tai vào lưới sắt. — Ba hả chị? An ra hiệu im. Mái tôn vừa ngớt một trận mưa rào. Lần này cô nghe rõ lắm. Chỉ có tiếng rè.",
+      "image": null,
+      "brief": "An nghiêng tai bên chiếc loa lưới sắt dưới mái tôn ướt.",
+      "three": false,
+      "motion": "push",
+      "pause_ms": 300
+    }
+  ]
+}

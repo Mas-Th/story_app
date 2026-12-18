@@ -1,0 +1,23 @@
+{
+  "request": "92d959d719161b722c033506aca03c3f19b7d874171896f98a0275deb43c904e",
+  "notes": "Trả việc tìm sổ cho Bình. Dùng dấu tay và tiếng gõ để giải thích ký hiệu, bỏ thao tác phát tín hiệu bằng máy chỉ thu.",
+  "chapter": {
+    "title": "Dấu tay",
+    "scenes": [
+      {
+        "text": "— Hồi nhỏ, ba về khuya thì gõ cửa thế nào, chị nhớ không?\nBình dùng tay phải kéo ngăn bàn kẹt cứng. Lọt thỏm giữa những cuộn băng keo là cuốn sổ bìa da của ba.",
+        "visual": "Bàn tay phải kéo ngăn bàn gỗ, lộ cuốn sổ da cũ."
+      },
+      {
+        "text": "Ở trang cuối, cạnh một dấu tay lem mực tím, ai đã nắn nót ghi: hai ngắn một dài.\n— Chữ em mà! — An bật cười.\n— Hồi đó em sợ mở nhầm cửa cho người lạ.",
+        "visual": "Trang giấy ô ly với một vết ngón tay tím nhỏ."
+      },
+      {
+        "text": "Bình gõ lên bìa sổ cho chị nghe. Hai tiếng cộc, rồi một đường miết móng tay qua lớp da sần.\nĐến lúc ngón tay em dừng lại, đèn báo trên máy thu cũng tắt.",
+        "visual": "Đốm sáng trên máy thu tắt ngay bên cuốn sổ."
+      }
+    ],
+    "summary": "Bình tìm sổ da của ba, vẫn giữ sổ. Dấu tay mực tím bên mã gõ cửa hai ngắn một dài do Bình ghi hồi nhỏ. Đèn máy thu tắt.",
+    "unresolved": "Ba có còn nhớ nhịp gõ cửa cũ không?"
+  }
+}

@@ -1,4 +1,6 @@
+import hashlib
 from typing import Annotated
+from starlette.concurrency import run_in_threadpool
 from urllib.parse import quote
 
 from fastapi import APIRouter, Depends
@@ -36,6 +38,11 @@ async def list_voices(
     )
 
 
+def wav_digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
 @router.post(
     "/generate",
     response_class=FileResponse,
@@ -56,5 +63,6 @@ async def generate_audio(
             "X-TTS-Voice": quote(result.voice_id, safe=""),
             "X-TTS-Sample-Rate": "48000",
             "X-TTS-Audio-Id": result.audio_id,
+            "X-TTS-SHA256": await run_in_threadpool(wav_digest, result.path),
         },
     )

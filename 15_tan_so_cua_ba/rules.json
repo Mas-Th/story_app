@@ -1,0 +1,4 @@
+[
+{"when":{"Bình.tay trái":"bó bột"},"actor":"Bình","forbid":["bằng tay trái","dùng tay trái","tay trái cầm","tay trái giữ","tay trái cầm chặt"],"reason":"Tay trái đang bó bột, kiểm tra tay thực hiện hành động."},
+{"when":{"ba.trạng thái":"mất liên lạc"},"actor":"ba","forbid":["đã về nhà","đã cập bến","đang đứng trước cửa"],"reason":"Chưa xác nhận vị trí thuyền."}
+]

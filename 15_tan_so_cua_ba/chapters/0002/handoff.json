@@ -1,0 +1,59 @@
+{
+  "request": "92d959d719161b722c033506aca03c3f19b7d874171896f98a0275deb43c904e",
+  "chapter": 2,
+  "previous": "79b595a910ab9174af3c5a1d9acf395c0c6ed73b352f3821c01130aac85b5aca",
+  "context": {
+    "previous": {
+      "chapter": 1,
+      "summary": "Trạm mất điện. An nối ắc quy, Bình bị bó bột tay trái. Hai chị em chưa nghe được tin thuyền ba.",
+      "tail": "mặt máy thu nhích dần qua những con số mòn mất nửa.\n\nTrong loa có tiếng ai gọi An. Cô áp tai vào lưới sắt.\n— Ba hả chị?\nAn ra hiệu im. Mái tôn vừa ngớt một trận mưa rào. Lần này cô nghe rõ lắm. Chỉ có tiếng rè."
+    },
+    "states": {
+      "ba.trạng thái": "mất liên lạc",
+      "Bình.vị trí": "trạm",
+      "An.vị trí": "trạm",
+      "máy.nguồn": "ắc quy",
+      "Bình.tay trái": "bó bột"
+    },
+    "questions": {
+      "thuyền": "Ba đang ở đâu?"
+    },
+    "references": []
+  },
+  "contract": {
+    "beat": "Bình tìm sổ cũ của ba. Tín hiệu riêng ghi trong đó là hai ngắn một dài. Có vết mực tím. Khép lại khi đèn báo tắt.",
+    "need": [
+      "sổ",
+      "hai ngắn một dài",
+      "mực tím"
+    ],
+    "avoid": [
+      "cầu cảng",
+      "ba về"
+    ],
+    "requires": {},
+    "set": {
+      "sổ.dấu": "mực tím",
+      "ba.mã": "hai ngắn một dài",
+      "sổ.chủ": "Bình"
+    },
+    "open": {
+      "mã": "Tín hiệu trong sổ có còn được dùng?"
+    },
+    "close": [],
+    "recall": []
+  },
+  "draft_sha": "a05b9e0bbe280499826d688720d087a9420059db991d285b34e2f85ab39dc763",
+  "analysis": {
+    "words": 174,
+    "missing": [
+      "mực tím"
+    ],
+    "forbidden": [],
+    "repeated": 0
+  },
+  "issues": [
+    "Số từ 174, cần khoảng 100"
+  ],
+  "character_flags": []
+}

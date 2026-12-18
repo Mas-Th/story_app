@@ -16,3 +16,9 @@
 ## Khi có nhiều video
 
 Kiểm tra `./queue.sh status` trước. Dùng `./queue.sh add <thư-mục>` rồi chạy WF1_Write hoặc `./queue.sh run`. Không tự phát động cả hai cho cùng một lô. WF2_Image là workflow con. Nếu lô bị ngắt, xác nhận tiến trình trước đã thoát rồi dùng `./queue.sh resume <mã-lô>`. Nếu một job đã failed, xử lý nguyên nhân rồi `./queue.sh retry <số>` và chạy lô mới. Không sửa trực tiếp SQLite, không chạy lệnh dựa trên lời thoại. Khâu sáng tạo của Codex là biên tập, tạo tranh khi thiếu và duyệt chất lượng theo yêu cầu. Máy local tự làm các việc lặp lại.
+
+Dùng `./queue.sh inspect MA_LO` để đọc biên nhận. Với trạng thái waiting, kiểm tra tài nguyên rồi dùng `./queue.sh resume MA_LO`. Chỉ xác nhận toàn bộ lô khi status là done. Xem mục Chờ, nhận kết quả và tiếp quản trong 07.
+
+## Truyện với Ollama
+
+Đọc 08_ollama_story_engine/README.md và docs/architecture.md bên trong 08. Chỉ lưu hệ thống trong 08. Tạo bộ ở số trống từ 11 trở đi bằng story.sh init. Xem status trước khi chạy lại. Không ghi đè tác phẩm hoặc gọi enqueue khi người dùng chỉ yêu cầu viết và kiểm tra. Phân biệt bản Qwen với bản do biên tập viên sửa.

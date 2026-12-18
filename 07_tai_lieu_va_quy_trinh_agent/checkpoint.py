@@ -1,6 +1,8 @@
+import os
 import hashlib
 import json
 import tempfile
+from threading import RLock
 from pathlib import Path
 
 
@@ -9,14 +11,26 @@ def digest(path: Path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def commit(temp, path):
+    with temp.open("rb") as stream:
+        os.fsync(stream.fileno())
+    temp.replace(path)
+    fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
 def write(path, data):
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
-    tmp.replace(path)
+    commit(tmp, path)
 
 
 class Checkpoint:
     def __init__(self, folder):
+        self.lock = RLock()
         self.path = folder / "state.json"
         self.data = (
             json.loads(self.path.read_text())
@@ -26,8 +40,9 @@ class Checkpoint:
         self.steps = self.data["steps"]
 
     def mark(self, status, step, error=None):
-        self.data.update(status=status, current=step, error=error)
-        write(self.path, self.data)
+        with self.lock:
+            self.data.update(status=status, current=step, error=error)
+            write(self.path, self.data)
         if not step.startswith("validate/"):
             print(status, step, flush=True)
 
@@ -43,7 +58,8 @@ class Checkpoint:
             temp = Path(work) / path.name
             action(temp)
             checksum = digest(temp)
-            temp.replace(path)
-        self.steps[name] = {"key": key, "sha256": checksum}
-        write(self.path, self.data)
+            commit(temp, path)
+        with self.lock:
+            self.steps[name] = {"key": key, "sha256": checksum}
+            write(self.path, self.data)
         return checksum

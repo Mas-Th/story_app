@@ -1,0 +1,26 @@
+{
+  "0001-rolling": {
+    "model": "qwen3:8b",
+    "eval_count": 479,
+    "eval_duration": 69922084000,
+    "prompt_eval_count": 377,
+    "total_duration": 76604543893,
+    "done_reason": "stop",
+    "attempt": 1,
+    "wall_seconds": 76.61
+  },
+  "0001-final": {
+    "editor": true,
+    "words": 109
+  },
+  "0002-rolling": {
+    "model": "qwen3:8b",
+    "eval_count": 602,
+    "eval_duration": 87543599000,
+    "prompt_eval_count": 565,
+    "total_duration": 98011431234,
+    "done_reason": "stop",
+    "attempt": 1,
+    "wall_seconds": 98.01
+  }
+}

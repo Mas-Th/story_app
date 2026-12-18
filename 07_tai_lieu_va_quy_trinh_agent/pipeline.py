@@ -1,9 +1,14 @@
 """One local writer, atomic outputs and content-based recovery."""
 
 import argparse
-import fcntl
+import delivery
 import json
 import math
+import os
+from concurrent.futures import ThreadPoolExecutor
+from queue import Queue
+from threading import Lock
+from capacity import available, budget
 import re
 import signal
 import sqlite3
@@ -67,26 +72,40 @@ def prepare_images(job, state, folder):
 
 def prepare_voice(job, state, folder, stack, motions, pictures, hashes):
     assets = FRONT / "public/asset" / job.id
-    started = False
+    count = min(len(job.scenes), budget("voice", available()))
+    ports = Queue()
+    for p in os.getenv(
+        "YT_SLOT_PORTS", ",".join(str(8000 + i) for i in range(count))
+    ).split(","):
+        ports.put(int(p))
+    started = set()
+    startup = Lock()
 
     def speak(scene, tmp):
-        nonlocal started
-        if not started:
-            stack.enter_context(local_service(folder / "logs/tts.log"))
-            started = True
-        request_audio(scene.text, job.voice_id, tmp)
+        port = ports.get()
+        try:
+            with startup:
+                if port not in started:
+                    stack.enter_context(local_service(folder / "logs/tts.log", port))
+                    started.add(port)
+            request_audio(scene.text, job.voice_id, tmp, port)
+        finally:
+            ports.put(port)
 
+    def build(scene):
+        path = assets / (scene.id + ".wav")
+        return state.produce(
+            "audio/" + scene.id,
+            [version("vieneu"), scene.text, job.voice_id],
+            path,
+            partial(speak, scene),
+        )
+
+    with ThreadPoolExecutor(max_workers=min(ports.qsize(), len(job.scenes))) as pool:
+        hashes.extend(pool.map(build, job.scenes))
     shots = []
     for scene in job.scenes:
         path = assets / (scene.id + ".wav")
-        hashes.append(
-            state.produce(
-                "audio/" + scene.id,
-                [version("vieneu"), scene.text, job.voice_id],
-                path,
-                partial(speak, scene),
-            )
-        )
         frames = math.ceil((samples(path) + 48 * scene.pause_ms) / 1600)
         shots.append(
             Shot(
@@ -100,9 +119,24 @@ def prepare_voice(job, state, folder, stack, motions, pictures, hashes):
                 audio=path.relative_to(FRONT / "public").as_posix(),
             )
         )
+    if job.target_seconds is not None:
+        if job.id == "nguyet-lau":
+            raise ValueError("Nguyệt Lâu sử dụng lịch dựng riêng")
+        fit_duration(shots, job.target_seconds)
     timeline = Timeline(version=1, scenes=shots)
     write(folder / "timeline.json", timeline.model_dump(by_alias=True))
     return hashes, sum(s.frames for s in shots)
+
+
+def fit_duration(shots, seconds):
+    spare = seconds * 30 - sum(s.frames for s in shots)
+    if spare < 0:
+        raise ValueError(
+            f"Lời và khoảng nghỉ vượt thời lượng {abs(spare) / 30:.2f} giây. Hãy rút ngắn lời."
+        )
+    extra, remainder = divmod(spare, len(shots))
+    for i, shot in enumerate(shots):
+        shot.frames += extra + int(i < remainder)
 
 
 def raw_key(folder, hashes):
@@ -125,6 +159,9 @@ def raw_key(folder, hashes):
             ]
         )
         return key
+    soundtrack = json.loads((folder / "job.json").read_text()).get("soundtrack")
+    if soundtrack:
+        common.extend([soundtrack, digest(Path(__file__).with_name("rain.py"))])
     src = FRONT / "src"
     return fingerprint(
         [
@@ -200,6 +237,11 @@ def publish(folder, hashes, frames, key, state, log):
             return film.finish(folder, hashes, state, log, temp)
         state.mark("running", "render")
         render(folder / "timeline.json", temp, log)
+        if json.loads((folder / "job.json").read_text()).get("soundtrack") == "rain":
+            import rain
+
+            state.mark("running", "score")
+            rain.mix(temp, frames, log)
         state.mark("running", "verify")
         return check(temp, frames)
 
@@ -258,10 +300,7 @@ def main():
         folder = FRONT / "output" / job.id
         folder.mkdir(parents=True, exist_ok=True)
     with (FRONT / "output/.pipeline.lock").open("a") as lock:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            sys.exit("Đang có pipeline chạy. Vui lòng đợi.")
+        delivery.acquire(lock)
         queue = FRONT / "output/.queue/queue.sqlite"
         if queue.is_file() and (args.restore or not args.versions):
             with sqlite3.connect(f"file:{queue}?mode=ro", uri=True) as db:

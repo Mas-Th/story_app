@@ -1,0 +1,43 @@
+{
+  "request": "45c8702bede6a30fd75c4838ca97e04603ee0b823fb14952c55d62b051af5c34",
+  "chapter": 1,
+  "previous": "root",
+  "context": {},
+  "contract": {
+    "beat": "An dùng ắc quy cấp điện cho máy thu. Bình vừa bó bột tay trái. Dừng khi loa chỉ còn tiếng rè.",
+    "need": [
+      "ắc quy",
+      "tay trái",
+      "tiếng rè"
+    ],
+    "avoid": [
+      "cầu cảng",
+      "cứu được",
+      "ba về"
+    ],
+    "requires": {},
+    "set": {
+      "Bình.tay trái": "bó bột",
+      "máy.nguồn": "ắc quy",
+      "An.vị trí": "trạm",
+      "Bình.vị trí": "trạm",
+      "ba.trạng thái": "mất liên lạc"
+    },
+    "open": {
+      "thuyền": "Ba đang ở đâu?"
+    },
+    "close": [],
+    "recall": []
+  },
+  "draft_sha": "6f5134df832380cfd399ae3fee750192bae8eceacc8bb121bfe7479e5836fbe7",
+  "analysis": {
+    "words": 112,
+    "missing": [
+      "tiếng rè"
+    ],
+    "forbidden": [],
+    "repeated": 0
+  },
+  "issues": [],
+  "character_flags": []
+}

@@ -1,6 +1,7 @@
 """One job, one stage. No shell strings from the job cross this boundary."""
 
 import json
+import os
 import signal
 import sys
 from contextlib import ExitStack
@@ -8,6 +9,7 @@ from datetime import datetime
 from pathlib import Path
 
 import film
+import delivery
 import pipeline as api
 from checkpoint import Checkpoint, digest, write
 from contracts_v1 import Job
@@ -89,7 +91,10 @@ def work(job, step, folder, state, log):
 def main():
     signal.signal(signal.SIGTERM, api.stop)
     step, path = sys.argv[1:]
-    job = Job.model_validate_json(Path(path).read_bytes())
+    raw = Path(path).read_text()
+    if delivery.checksum(raw) != os.environ["YT_INPUT_SHA"]:
+        raise ValueError("Gói giao cho worker đã thay đổi")
+    job = Job.model_validate_json(raw)
     folder = FRONT / "output" / job.id
     (folder / "logs").mkdir(exist_ok=True, parents=True)
     state = Checkpoint(folder)
@@ -113,8 +118,17 @@ def main():
                     str(exc)[:600],
                 )
                 raise
+    if Path(path).read_text() != raw:
+        raise delivery.TemporaryFailure("Gói thay đổi khi đang xử lý")
+    delivery.confirm(Path(path), step, result)
     print(result)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:
+        if delivery.temporary(exc):
+            print(str(exc), file=sys.stderr)
+            sys.exit(75)
+        raise

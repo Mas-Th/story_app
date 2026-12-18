@@ -1,0 +1,52 @@
+{
+  "0001-draft": {
+    "model": "qwen3:8b",
+    "eval_count": 508,
+    "eval_duration": 73618790000,
+    "prompt_eval_count": 386,
+    "total_duration": 85107020861,
+    "done_reason": "stop",
+    "attempt": 1,
+    "wall_seconds": 85.11
+  },
+  "0002-draft": {
+    "model": "qwen3:8b",
+    "eval_count": 450,
+    "eval_duration": 64823775000,
+    "prompt_eval_count": 456,
+    "total_duration": 73088060129,
+    "done_reason": "stop",
+    "attempt": 1,
+    "wall_seconds": 73.09
+  },
+  "0003-draft": {
+    "model": "qwen3:8b",
+    "eval_count": 515,
+    "eval_duration": 74053782000,
+    "prompt_eval_count": 507,
+    "total_duration": 83317606581,
+    "done_reason": "stop",
+    "attempt": 1,
+    "wall_seconds": 83.32
+  },
+  "0004-draft": {
+    "model": "qwen3:8b",
+    "eval_count": 631,
+    "eval_duration": 87162576000,
+    "prompt_eval_count": 597,
+    "total_duration": 98406623760,
+    "done_reason": "stop",
+    "attempt": 1,
+    "wall_seconds": 98.41
+  },
+  "0005-draft": {
+    "model": "qwen3:8b",
+    "eval_count": 565,
+    "eval_duration": 77862604000,
+    "prompt_eval_count": 620,
+    "total_duration": 89429137017,
+    "done_reason": "stop",
+    "attempt": 1,
+    "wall_seconds": 89.43
+  }
+}

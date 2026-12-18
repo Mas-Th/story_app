@@ -1,0 +1,35 @@
+{
+  "head": "79b595a910ab9174af3c5a1d9acf395c0c6ed73b352f3821c01130aac85b5aca",
+  "states": {
+    "Bình.tay trái": "bó bột",
+    "máy.nguồn": "ắc quy",
+    "An.vị trí": "trạm",
+    "Bình.vị trí": "trạm",
+    "ba.trạng thái": "mất liên lạc"
+  },
+  "threads": {
+    "thuyền": "Ba đang ở đâu?"
+  },
+  "events": [
+    {
+      "number": 1,
+      "changes": {
+        "Bình.tay trái": "bó bột",
+        "máy.nguồn": "ắc quy",
+        "An.vị trí": "trạm",
+        "Bình.vị trí": "trạm",
+        "ba.trạng thái": "mất liên lạc"
+      },
+      "opened": {
+        "thuyền": "Ba đang ở đâu?"
+      },
+      "closed": [],
+      "notes": "Giữ ảo giác nghe tên An, bỏ lời xác nhận ba đã gọi quá sớm. Cho Bình có lý do giữ đèn và đưa vết thương vào hành động.",
+      "summary": "Trạm mất điện. An nối ắc quy, Bình bị bó bột tay trái. Hai chị em chưa nghe được tin thuyền ba.",
+      "last": "mặt máy thu nhích dần qua những con số mòn mất nửa.\n\nTrong loa có tiếng ai gọi An. Cô áp tai vào lưới sắt.\n— Ba hả chị?\nAn ra hiệu im. Mái tôn vừa ngớt một trận mưa rào. Lần này cô nghe rõ lắm. Chỉ có tiếng rè.",
+      "text_sha": "dda4b5e72c2b28360f86665f44cb9c8ed84833bd9aac05686f93d31e6c0c8f89",
+      "hash": "79b595a910ab9174af3c5a1d9acf395c0c6ed73b352f3821c01130aac85b5aca",
+      "parent": "root"
+    }
+  ]
+}

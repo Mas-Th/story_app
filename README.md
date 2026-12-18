@@ -70,3 +70,7 @@ cd ~/youtube
 Để n8n điều phối, chạy `./start-all.sh` khi ba dịch vụ đang tắt, mở [WF1_Write](http://127.0.0.1:5678/workflow/MmWd2kfmouUJt0vh) và nhấn Execute workflow. WF1 gọi WF2_Image. Khi hàng chờ trống, nút này dùng job mặc định trong 03_n8n/active-job.json. Cả hai workflow đều ở chế độ thủ công.
 
 Để xử lý trực tiếp bằng cùng bộ xử lý local, chạy `./queue.sh run` thay cho nút trong n8n. Không cần mở Codex. Lệnh run chỉ lấy các job đang chờ. [Hướng dẫn hàng đợi](07_tai_lieu_va_quy_trinh_agent/README.md#hàng-đợi-local).
+
+## Viết truyện local
+
+Dùng [08 · Ollama Story Engine](08_ollama_story_engine/README.md) để tạo đề cương, chương truyện và job video. Giữ nội dung riêng ở thư mục 11 trở đi. Bộ thử 14_chuyen_do_luc_ba_gio có bản thảo và phản biện thực tế. Lệnh `./story.sh check 14_chuyen_do_luc_ba_gio` kiểm tra chuyển giao mà không khởi động render.

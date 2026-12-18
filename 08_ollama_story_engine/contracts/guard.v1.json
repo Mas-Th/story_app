@@ -1,0 +1,46 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "when": {
+      "additionalProperties": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "When",
+      "type": "object"
+    },
+    "actor": {
+      "maxLength": 48,
+      "minLength": 1,
+      "title": "Actor",
+      "type": "string"
+    },
+    "forbid": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "title": "Forbid",
+      "type": "array"
+    },
+    "reason": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "when",
+    "actor",
+    "forbid",
+    "reason"
+  ],
+  "title": "Guard",
+  "type": "object"
+}

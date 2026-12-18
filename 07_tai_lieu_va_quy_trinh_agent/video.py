@@ -1,4 +1,5 @@
 import fcntl
+from capacity import available, budget
 import json
 import os
 import re
@@ -75,10 +76,11 @@ def render(props, path, log, film=False):
     entry, comp = (
         ("films/NguyetLau.tsx", "NguyetLau") if film else ("src/index.ts", "MyComp")
     )
+    tabs = int(os.getenv("YT_SLOT_TABS", budget("render", available())))
     flags = (
-        ["--concurrency=5", "--muted", "--crf=17", "--jpeg-quality=96"]
+        [f"--concurrency={tabs}", "--muted", "--crf=17", "--jpeg-quality=96"]
         if film
-        else ["--concurrency=2", "--audio-codec=aac"]
+        else [f"--concurrency={tabs}", "--audio-codec=aac"]
     )
     execute(
         [
