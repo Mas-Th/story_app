@@ -56,7 +56,11 @@ class Checkpoint:
         self.mark("running", name)
         with tempfile.TemporaryDirectory(dir=path.parent, prefix=".step-") as work:
             temp = Path(work) / path.name
-            action(temp)
+            import shared_media
+            if shared_media.eligible(path, name):
+                shared_media.cached(key, temp, action)
+            else:
+                action(temp)
             checksum = digest(temp)
             commit(temp, path)
         with self.lock:

@@ -31,6 +31,24 @@ class Story(unittest.TestCase):
             unresolved="Không",
         )
 
+    def test_init_empty_only(self):
+        from create_series import create
+        args = ("111_test", "Tựa", "Tìm", "Ngắn", 1, 80, "test")
+        dest = self.folder / args[0]
+        dest.mkdir()
+        with patch("create_series.ROOT", self.folder / "engine"):
+            with self.assertRaises(ValueError):
+                create(*args)
+            alias = self.folder / "111_alias"
+            alias.symlink_to(dest, target_is_directory=True)
+            with self.assertRaises(ValueError):
+                create(*args, use_empty=True)
+            alias.unlink()
+            create(*args, use_empty=True)
+            self.assertTrue((dest / "series.json").is_file())
+            with self.assertRaises(ValueError):
+                create(*args, use_empty=True)
+
     def test_folder(self):
         with self.assertRaises(ValueError):
             project(ROOT)

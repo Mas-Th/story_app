@@ -126,6 +126,8 @@ def main():
     parser.add_argument("folder", nargs="?")
     parser.add_argument("--until", type=int)
     parser.add_argument("--query")
+    parser.add_argument("--auto-editor", action="store_true")
+    parser.add_argument("--use-empty", action="store_true")
     parser.add_argument("--title")
     parser.add_argument("--idea")
     parser.add_argument(
@@ -140,7 +142,7 @@ def main():
     if not a.folder or (a.until is not None and a.until < 1):
         parser.error("Cần thư mục bộ truyện và số chương hợp lệ")
     if a.action == "init":
-        return create(a.folder, a.title, a.idea, a.style, a.chapters, a.words, a.model)
+        return create(a.folder, a.title, a.idea, a.style, a.chapters, a.words, a.model, use_empty=a.use_empty)
     folder = project(a.folder)
     s = Series.model_validate_json((folder / "series.json").read_bytes())
     m = Memory(folder)
@@ -193,7 +195,7 @@ def main():
             if not m.model_id:
                 raise ValueError("Chưa có model " + s.model)
             if a.action == "write" and (folder / "arc.json").exists():
-                if roll(folder, s, m, a.until) != "done":
+                if roll(folder, s, m, a.until, auto=a.auto_editor) != "done":
                     return
             else:
                 if (

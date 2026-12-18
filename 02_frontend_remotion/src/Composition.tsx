@@ -1,17 +1,22 @@
-import { Composition } from "remotion";
+import { Composition, getRemotionEnvironment } from "remotion";
 import { Timeline } from "./remotion/10_RENDER_ENGINE";
 import { demo, duration, format } from "./remotion/01_VIDEO_CONFIG";
 
-export const MyComposition = () => (
-  <Composition
-    id="MyComp"
-    component={Timeline}
-    {...format}
-    defaultProps={demo}
-    durationInFrames={duration(demo)}
-    calculateMetadata={({ props }) => ({ durationInFrames: duration(props) })}
-  />
-);
+import { active } from "./remotion/01_VIDEO_CONFIG/active";
+
+export const MyComposition = () => {
+  const defaults = getRemotionEnvironment().isStudio ? active : demo;
+  return (
+    <Composition
+      id="MyComp"
+      component={Timeline}
+      {...format}
+      defaultProps={defaults}
+      durationInFrames={duration(defaults)}
+      calculateMetadata={({ props }) => ({ durationInFrames: duration(props) })}
+    />
+  );
+};
 
 import { Artwork } from "./remotion/04_ELEMENT_ENGINE";
 export const Plate = ({ three, phase }: { three: boolean; phase: number }) => (

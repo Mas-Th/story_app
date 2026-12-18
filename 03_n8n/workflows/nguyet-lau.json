@@ -26,7 +26,7 @@
         0
       ],
       "parameters": {
-        "command": "cd /home/thieu/youtube && bash 12_nguyet_lau/build.sh"
+        "command": "cd /home/thieu/youtube && bash 112_nguyet_lau/build.sh"
       }
     }
   ],

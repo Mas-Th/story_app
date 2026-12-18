@@ -1,10 +1,18 @@
 # 02 · Remotion, Three.js và kết xuất
 
-`npm run dev -- --no-open --ipv4` mở Studio ở 127.0.0.1:3000. MyComp mặc định xem thử 2 cảnh không lời. Plate dựng một ảnh tĩnh không tiêu đề. Khi đã chạy job, có thể xem chính timeline đã tạo từ thư mục 02 bằng lệnh dưới đây sau khi dừng Studio cũ.
+Xem [danh sách bộ và chương](../DATA/README.md) trong thanh Compositions của Studio.
+
+Từ thư mục youtube, chạy lệnh sau để xem phim trong [MyComp](http://127.0.0.1:3000/MyComp).
 
 ```bash
-npm run dev -- --ipv4 --props=output/mien-suong/timeline.json
+./preview.sh DATA/99_thu_nghiem/00_mau/studio-modes.json
 ```
+
+Lệnh này lấy timeline và tài nguyên của job, chuẩn bị ảnh và giọng nếu cần, tạo WAV nền rồi cập nhật src/remotion/01_VIDEO_CONFIG/active.ts. Mở MyComp, nhấn Space để phát hoặc kéo thanh thời gian. Nếu Studio chưa chạy, vào thư mục 02_frontend_remotion và chạy `npm run dev -- --no-open --ipv4`. Không cần truyền --props. Tải lại trang nếu tab cũ còn giữ dữ liệu trước đó.
+
+Khi mới tải mã nguồn, MyComp dùng cảnh mẫu và thư viện trống. Hai tệp active.ts và catalog.ts chứa dữ liệu cục bộ, không đưa vào Git. Dùng `./data.sh` để tạo lại danh mục từ các bộ trên máy.
+
+Studio phát trực tiếp các cảnh, WAV lời và nhạc nền riêng với âm lượng xem thử. Hiệu ứng nén nền theo giọng khi xuất phim có thể khác. Lệnh preview không gọi render, không tạo MP4 hoặc phiên bản. Chọn Bo-112-Phim để xem đúng lịch dựng 180 giây của 112, với tranh, phụ đề và mix.wav. Plate vẫn dùng cảnh mẫu để dựng ảnh tĩnh.
 
 ```mermaid
 flowchart LR

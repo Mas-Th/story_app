@@ -56,6 +56,23 @@ class RollingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             transition({}, {}, Beat(beat="C", open={"x": "Ai?"}), 3, True)
 
+    def test_voice_assignment(self):
+        from export_story import make_job
+        c = self.c.model_copy(deep=True)
+        c.scenes[0].text = "Gió nổi.\n— Dừng xe!"
+        self.assertNotIn("speed", make_job(self.root, self.s, 1, c).scenes[0].model_dump())
+        cast = {"kể": dict(voice_id="Quỳnh Anh", speed=1.4),
+                "An": dict(voice_id="Minh Quân", speed=1.2)}
+        for roles in ([], ["An", "An"], ["Sai"]):
+            write(self.root / "voices.json", dict(cast=cast, dialogue={"1": roles}))
+            with self.assertRaises(ValueError):
+                make_job(self.root, self.s, 1, c)
+        write(self.root / "voices.json", dict(cast=cast, dialogue={"1": ["An"]}))
+        shots = make_job(self.root, self.s, 1, c).scenes
+        self.assertEqual([(s.voice_id, s.speed) for s in shots],
+                         [("Quỳnh Anh", 1.4), ("Minh Quân", 1.2), ("Quỳnh Anh", 1.4)])
+        self.assertEqual(shots[1].text, "Dừng xe!")
+
     def test_search_old_and_hide_future(self):
         ledger = Ledger(self.m)
         for i in range(1, 13):

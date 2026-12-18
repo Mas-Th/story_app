@@ -3,7 +3,7 @@
 from checkpoint import write
 from character_rules import load_rules, violations
 from continuity import Ledger, Decision, load_arc, audit
-from export_story import export, manuscript
+from export_story import export, manuscript, make_job
 from memory import sha
 from matrix_view import matrix_csv
 from planner import Plan
@@ -13,7 +13,9 @@ from rolling_prompt import rolling_prompt
 from writer import Chapter
 
 
-def roll(folder, s, m, until=None, verify=False):
+def roll(folder, s, m, until=None, verify=False, auto=False):
+    if (folder / "voices.json").exists():
+        auto = False  # Dialogue roles need the reviewed text.
     plan = Plan.model_validate_json((folder / "outline.json").read_bytes())
     beats = load_arc(folder, s)
     ledger = Ledger(m)
@@ -67,6 +69,12 @@ def roll(folder, s, m, until=None, verify=False):
         if not verify:
             write(dest / "handoff.json", task)
         editor = dest / "editor.json"
+        machine = dest / "auto-editor.json"
+        if not editor.exists() and not verify and auto and n > last and not machine.exists():
+            from auto_editor import propose
+            propose(dest, m, task, draft, s, history, b, ledger.facts, guards)
+        if not editor.exists() and (n <= last or auto) and machine.exists():
+            editor = machine
         if not editor.exists():
             if verify or n <= last:
                 raise ValueError("Thiếu quyết định biên tập " + k)
@@ -83,6 +91,8 @@ def roll(folder, s, m, until=None, verify=False):
             raise ValueError(f"{k}: cần biên tập lại {problems}")
         if verify and n > last:
             raise ValueError("Chưa ghi sổ chương " + k)
+        if (folder / "voices.json").exists():
+            make_job(folder, s, n, c)  # Check casting before committing the chapter.
         ledger.commit(n, b, ticket, decision)
         history.append(c)
         if not verify:

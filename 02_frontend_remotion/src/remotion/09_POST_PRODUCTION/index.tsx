@@ -5,7 +5,60 @@ export const Titles = ({ scene, frame }: { scene: Scene; frame: number }) => {
     extrapolateRight: "clamp",
   });
   const pages = scene.caption.match(/.{1,54}(?:\s+|$)|.{1,54}/gu) ?? [];
-  const page = pages[Math.floor((frame * pages.length) / scene.frames)];
+  let page = pages[Math.floor((frame * pages.length) / scene.frames)];
+  if (scene.direction && scene.speech_frames) {
+    const lines: string[] = [];
+    const words = scene.caption.trim().split(/\s+/);
+    while (words.length) {
+      const remaining = words.length;
+      let count = remaining;
+      if (remaining > 12) {
+        const target = Math.round(remaining / Math.ceil(remaining / 11));
+        const pauses = words
+          .slice(0, Math.min(12, remaining - 4))
+          .map((word, i) => (i >= 4 && /[,.!?…]$/.test(word) ? i + 1 : 0))
+          .filter(Boolean);
+        count =
+          pauses.sort(
+            (a, b) => Math.abs(a - target) - Math.abs(b - target),
+          )[0] || target;
+      }
+      while (count > 1 && words.slice(0, count).join(" ").length > 60) count--;
+      lines.push(words.splice(0, count).join(" "));
+    }
+    const weights = lines.map(
+      (l) => l.split(" ").length + 0.4 * (l.match(/[,.!?]/g)?.length ?? 0),
+    );
+    let left =
+      (frame / scene.speech_frames) * weights.reduce((a, b) => a + b, 0);
+    page = lines[weights.findIndex((w) => (left -= w) < 0)] ?? "";
+  }
+  if (scene.direction?.titles === "clean") return null;
+  if (scene.direction?.titles === "subtitle")
+    return (
+      <AbsoluteFill
+        style={{
+          justifyContent: "flex-end",
+          alignItems: "center",
+          paddingBottom: 52,
+          background: "linear-gradient(transparent 66%,rgba(4,12,24,.72))",
+        }}
+      >
+        <div
+          style={{
+            color: "#fffcf4",
+            fontFamily: "DejaVu Sans",
+            fontSize: 31,
+            lineHeight: 1.42,
+            textAlign: "center",
+            maxWidth: 1060,
+            textShadow: "0 2px 6px #000",
+          }}
+        >
+          {page}
+        </div>
+      </AbsoluteFill>
+    );
   return (
     <AbsoluteFill
       style={{
@@ -15,7 +68,7 @@ export const Titles = ({ scene, frame }: { scene: Scene; frame: number }) => {
       }}
     >
       <div style={{ fontSize: 17, letterSpacing: 5, color: "#ffcf92" }}>
-        CHƯƠNG {scene.id}
+        {scene.chapterLabel ?? "CẢNH"} {scene.id}
       </div>
       <div
         style={{

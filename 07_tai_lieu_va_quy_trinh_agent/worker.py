@@ -18,9 +18,12 @@ from video import FRONT
 
 
 def sources(job):
-    return [
-        digest(api.resources.source(s.image)) if s.image else None for s in job.scenes
-    ]
+    hashes = []
+    for s in job.scenes:
+        hashes.append(digest(api.resources.source(s.image)) if s.image else None)
+        if s.direction:
+            hashes.extend(digest(api.resources.source(x.image)) for x in s.direction.layers)
+    return hashes
 
 
 def work(job, step, folder, state, log):
@@ -43,7 +46,7 @@ def work(job, step, folder, state, log):
     ):
         raise ValueError("Job đã thay đổi. Chạy lại từ đầu")
     if step == "brief":
-        write(api.ART / "briefs" / (job.id + ".json"), api.resources.plan(job, folder))
+        write(api.brief_path(job), api.resources.plan(job, folder))
         ctx["sources"] = sources(job)
         write(token, ctx)
         return "ok"

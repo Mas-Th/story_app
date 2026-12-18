@@ -1,4 +1,4 @@
-import json, time
+import json, time, os
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from http.client import HTTPException
@@ -36,7 +36,7 @@ def generate(model, prompt, schema, seed=19):
             dict(role="user", content=prompt),
         ],
         options=dict(
-            num_ctx=4096, num_predict=1350, temperature=0.64, seed=seed, num_thread=8
+            num_ctx=4096, num_predict=1350, temperature=0.64, seed=seed, num_thread=max(1, min(len(os.sched_getaffinity(0)), int(os.getenv("YT_OLLAMA_THREADS", "8"))))
         ),
     )
     for attempt in range(3):

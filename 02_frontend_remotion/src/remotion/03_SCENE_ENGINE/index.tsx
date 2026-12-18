@@ -1,3 +1,7 @@
+import { StoryGraphic } from "../04_ELEMENT_ENGINE/StoryGraphic";
+import { FocusFrame } from "../06_CINEMATIC_ENGINE/FocusFrame";
+import { Embers } from "../07_VFX_ENGINE/Embers";
+import { Heading } from "../09_POST_PRODUCTION/Heading";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import type { Scene } from "../01_VIDEO_CONFIG";
 import { Artwork } from "../04_ELEMENT_ENGINE";
@@ -11,12 +15,30 @@ export const Shot = ({ scene }: { scene: Scene }) => {
   const t = progress(frame, scene.frames);
   return (
     <AbsoluteFill style={{ background: "#071727" }}>
-      <Camera motion={scene.motion} t={t}>
-        <Artwork scene={scene} t={t} />
-      </Camera>
-      <Atmosphere />
+      <FocusFrame scene={scene} frame={frame} t={t}>
+        <Camera motion={scene.motion} t={t}>
+          <Artwork scene={scene} t={t} />
+        </Camera>
+      </FocusFrame>
+      {scene.graphic && (
+        <StoryGraphic
+          kind={scene.graphic}
+          labels={scene.graphicLabels}
+          frame={frame}
+          t={t}
+        />
+      )}
+      {scene.direction?.embers && <Embers scene={scene} frame={frame} t={t} />}
+      {scene.direction?.heading && (
+        <Heading heading={scene.direction.heading} frame={frame} />
+      )}
+      {(!scene.direction || scene.direction.titles === "classic") && (
+        <Atmosphere />
+      )}
       <Titles scene={scene} frame={frame} />
-      {scene.audio && <Narration path={scene.audio} />}
+      {scene.audio && (
+        <Narration gain={scene.direction?.voice_gain} path={scene.audio} />
+      )}
     </AbsoluteFill>
   );
 };

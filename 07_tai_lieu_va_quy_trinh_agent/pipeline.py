@@ -31,7 +31,8 @@ ROOT = FRONT.parent
 ART = ROOT / "04_kiem_soat_tai_nguyen_va_xay_dung_hinh_anh"
 CONVERT = ROOT / "05_chuyen_doi_hinh_anh_va_kiem_tra"
 PRESETS = ROOT / "06_thu_vien_chuyen_dong/presets.json"
-sys.path.extend([str(ART), str(CONVERT)])
+sys.path.extend([str(ART), str(CONVERT), str(ROOT / "13_layers")])
+import planes
 import images
 import resources
 
@@ -42,10 +43,17 @@ def motion_presets():
     }
 
 
+def brief_path(job):
+    trial = ROOT / "DATA/99_thu_nghiem" / job.id
+    if trial.is_dir() and (FRONT / "output" / job.id).resolve() == trial / "output":
+        return trial / "brief.json"
+    return ART / "briefs" / (job.id + ".json")
+
+
 def prepare_images(job, state, folder):
     motions = motion_presets()
     briefs = resources.plan(job, folder)
-    write(ART / "briefs" / (job.id + ".json"), briefs)
+    write(brief_path(job), briefs)
     assets = FRONT / "public/asset" / job.id
     assets.mkdir(parents=True, exist_ok=True)
     pictures = {}
@@ -67,6 +75,7 @@ def prepare_images(job, state, folder):
             )
             pictures[scene.id] = target.relative_to(FRONT / "public").as_posix()
 
+        planes.prepare(scene, assets, pictures, hashes, state, resources.source)
     return motions, pictures, hashes
 
 
@@ -88,7 +97,17 @@ def prepare_voice(job, state, folder, stack, motions, pictures, hashes):
                 if port not in started:
                     stack.enter_context(local_service(folder / "logs/tts.log", port))
                     started.add(port)
-            request_audio(scene.text, job.voice_id, tmp, port)
+            request_audio(scene.text, scene.voice_id or job.voice_id, tmp, port)
+            if scene.speed != 1:
+                paced = tmp.with_name(tmp.name + ".paced.wav")
+                try:
+                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp),
+                                    "-af", f"atempo={scene.speed}", "-ar", "48000",
+                                    str(paced)], check=True)
+                    samples(paced)
+                    paced.replace(tmp)
+                finally:
+                    paced.unlink(missing_ok=True)
         finally:
             ports.put(port)
 
@@ -96,7 +115,8 @@ def prepare_voice(job, state, folder, stack, motions, pictures, hashes):
         path = assets / (scene.id + ".wav")
         return state.produce(
             "audio/" + scene.id,
-            [version("vieneu"), scene.text, job.voice_id],
+            [version("vieneu"), scene.text, scene.voice_id or job.voice_id]
+            + ([] if scene.speed == 1 else ["atempo", scene.speed]),
             path,
             partial(speak, scene),
         )
@@ -113,9 +133,11 @@ def prepare_voice(job, state, folder, stack, motions, pictures, hashes):
                 title=scene.title,
                 caption=scene.text,
                 frames=frames,
+                speech_frames=math.ceil(samples(path) / 1600) if scene.direction else None,
                 motion=motions[scene.motion],
                 three=scene.three,
                 image=pictures.get(scene.id),
+                direction=planes.resolve(scene, pictures),
                 audio=path.relative_to(FRONT / "public").as_posix(),
             )
         )
@@ -160,7 +182,9 @@ def raw_key(folder, hashes):
         )
         return key
     soundtrack = json.loads((folder / "job.json").read_text()).get("soundtrack")
-    if soundtrack:
+    if soundtrack == "silk":
+        common.append(digest(ROOT / "15_sound/silk.py"))
+    elif soundtrack:
         common.extend([soundtrack, digest(Path(__file__).with_name("rain.py"))])
     src = FRONT / "src"
     return fingerprint(
@@ -170,7 +194,9 @@ def raw_key(folder, hashes):
             [
                 (str(p.relative_to(src)), digest(p))
                 for p in sorted(src.rglob("*"))
-                if p.is_file()
+                if p.is_file() and p.relative_to(src).as_posix() not in {
+                    "remotion/01_VIDEO_CONFIG/active.ts", "remotion/01_VIDEO_CONFIG/catalog.ts"
+                }
             ],
         ]
     )
@@ -237,7 +263,13 @@ def publish(folder, hashes, frames, key, state, log):
             return film.finish(folder, hashes, state, log, temp)
         state.mark("running", "render")
         render(folder / "timeline.json", temp, log)
-        if json.loads((folder / "job.json").read_text()).get("soundtrack") == "rain":
+        soundtrack = json.loads((folder / "job.json").read_text()).get("soundtrack")
+        if soundtrack == "silk":
+            sys.path.insert(0, str(ROOT / "15_sound"))
+            import silk
+            state.mark("running", "score")
+            silk.mix(temp, folder / "timeline.json", frames, log)
+        elif soundtrack == "rain":
             import rain
 
             state.mark("running", "score")
@@ -284,6 +316,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("job")
     parser.add_argument("--prepare-only", action="store_true")
+    parser.add_argument("--preview", action="store_true")
     parser.add_argument("--versions", action="store_true")
     parser.add_argument("--restore", metavar="v001")
     args = parser.parse_args()
@@ -313,7 +346,11 @@ def main():
         if args.versions:
             manage(folder, args.restore)
         else:
-            run(job, folder, args.prepare_only)
+            if args.preview:
+                from studio_preview import activate
+                activate(job, folder, run)
+            else:
+                run(job, folder, args.prepare_only)
 
 
 if __name__ == "__main__":

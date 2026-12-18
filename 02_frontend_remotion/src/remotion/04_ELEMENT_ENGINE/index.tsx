@@ -1,9 +1,42 @@
-import { Img } from "remotion";
+import { AbsoluteFill, Img } from "remotion";
 import type { Scene } from "../01_VIDEO_CONFIG";
 import { asset } from "../02_ASSET_MANAGER";
+import { Coast, shift } from "./Coast";
 import { Orbit } from "./Orbit";
 
 export const Artwork = ({ scene, t }: { scene: Scene; t: number }) => {
+  const d = scene.direction;
+  if (!d) return <Base scene={scene} t={t} />;
+  const filter = {
+    neutral: "none",
+    warm: "sepia(.2) saturate(1.2)",
+    cool: "hue-rotate(12deg) saturate(.84)",
+  }[d.grade];
+  return (
+    <AbsoluteFill style={{ filter }}>
+      <Base scene={scene} t={t} />
+      {d.layers.map(({ image, depth }) => (
+        <svg
+          key={image}
+          viewBox="0 0 1280 720"
+          style={{ position: "absolute", inset: 0 }}
+        >
+          <foreignObject
+            width="1280"
+            height="720"
+            transform={shift(scene, t, depth)}
+          >
+            <Img src={asset(image)} width={1280} height={720} />
+          </foreignObject>
+        </svg>
+      ))}
+    </AbsoluteFill>
+  );
+};
+
+const Base = ({ scene, t }: { scene: Scene; t: number }) => {
+  if (scene.direction?.art === "coast" && !scene.image)
+    return <Coast scene={scene} t={t} />;
   if (scene.three) return <Orbit t={t} />;
   if (scene.image)
     return (
@@ -38,6 +71,7 @@ export const Artwork = ({ scene, t }: { scene: Scene; t: number }) => {
           return (
             <polygon
               key={color}
+              transform={shift(scene, t, (i + 1) / 5)}
               fill={color}
               points={"0,720 " + points + " 1280,720"}
             />

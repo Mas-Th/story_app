@@ -1,5 +1,42 @@
 {
   "$defs": {
+    "Focus": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "start": {
+          "maximum": 2,
+          "minimum": 1,
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "maximum": 2,
+          "minimum": 1,
+          "title": "End",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "start",
+        "end"
+      ],
+      "title": "Focus",
+      "type": "object"
+    },
     "Motion": {
       "additionalProperties": false,
       "properties": {
@@ -30,9 +67,172 @@
       "title": "Motion",
       "type": "object"
     },
+    "RenderDirection": {
+      "additionalProperties": false,
+      "properties": {
+        "focus": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Focus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "embers": {
+          "default": false,
+          "title": "Embers",
+          "type": "boolean"
+        },
+        "cue": {
+          "anyOf": [
+            {
+              "enum": [
+                "bell",
+                "arrow",
+                "drum",
+                "silence"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cue"
+        },
+        "heading": {
+          "anyOf": [
+            {
+              "maxLength": 42,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Heading"
+        },
+        "mode": {
+          "enum": [
+            "2d",
+            "2.5d"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "art": {
+          "default": "landscape",
+          "enum": [
+            "landscape",
+            "coast"
+          ],
+          "title": "Art",
+          "type": "string"
+        },
+        "layers": {
+          "items": {
+            "$ref": "#/$defs/RenderPlane"
+          },
+          "maxItems": 6,
+          "title": "Layers",
+          "type": "array"
+        },
+        "travel": {
+          "default": 3,
+          "maximum": 6,
+          "minimum": -6,
+          "title": "Travel",
+          "type": "number"
+        },
+        "grade": {
+          "default": "neutral",
+          "enum": [
+            "neutral",
+            "warm",
+            "cool"
+          ],
+          "title": "Grade",
+          "type": "string"
+        },
+        "titles": {
+          "default": "subtitle",
+          "enum": [
+            "classic",
+            "subtitle",
+            "clean"
+          ],
+          "title": "Titles",
+          "type": "string"
+        },
+        "voice_gain": {
+          "default": 1,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Voice Gain",
+          "type": "number"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "RenderDirection",
+      "type": "object"
+    },
+    "RenderPlane": {
+      "additionalProperties": false,
+      "properties": {
+        "image": {
+          "pattern": "^asset/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+\\.png$",
+          "title": "Image",
+          "type": "string"
+        },
+        "depth": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Depth",
+          "type": "number"
+        }
+      },
+      "required": [
+        "image",
+        "depth"
+      ],
+      "title": "RenderPlane",
+      "type": "object"
+    },
     "Shot": {
       "additionalProperties": false,
       "properties": {
+        "speech_frames": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speech Frames"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RenderDirection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "id": {
           "pattern": "^[a-zA-Z0-9_-]{1,48}$",
           "title": "Id",

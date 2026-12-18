@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "id": "studio-modes",
+  "voice_id":"Anh Khôi",
+  "scenes": [
+    {"id":"01","title":"Hải đăng","text":"Bên kia vịnh, ngọn hải đăng vừa lên đèn.","motion":"still","direction":{"mode":"2d","art":"coast"}},
+    {"id":"02","title":"Cánh buồm","text":"Qua bãi cỏ ven bờ, một cánh buồm dần hiện ra.","motion":"still","direction":{"mode":"2.5d","art":"coast","travel":-6}},
+    {"id":"03","title":"Phía núi","text":"Phía sau làng, nắng còn vương trên những đỉnh núi.","motion":"pull","direction":{"mode":"2.5d","travel":5,"grade":"warm"}}
+  ]
+}

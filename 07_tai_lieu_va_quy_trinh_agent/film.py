@@ -7,7 +7,7 @@ import sys
 from checkpoint import digest
 from video import FRONT, check, execute, render
 
-PROJECT = FRONT.parent / "12_nguyet_lau"
+PROJECT = FRONT.parent / "112_nguyet_lau"
 STYLE = "Fontname=Noto Sans,Fontsize=15,PrimaryColour=&H00FAF9FF,OutlineColour=&H680C0807,BorderStyle=1,Outline=1.1,Shadow=0.5,MarginV=17,Alignment=2"
 
 
@@ -30,6 +30,7 @@ def keys(folder, hashes):
         digest(folder / "film.json"),
         hashes[:24],
         digest(FRONT / "films/NguyetLau.tsx"),
+        digest(FRONT / "films/MoonFilm.tsx"),
         digest(FRONT / "package-lock.json"),
         digest(FRONT / "remotion.config.ts"),
     ]

@@ -1,10 +1,17 @@
+import json
 from contracts_v1 import Job
 from story_scenes import scenes
 from checkpoint import commit, write
 
 
+def make_job(folder, s, i, c):
+    cast = folder / "voices.json"
+    voices = json.loads(cast.read_text()) if cast.exists() else None
+    return Job(version=1, id=f"{s.id}-{i:04}", scenes=scenes(c, voices, i))
+
+
 def export(folder, s, i, c):
-    job = Job(version=1, id=f"{s.id}-{i:04}", scenes=scenes(c))
+    job = make_job(folder, s, i, c)
     jobs = folder / "jobs"
     jobs.mkdir(exist_ok=True)
     path = jobs / (job.id + ".json")

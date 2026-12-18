@@ -6,7 +6,7 @@ from scipy.signal import butter, sosfilt
 from video import execute
 
 
-def mix(path, frames, log):
+def music_track(wav, frames):
     sr = 48000
     dur = frames / 30
     # A one-minute loop, independent of job length.
@@ -43,8 +43,14 @@ def mix(path, frames, log):
     )
     music += rain * 0.009 * (1 - t / 60) ** 2
     music *= np.minimum(t * 2, 1) * np.clip((60 - t) / 2, 0, 1)
-    wav = path.with_name("music.wav")
     sf.write(wav, music, sr)
+
+
+
+def mix(path, frames, log):
+    dur = frames / 30
+    wav = path.with_name("music.wav")
+    music_track(wav, frames)
     dest = path.with_name("scored.mp4")
     execute(
         [

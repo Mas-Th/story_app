@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "mode": "2.5d",
+  "location": "tram",
+  "locations": {"tram": {"art": "coast", "description": "Trạm vô tuyến ven biển lúc chạng vạng"}},
+  "notes": [{"terms": ["ắc quy", "đèn pin"], "text": "Nguồn sáng hẹp, ánh sáng ngoài trời xanh lạnh."}],
+  "cast": {"binh": {"appearance": "Bình mặc áo học sinh, tay trái bó bột."}},
+  "camera": {"grade": "cool", "titles": "subtitle"},
+  "sound": {"bed": "rain"},
+  "shots": {
+    "001": {"characters": ["binh"], "heading": "TẦN SỐ CỦA BA"},
+    "002": {"mode": "2d", "focus": {"x":0.25,"y":0.4,"start":1,"end":1.25}},
+    "003": {"camera": {"motion":"left", "grade":"cool"}}
+  }
+}

@@ -1,6 +1,32 @@
 export const format = { width: 1280, height: 720, fps: 30 };
 export type Motion = { from: number; to: number; pan: number };
 export type Scene = {
+  graphicLabels?: string[];
+  graphic?:
+    | "radio"
+    | "notebook"
+    | "map"
+    | "scale"
+    | "token"
+    | "verdict"
+    | "pills"
+    | "cart"
+    | "lid";
+  chapterLabel?: string;
+  speech_frames?: number;
+  direction?: {
+    focus?: { x: number; y: number; start: number; end: number } | null;
+    heading?: string | null;
+    embers?: boolean;
+    cue?: string | null;
+    mode: "2d" | "2.5d";
+    art: "landscape" | "coast";
+    layers: { image: string; depth: number }[];
+    travel: number;
+    grade: "neutral" | "warm" | "cool";
+    titles: "classic" | "subtitle" | "clean";
+    voice_gain: number;
+  };
   id: string;
   title: string;
   caption: string;
@@ -10,7 +36,7 @@ export type Scene = {
   audio: string | null;
   three: boolean;
 };
-export type TimelineProps = { version: 1; scenes: Scene[] };
+export type TimelineProps = { version: 1; scenes: Scene[]; music?: string };
 export const duration = ({ scenes, version }: TimelineProps) => {
   if (
     version !== 1 ||

@@ -7,7 +7,7 @@ import json, subprocess
 from paths import ROOT
 from writer import Chapter
 from contracts_v1 import Job
-from story_scenes import scenes
+from export_story import make_job
 from intake import read_job
 
 
@@ -24,7 +24,7 @@ def validate_jobs(folder, s, m, until=None):
         source = folder / "chapters" / f"{i:04}" / "final.json"
         if Chapter.model_validate_json(source.read_bytes()) != c:
             raise ValueError(f"Bản chốt đã bị thay đổi: {source}")
-        expected = Job(version=1, id=f"{s.id}-{i:04}", scenes=scenes(c))
+        expected = make_job(folder, s, i, c)
         path = folder / "jobs" / (expected.id + ".json")
         if read_job(path) != expected:
             raise ValueError(f"Job khác bản chốt: {path}")
@@ -42,6 +42,8 @@ def approved(folder, s, paths, create):
     with TemporaryDirectory(dir=folder) as temp:
         dest = Path(temp) / "approved"
         dest.mkdir()
+        if (folder / "voices.json").exists():
+            (dest / "voices.json").write_bytes((folder / "voices.json").read_bytes())
         chapters = []
         for i, _ in enumerate(paths, 1):
             source = folder / "chapters" / f"{i:04}"

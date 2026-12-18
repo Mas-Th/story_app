@@ -97,11 +97,11 @@ Bên bờ, một chiếc thuyền vừa cập bến.
 
 ### Phim có thời lượng cố định
 
-Xem mẫu `13_loi_hen_moc_lan/job.json`. Với phim dùng Remotion mặc định, đặt `target_seconds` theo giây nguyên từ 1 đến 3600. Sau khi có giọng đọc và khoảng nghỉ, hệ thống chia đều số khung hình dư vào cuối từng cảnh ở 30 fps. Nếu lời dài quá, rút ngắn kịch bản theo thông báo rồi gửi lại. Bỏ trường này để giữ thời lượng tự nhiên.
+Xem mẫu `113_loi_hen_moc_lan/job.json`. Với phim dùng Remotion mặc định, đặt `target_seconds` theo giây nguyên từ 1 đến 3600. Sau khi có giọng đọc và khoảng nghỉ, hệ thống chia đều số khung hình dư vào cuối từng cảnh ở 30 fps. Nếu lời dài quá, rút ngắn kịch bản theo thông báo rồi gửi lại. Bỏ trường này để giữ thời lượng tự nhiên.
 
 Đặt `soundtrack` thành `"rain"` để trộn tiếng mưa và nhạc nền sau khi dựng, trước khi xuất bản cục bộ. Bỏ trường này nếu chỉ cần giọng đọc.
 
-Đặt MocLan01.png đến MocLan04.png trong inbox của 04, chạy `./queue.sh add 13_loi_hen_moc_lan/job.json` rồi chạy WF1_Write một lần. WF1 gọi WF2_Image. Theo dõi bằng `./queue.sh status`, kiểm tra phiên bản bằng `./versions.sh loi-hen-moc-lan`. Khi bị ngắt, xem hướng dẫn khôi phục trong AGENTS.md ở thư mục gốc.
+Đặt MocLan01.png đến MocLan04.png trong inbox của 04, chạy `./queue.sh add 113_loi_hen_moc_lan/job.json` rồi chạy WF1_Write một lần. WF1 gọi WF2_Image. Theo dõi bằng `./queue.sh status`, kiểm tra phiên bản bằng `./versions.sh loi-hen-moc-lan`. Khi bị ngắt, xem hướng dẫn khôi phục trong AGENTS.md ở thư mục gốc.
 
 
 ### Nhiều bộ và nhiều chương
@@ -140,3 +140,13 @@ Mỗi công việc có số seq. Dùng bộ ba mã lô, seq và bước để đ
 ### Nhận chương từ 08
 
 `./story.sh check TEN_BO` đối chiếu bản chốt với Job v1 của 07, `./story.sh enqueue TEN_BO` nạp hàng đợi. Chỉ dùng thư mục jobs của bộ nếu cần thêm thủ công. Thư mục gốc của bộ còn chứa đề cương và thống kê ngoài hợp đồng video.
+
+## Cảnh có chỉ dẫn dựng
+
+Job v1 nhận thêm direction tùy chọn, timeline giữ đường dẫn ảnh lớp đã chuẩn hóa và speech_frames cho phụ đề. Khi thiếu direction, cách tuần tự hóa cảnh gốc được giữ để bản duyệt của 08 vẫn khớp. CLI và worker dùng chung prepare_images, prepare_voice, render_key và publish. Xem [kế hoạch v2 và mẫu](../10_director/README.md).
+
+### Đổi giọng trong cùng job
+
+Mỗi phần tử scenes của Job v1 có thể bổ sung `"voice_id": "Quỳnh Anh", "speed": 1.4`. Giọng cảnh được ưu tiên trước giọng chung. Tốc độ từ 0.6 tới 2, mặc định 1. API TTS vẫn nhận text và voice_id. Pipeline điều chỉnh tốc độ WAV bằng atempo trước khi tính số khung hình và giữ cache riêng theo giọng, tốc độ.
+
+Trong bộ truyện có bản xem AI, tệp episodes.json chứa ví dụ `{"chaptersPerEpisode":4}` sẽ tạo thêm mục Tap-01 khi đã đủ bốn chương tương ứng. Studio phát nối các timeline có sẵn. Mỗi chương vẫn có mục riêng. Nếu thiếu một chương, tập chứa chương đó sẽ tạm ẩn.

@@ -19,8 +19,6 @@ backups/
 /08_ollama_story_engine/database/.model.lock
 /*_*/memory.sqlite*
 
-cat >> .gitignore <<'EOF'
-
 # Python virtual environments
 .venv/
 venv/
@@ -64,4 +62,25 @@ secrets.json
 # Operating system
 .DS_Store
 Thumbs.db
-EOF
+
+# Studio writes local timelines and the library on demand.
+/02_frontend_remotion/src/remotion/01_VIDEO_CONFIG/active.ts
+/02_frontend_remotion/src/remotion/01_VIDEO_CONFIG/catalog.ts
+
+# New three-digit series and editorial notes stay local. Tracked samples remain tracked.
+/[1-9][0-9][0-9]*_*/
+/DATA/02_shared_assets/edits/
+
+# Local library views, test results and source media
+/DATA/01_bo/
+/DATA/99_thu_nghiem/*/
+!/DATA/99_thu_nghiem/00_mau/
+/DATA/99_thu_nghiem/00_mau/thu-kho-115.json
+!/DATA/99_thu_nghiem/tan-so-cua-ba-baseline/
+/DATA/00_dang_xem
+/DATA/02_shared_assets/media
+/DATA/02_shared_assets/index.json
+/02_frontend_remotion/public/shared/
+/DATA/02_shared_assets/tranh/
+/DATA/02_shared_assets/nhac/
+/08_ollama_story_engine/database/.auto.lock

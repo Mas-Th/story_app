@@ -1,5 +1,17 @@
 # YouTube local · Từ lời dẫn đến MP4
 
+[Chạy tự động tới Studio](08_ollama_story_engine/docs/auto-preview.md) · [Mẫu 2D và 2.5D](DATA/99_thu_nghiem/00_mau/studio-modes.json)
+
+[Mở kho DATA theo bộ và bản thử](DATA/README.md) · [Đang xem](DATA/00_dang_xem/) · [Studio](http://127.0.0.1:3000/MyComp)
+
+Để xem trực tiếp, chạy `./preview.sh DATA/99_thu_nghiem/00_mau/studio-modes.json` rồi mở [Studio MyComp](http://127.0.0.1:3000/MyComp). [Hướng dẫn preview](02_frontend_remotion/README.md).
+
+## Quy trình hình ảnh
+
+Quy trình chính không cài đặt, khởi động hay gọi ComfyUI. Dùng tranh đã duyệt trong [inbox của 04](04_kiem_soat_tai_nguyen_va_xay_dung_hinh_anh/README.md) hoặc đồ họa dựng sẵn trong Remotion. Khi cần tranh nhân vật mới, tạo và duyệt tranh riêng trước khi gắn tên tệp vào job. Nếu job khai báo tệp thiếu, bước kiểm tra sẽ dừng để bổ sung đúng ảnh.
+
+Chạy `./verify.sh --render` để kiểm tra và xuất MP4 mẫu. Lệnh `./auto.sh` và `./preview.sh` chỉ chuẩn bị bản xem. Sau khi duyệt, dùng `./produce.sh <job.json>` để kết xuất. Việc đăng YouTube vẫn làm riêng.
+
 Chạy tại `~/youtube`. Một job JSON mô tả các cảnh theo thứ tự. Lệnh dưới đây dùng lại server TTS hiện có hoặc mở một API tạm khi cần âm thanh mới. Không cần mở Studio hoặc n8n để xuất video.
 
 ```bash
@@ -45,10 +57,14 @@ flowchart TD
 - Cài mới trên Linux với Python 3.12, Node 22.13+, npm, ffmpeg và ffprobe. Tạo venv bằng `python3 -m venv 01_backend_tts/.venv` rồi chạy `01_backend_tts/.venv/bin/python -m pip install -r 01_backend_tts/requirements.txt`. Trong 02 chạy `npm ci` và `npx remotion browser ensure`. n8n CLI chỉ cần khi dùng 03 hoặc chạy cả nhóm. Lần đầu cần mạng để tải trình duyệt và model.
 - Chỉ lưu mã, hợp đồng và mẫu không chứa bí mật vào Git. Dữ liệu n8n, WAV, ảnh nguồn, timeline và output cần được sao lưu riêng theo nhu cầu.
 
+## Nội dung riêng trên máy
+
+Git chỉ lưu mã, tài liệu và các mẫu đã công khai. Thư mục bộ mới có số từ ba chữ số, ghi chú biên tập, danh mục Studio, ảnh, giọng và kết quả dựng được bỏ qua. Tệp mẫu đã được Git theo dõi vẫn có thể thay đổi. Tạo bộ riêng để viết truyện mới và sao lưu dữ liệu cục bộ riêng.
+
 ## Quản lý bản dựng
 
 ```bash
-bash 12_nguyet_lau/build.sh
+bash 112_nguyet_lau/build.sh
 ./versions.sh nguyet-lau
 ./versions.sh nguyet-lau --restore v001
 ```
@@ -63,7 +79,7 @@ Trên Linux Mint mở System Monitor bằng `gnome-system-monitor`. Dùng `top` 
 
 ```bash
 cd ~/youtube
-./queue.sh add 07_tai_lieu_va_quy_trinh_agent/examples/demo.json 12_nguyet_lau/job.json
+./queue.sh add 07_tai_lieu_va_quy_trinh_agent/examples/demo.json 112_nguyet_lau/job.json
 ./queue.sh status
 ```
 
@@ -73,4 +89,14 @@ cd ~/youtube
 
 ## Viết truyện local
 
-Dùng [08 · Ollama Story Engine](08_ollama_story_engine/README.md) để tạo đề cương, chương truyện và job video. Giữ nội dung riêng ở thư mục 11 trở đi. Bộ thử 14_chuyen_do_luc_ba_gio có bản thảo và phản biện thực tế. Lệnh `./story.sh check 14_chuyen_do_luc_ba_gio` kiểm tra chuyển giao mà không khởi động render.
+Dùng [08 · Ollama Story Engine](08_ollama_story_engine/README.md) để tạo đề cương, chương truyện và job video. Giữ nội dung riêng ở thư mục 111 trở đi. Bộ thử 114_chuyen_do_luc_ba_gio có bản thảo và phản biện thực tế. Khi mới tải mã nguồn, có thể dùng trực tiếp job JSON trong `approved/jobs/` của bộ mẫu. Lệnh `./story.sh check` cần biên nhận trong memory.sqlite trên máy đã viết truyện.
+
+## Làm video 2D và 2.5D
+
+Xem [hướng dẫn đạo diễn](10_director/README.md). Dùng chung kịch bản, ảnh, giọng, hàng đợi và phiên bản. Các thư mục 09–16 chứa hệ thống, các bộ nội dung hiện dùng số từ 111. Mẫu dưới đây có ba cảnh và dùng đồ họa dựng sẵn.
+
+```bash
+./direct.sh DATA/99_thu_nghiem/00_mau/studio-modes.json
+./produce.sh DATA/99_thu_nghiem/00_mau/studio-modes.json
+01_backend_tts/.venv/bin/python 16_quality/review.py DATA/99_thu_nghiem/00_mau/studio-modes.json
+```

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "cast": {
+    "lam-kieu": {"appearance":"Lâm Kiêu, tướng trẻ mặc giáp đen viền vàng, áo choàng đen."},
+    "hong-y": {"appearance":"Hồng Y mặc lụa đỏ, cầm quạt có hình chim én."},
+    "thanh-truc": {"appearance":"Thanh Trúc áo xanh, đàn tì bà."},
+    "bach-nguyet": {"appearance":"Bạch Nguyệt mặc áo trắng, dải lụa dài."},
+    "binh": {"appearance":"Bình là em trai An, mặc áo học sinh, tay trái bó bột."},
+    "an": {"appearance":"An là chị của Bình, thợ điện tại trạm vô tuyến."}
+  },
+  "locations": {
+    "nl-dai-sanh":{"image":"NL00.png","description":"Đại sảnh Nguyệt Lâu"},
+    "nl-quat":{"image":"NL01.png","description":"Hồng Y và chiếc quạt"},
+    "nl-ti-ba":{"image":"NL02.png","description":"Thanh Trúc bên lan can"},
+    "nl-lua-trang":{"image":"NL03.png","description":"Bạch Nguyệt bên hồ"},
+    "nl-ho-den":{"image":"NL04.png","description":"Đèn hoa trên mặt hồ"},
+    "nl-giuong-cung":{"image":"NL05.png","description":"Giương cung"},
+    "nl-cuu-thuyen":{"image":"NL06.png","description":"Cứu thuyền giữa dòng"},
+    "nl-tiec-ruou":{"image":"NL07.png","description":"Tiệc rượu"},
+    "nl-ket":{"image":"NL08.png","description":"Đoạn kết ở Nguyệt Lâu"},
+    "ml-01":{"image":"MocLan01.png","description":"Mộc Lan · 01"},
+    "ml-02":{"image":"MocLan02.png","description":"Mộc Lan · 02"},
+    "ml-03":{"image":"MocLan03.png","description":"Mộc Lan · 03"},
+    "ml-04":{"image":"MocLan04.png","description":"Mộc Lan · 04"},
+    "ven-bien":{"art":"coast","description":"Vịnh biển và hải đăng"},
+    "mien-nui":{"art":"landscape","description":"Núi đồi trong sương"}
+  },
+  "cameras": {
+    "tien-am":{"motion":"push","grade":"warm","titles":"subtitle","travel":3},
+    "lui-lanh":{"motion":"pull","grade":"cool","titles":"subtitle","travel":-3},
+    "lia-trai":{"motion":"left","grade":"neutral","titles":"subtitle","travel":-4},
+    "lia-phai":{"motion":"right","grade":"neutral","titles":"subtitle","travel":4},
+    "tinh":{"motion":"still","grade":"neutral","titles":"subtitle","travel":0}
+  },
+  "sounds": {
+    "mua":{"bed":"rain","voice_gain":1},
+    "co-phong":{"bed":"silk","voice_gain":1},
+    "loi-ke":{"bed":"off","voice_gain":1}
+  }
+}

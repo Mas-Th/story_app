@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "shared": true,
+  "location": "ven-bien",
+  "mode": "2.5d",
+  "camera": "tien-am",
+  "sound": "mua",
+  "shots": {
+    "001": {"characters": ["binh", "an"], "heading": "TẦN SỐ CỦA BA"},
+    "002": {"camera": "lia-trai"},
+    "003": {"camera": "lui-lanh"}
+  }
+}

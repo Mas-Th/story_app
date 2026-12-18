@@ -28,7 +28,8 @@ def plan(job, output):
         {
             "id": s.id,
             "brief": s.brief or s.title,
-            "mode": "three" if s.three else "image" if s.image else "landscape",
+            **({"direction": s.direction.model_dump()} if s.direction else {}),
+            "mode": s.direction.mode if s.direction else "three" if s.three else "image" if s.image else "landscape",
             "source": s.image,
             "target": "1280x720",
         }
