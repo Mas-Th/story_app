@@ -58,6 +58,14 @@ def enqueue(db, path):
         if old[0] != payload:
             raise ValueError(f"{job.id} đã có nội dung khác đang chờ")
         return False
+    # Only the latest terminal version is eligible for deduplication.
+    # A newer failed or changed version must remain eligible for processing.
+    latest = db.execute(
+        "SELECT stage,payload FROM jobs WHERE name=? ORDER BY seq DESC LIMIT 1",
+        (job.id,),
+    ).fetchone()
+    if latest and latest["stage"] == "done" and latest["payload"] == payload:
+        return False
     cur = db.execute(
         "INSERT INTO jobs(name,payload,stage) VALUES(?,?,'queued')", (job.id, payload)
     )

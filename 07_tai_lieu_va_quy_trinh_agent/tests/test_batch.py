@@ -40,6 +40,17 @@ class QueueTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             batch.advance(self.db, token, "render")
 
+    def test_completed_version_deduplication(self):
+        with self.db:
+            self.assertTrue(batch.enqueue(self.db, self.job))
+            self.db.execute("UPDATE jobs SET stage='done'")
+            self.assertFalse(batch.enqueue(self.db, self.job))
+            self.assertEqual(self.db.execute("SELECT count(*) FROM jobs").fetchone()[0], 1)
+            self.job.write_text("# Khởi hành\nNội dung mới.")
+            self.assertTrue(batch.enqueue(self.db, self.job))
+            self.db.execute("UPDATE jobs SET stage='failed' WHERE stage='queued'")
+            self.assertTrue(batch.enqueue(self.db, self.job))
+
     def test_not_found(self):
         with self.assertRaises(ValueError):
             batch.report(self.db, "missing")
