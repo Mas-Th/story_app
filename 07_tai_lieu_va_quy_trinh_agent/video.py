@@ -1,3 +1,4 @@
+import fcntl
 import json
 import os
 import re
@@ -11,7 +12,10 @@ FRONT = Path(__file__).resolve().parents[1] / "02_frontend_remotion"
 def execute(cmd, log, cwd=FRONT, frames=0):
     """Isolate the process group so a cancelled render cannot advance the pipeline."""
     print(f"Nhật ký: {log}", flush=True)
-    with log.open("a") as out:
+    with log.open("a") as out, (FRONT / "output/.bundle.lock").open("a") as guard:
+        bundling = cmd[0] == "node"
+        if bundling:
+            fcntl.flock(guard, fcntl.LOCK_EX)
         proc = subprocess.Popen(
             cmd,
             cwd=cwd,
@@ -24,6 +28,9 @@ def execute(cmd, log, cwd=FRONT, frames=0):
         try:
             last = -1
             for line in proc.stdout:
+                if bundling and ("Getting composition" in line or "Rendered " in line):
+                    fcntl.flock(guard, fcntl.LOCK_UN)
+                    bundling = False
                 out.write(line)
                 out.flush()
                 m = re.search(r"(Rendered|Encoded)\s+(\d+)/(\d+)", line)
@@ -71,7 +78,7 @@ def render(props, path, log, film=False):
     flags = (
         ["--concurrency=5", "--muted", "--crf=17", "--jpeg-quality=96"]
         if film
-        else ["--concurrency=1", "--audio-codec=aac"]
+        else ["--concurrency=2", "--audio-codec=aac"]
     )
     execute(
         [

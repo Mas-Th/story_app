@@ -38,3 +38,23 @@ Mẫu [local-render.json](workflows/local-render.json) chạy thủ công. Impor
 Mã thoát 0 và dòng cuối stdout là đường dẫn MP4. Khi lỗi, xem output/<job>/state.json ở 02. Chỉ một pipeline chạy mỗi lúc. Không bật tự thử lại trong n8n vì 01 và 07 đã xử lý lỗi tạm thời.
 
 Mẫu [Nguyệt Lâu](workflows/nguyet-lau.json) dùng cùng quy trình lưu phiên bản. Chạy thủ công sau khi import nếu cần. Cả hai mẫu trả đường dẫn final.mp4 ở dòng cuối khi thành công. Đọc current.json cùng thư mục để lấy version và sha256. Nếu cần giữ tham chiếu lâu dài, dùng versions/<version>.mp4. Mã thoát 130 là người dùng ngắt, không chuyển sang bước xử lý tiếp. Không cần thay đổi workflow nào đã gọi đúng lệnh CLI chung.
+
+## Hai workflow chính
+
+[WF1_Write](http://127.0.0.1:5678/workflow/MmWd2kfmouUJt0vh) có 8 node. [WF2_Image](http://127.0.0.1:5678/workflow/qnNvJD8PRIstvEyl) có 3 node và chỉ nhận lô từ WF1. Nguồn triển khai là [production.json](workflows/production.json). Hai mẫu cũ phía trên chỉ dùng để kiểm tra tương thích. Không cần nhập lại production.json trên máy đang sử dụng. File chứa ID cố định nên việc nhập có thể thay thế workflow trùng ID.
+
+```mermaid
+flowchart LR
+ A[WF1 • Thủ công] --> B[Nhận lô SQLite]
+ B --> C[Kiểm tra kịch bản]
+ C --> D[WF2 • Kiểm nguồn và lập brief]
+ D --> E[WF2 • Chuẩn hóa hình]
+ E --> F[WF1 • Giọng và timeline]
+ F --> G[Phân loại cache]
+ G --> H[Dựng hoặc dùng lại]
+ H --> I[Kiểm tra phiên bản]
+```
+
+Mỗi node Execute Command gọi script cố định `03_n8n/worker.sh`. Chỉ mã lô dạng hex đi qua biểu thức. Nguồn kịch bản nằm ở máy local. Không ghép nội dung vào shell. Mỗi bước chỉ nhận đúng lô và đúng thứ tự. Lỗi riêng từng video ghi vào SQLite. Nếu cuối lô có video lỗi, workflow báo lỗi dù những video khác đã hoàn thành. Kiểm tra queue.sh status trước khi thử lại.
+
+Bấm Execute workflow tại WF1_Write. Nếu đã thêm job vào hàng chờ, WF1 lấy toàn bộ job đang chờ ở thời điểm bắt đầu. Nếu trống, nó đọc active-job.json với đường dẫn tương đối từ gốc dự án. Dùng file TXT hoặc JSON. WF1 kiểm tra nội dung được cung cấp, không tự sáng tác truyện. WF2 chuẩn bị ảnh có sẵn, không gọi dịch vụ tạo ảnh trên mạng. Không có lịch, webhook hay lệnh tự đăng video.

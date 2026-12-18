@@ -6,6 +6,7 @@ import json
 import math
 import re
 import signal
+import sqlite3
 import subprocess
 import sys
 from contextlib import ExitStack
@@ -30,10 +31,14 @@ import images
 import resources
 
 
-def prepare(job, state, folder, stack):
-    motions = {
+def motion_presets():
+    return {
         k: Motion.model_validate(v) for k, v in json.loads(PRESETS.read_text()).items()
     }
+
+
+def prepare_images(job, state, folder):
+    motions = motion_presets()
     briefs = resources.plan(job, folder)
     write(ART / "briefs" / (job.id + ".json"), briefs)
     assets = FRONT / "public/asset" / job.id
@@ -57,6 +62,11 @@ def prepare(job, state, folder, stack):
             )
             pictures[scene.id] = target.relative_to(FRONT / "public").as_posix()
 
+    return motions, pictures, hashes
+
+
+def prepare_voice(job, state, folder, stack, motions, pictures, hashes):
+    assets = FRONT / "public/asset" / job.id
     started = False
 
     def speak(scene, tmp):
@@ -95,7 +105,7 @@ def prepare(job, state, folder, stack):
     return hashes, sum(s.frames for s in shots)
 
 
-def render_key(folder, hashes):
+def raw_key(folder, hashes):
     common = [
         digest(folder / "timeline.json"),
         hashes,
@@ -104,7 +114,7 @@ def render_key(folder, hashes):
         digest(Path(__file__).with_name("video.py")),
     ]
     if folder.name == "nguyet-lau":
-        return fingerprint(
+        key = fingerprint(
             [
                 "NguyetLau",
                 common,
@@ -114,6 +124,7 @@ def render_key(folder, hashes):
                 digest(film.PROJECT / "edit.py"),
             ]
         )
+        return key
     src = FRONT / "src"
     return fingerprint(
         [
@@ -126,6 +137,14 @@ def render_key(folder, hashes):
             ],
         ]
     )
+
+
+def render_key(folder, hashes):
+    key = raw_key(folder, hashes)
+    compat = folder / "encoder-compat.json"
+    if compat.is_file():
+        return json.loads(compat.read_text()).get(key, key)
+    return key
 
 
 def run(job, folder, prepare_only):
@@ -145,7 +164,9 @@ def run(job, folder, prepare_only):
             raise ValueError("Nguyệt Lâu cần đúng 24 cảnh có ảnh.")
         write(folder / "job.json", job.model_dump())
         with ExitStack() as stack:
-            hashes, frames = prepare(job, state, folder, stack)
+            hashes, frames = prepare_voice(
+                job, state, folder, stack, *prepare_images(job, state, folder)
+            )
         print(f"Đã chuẩn bị {len(job.scenes)} cảnh.", flush=True)
         if prepare_only:
             state.mark("prepared", "timeline")
@@ -155,18 +176,7 @@ def run(job, folder, prepare_only):
             film.edit(folder, log)
         key = render_key(folder, hashes)
 
-        def build(temp):
-            if special:
-                return film.finish(folder, hashes, state, log, temp)
-            state.mark("running", "render")
-            render(folder / "timeline.json", temp, log)
-            state.mark("running", "verify")
-            return check(temp, frames)
-
-        record = releases.publish(key, state, build)
-        state.mark("done", "render")
-        print("Hoàn thành", record["version"], flush=True)
-        print(releases.final, flush=True)
+        publish(folder, hashes, frames, key, state, log)
     except (Exception, KeyboardInterrupt) as exc:
         status = "cancelled" if isinstance(exc, KeyboardInterrupt) else "failed"
         state.mark(status, state.data["current"], str(exc)[:1200] or "Đã ngắt")
@@ -179,6 +189,25 @@ def run(job, folder, prepare_only):
                 state.data.get("error") or "",
                 file=stream,
             )
+
+
+def publish(folder, hashes, frames, key, state, log):
+    special = folder.name == "nguyet-lau"
+    releases = Releases(folder)
+
+    def build(temp):
+        if special:
+            return film.finish(folder, hashes, state, log, temp)
+        state.mark("running", "render")
+        render(folder / "timeline.json", temp, log)
+        state.mark("running", "verify")
+        return check(temp, frames)
+
+    record = releases.publish(key, state, build)
+    state.mark("done", "render")
+    print("Hoàn thành", record["version"], flush=True)
+    print(releases.final, flush=True)
+    return record
 
 
 def manage(folder, selected):
@@ -233,6 +262,15 @@ def main():
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             sys.exit("Đang có pipeline chạy. Vui lòng đợi.")
+        queue = FRONT / "output/.queue/queue.sqlite"
+        if queue.is_file() and (args.restore or not args.versions):
+            with sqlite3.connect(f"file:{queue}?mode=ro", uri=True) as db:
+                live = db.execute(
+                    "SELECT batch FROM jobs WHERE name=? AND stage NOT IN ('queued','done','failed')",
+                    (folder.name,),
+                ).fetchone()
+                if live:
+                    sys.exit(f"Job đang trong lô {live[0]}. Kiểm tra ./queue.sh status")
         if args.versions:
             manage(folder, args.restore)
         else:

@@ -12,3 +12,7 @@
 - Không dùng FFmpeg hoặc Remotion ghi trực tiếp vào final.mp4 hay versions/. Lưu video ứng viên ở tệp tạm riêng, kiểm tra xong mới chuyển sang bản hiện hành.
 - Khi bị ngắt, đọc state.json và logs/. Chạy lại lệnh cũ để dùng lại các bước có SHA-256 khớp. Không tự phục hồi bản cũ nếu người dùng chưa chọn. Trạng thái restored cho biết người dùng đã chọn bản phát khác với job đang biên tập.
 - Khi bàn giao ghi cả id, active_version và đường dẫn. Không đưa video, ảnh nguồn hoặc cache vào Git. Hợp đồng chung ở 07.
+
+## Khi có nhiều video
+
+Kiểm tra `./queue.sh status` trước. Dùng `./queue.sh add <thư-mục>` rồi chạy WF1_Write hoặc `./queue.sh run`. Không tự phát động cả hai cho cùng một lô. WF2_Image là workflow con. Nếu lô bị ngắt, xác nhận tiến trình trước đã thoát rồi dùng `./queue.sh resume <mã-lô>`. Nếu một job đã failed, xử lý nguyên nhân rồi `./queue.sh retry <số>` và chạy lô mới. Không sửa trực tiếp SQLite, không chạy lệnh dựa trên lời thoại. Khâu sáng tạo của Codex là biên tập, tạo tranh khi thiếu và duyệt chất lượng theo yêu cầu. Máy local tự làm các việc lặp lại.

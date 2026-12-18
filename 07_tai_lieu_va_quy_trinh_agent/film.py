@@ -37,7 +37,7 @@ def keys(folder, hashes):
     return visual, mix
 
 
-def finish(folder, hashes, state, log, path):
+def media(folder, hashes, state, log):
     visual, mix = keys(folder, hashes)
 
     def picture(temp):
@@ -51,27 +51,17 @@ def finish(folder, hashes, state, log, path):
 
     state.produce("picture", visual, folder / "picture.mp4", picture)
     state.produce("mix", mix, folder / "mix.wav", score)
-    state.mark("running", "mux")
-    print("Đang ghép hình, âm thanh và phụ đề...", flush=True)
-    execute(
-        [
-            "ffmpeg",
-            "-v",
-            "error",
-            "-progress",
-            "pipe:1",
-            "-nostats",
-            "-y",
-            "-i",
-            "picture.mp4",
-            "-i",
-            "mix.wav",
-            "-map",
-            "0:v",
-            "-map",
-            "1:a",
-            "-vf",
-            f"subtitles=film.srt:force_style='{STYLE}'",
+
+
+def encode(folder, log, path, hardware):
+    filters = f"subtitles=film.srt:force_style='{STYLE}'"
+    cmd = ["ffmpeg", "-v", "error", "-progress", "pipe:1", "-nostats", "-y"]
+    if hardware:
+        cmd += ["-vaapi_device", "/dev/dri/renderD128"]
+        filters += ",format=nv12,hwupload"
+        codec = ["-c:v", "h264_vaapi", "-qp", "24"]
+    else:
+        codec = [
             "-c:v",
             "libx264",
             "-threads",
@@ -82,21 +72,44 @@ def finish(folder, hashes, state, log, path):
             "17",
             "-pix_fmt",
             "yuv420p",
-            "-c:a",
-            "aac",
-            "-b:a",
-            "192k",
-            "-ar",
-            "48000",
-            "-t",
-            "180",
-            "-movflags",
-            "+faststart",
-            str(path),
-        ],
-        log,
-        cwd=folder,
-        frames=5400,
-    )
-    state.mark("running", "verify")
-    return verify(path)
+        ]
+    cmd += [
+        "-i",
+        "picture.mp4",
+        "-i",
+        "mix.wav",
+        "-map",
+        "0:v",
+        "-map",
+        "1:a",
+        "-vf",
+        filters,
+        *codec,
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
+        "-ar",
+        "48000",
+        "-t",
+        "180",
+        "-movflags",
+        "+faststart",
+        str(path),
+    ]
+    execute(cmd, log, cwd=folder, frames=5400)
+
+
+def finish(folder, hashes, state, log, path):
+    media(folder, hashes, state, log)
+    for hardware in (True, False):
+        encoder = "h264_vaapi" if hardware else "libx264"
+        state.mark("running", "mux/" + encoder)
+        try:
+            encode(folder, log, path, hardware)
+            state.mark("running", "verify")
+            return {**verify(path), "encoder": encoder}
+        except (RuntimeError, ValueError, subprocess.CalledProcessError) as exc:
+            if not hardware:
+                raise
+            print(f"VAAPI không đạt, chuyển sang CPU: {exc}", flush=True)

@@ -53,7 +53,7 @@ ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames "$job/fi
 
 ## Mở rộng có kiểm soát
 
-contracts_v1.py định nghĩa Pydantic và sinh hai schema. pipeline.py điều phối. checkpoint.py giữ trạng thái. speech.py phụ trách API và retry mạng. video.py gọi Remotion và ffprobe. Mỗi pipeline chỉ ghi một job tại một thời điểm. Đầu ra không tự xóa và không có hàng đợi bền vững cho nhiều máy. [Quay lại sơ đồ](../README.md).
+contracts_v1.py định nghĩa Pydantic và sinh hai schema. pipeline.py điều phối. checkpoint.py giữ trạng thái. speech.py phụ trách API và retry mạng. video.py gọi Remotion và ffprobe. Mỗi worker chỉ ghi một job tại một thời điểm. Đầu ra không tự xóa và không có hàng đợi bền vững cho nhiều máy. [Quay lại sơ đồ](../README.md).
 
 ## Phiên bản
 
@@ -62,3 +62,35 @@ contracts_v1.py định nghĩa Pydantic và sinh hai schema. pipeline.py điều
 - Sau khi chuẩn bị, releases.py tìm theo khóa gồm timeline, mã dựng, cấu hình và checksum tài nguyên. Nếu khớp, dùng lại phiên bản kể cả khi final.mp4 bị mất. Nếu bản lưu hỏng, bỏ qua và giữ nguyên tệp đó. Số mới tiếp nối số lớn nhất kể cả khi có tệp dở dang. Thành phần 07/video.py theo dõi tiến độ, kiểm tra và dừng nhóm tiến trình con khi ngắt.
 - Bản mới chỉ được công bố sau khi kiểm tra ứng viên. Ctrl+C dừng với mã 130 và trạng thái cancelled. Không chạy tiếp bước ghép. Lệnh cũ sẽ dùng lại các bước đủ điều kiện rồi dựng lại bước bị ngắt từ đầu. Bản cũ đã có từ trước khi cài được lưu lần đầu, ưu tiên bảo toàn khi chưa biết khóa.
 - Phục hồi chỉ thay MP4 và thông tin bản hiện hành. Tệp nguồn, ảnh, môi trường, WAV và các checkpoint làm việc giữ nguyên. Sao lưu cả kho ảnh nguồn, mã nguồn và output riêng nếu cần tái dựng lâu dài.
+
+## Hàng đợi local
+
+| Lệnh tại ~/youtube | Hiệu lực |
+|---|---|
+| `./queue.sh add thu-muc/` | Đọc các tệp .json và .txt trực tiếp trong thư mục, không đi sâu |
+| `./queue.sh add a.json b.txt` | Nạp nhiều đầu vào trong một giao dịch |
+| `./queue.sh status` | 50 job gần nhất, gồm số thứ tự, id, bước kế tiếp, mã lô, kết quả hoặc lỗi |
+| `./queue.sh run` | Xử lý mọi job đang chờ tại lúc bắt đầu bằng CLI |
+| `./queue.sh resume MA_LO` | Chạy tiếp lô dở sau khi tiến trình cũ đã thoát |
+| `./queue.sh retry SO_THU_TU` | Đưa bản đầu vào của job failed vào hàng chờ. Chạy run hoặc WF1 sau đó |
+
+Thay MA_LO, SO_THU_TU và tên tệp trong ví dụ bằng dữ liệu thực. Với n8n, dùng WF1_Write sau khi add thay cho run. Không cần bấm WF2_Image. Khi không còn job chờ, WF1 xử lý job mặc định, còn run báo hàng đợi trống.
+
+### Đầu vào TXT
+
+Tên tệp không đuôi là id, dùng 1–48 ký tự Latin không dấu, số, gạch ngang hoặc gạch dưới. Lưu UTF-8. Dòng bắt đầu bằng dấu # và khoảng trắng đặt tiêu đề cho các cảnh tiếp theo, tối đa 42 ký tự. Mỗi dòng nội dung không trống là một cảnh, đoạn dài tự chia theo từ khoảng 380 ký tự. Tối đa 300 cảnh mỗi job. Không cần API viết truyện. Ví dụ `dem-trang.txt`
+
+```text
+# Trăng trên hồ
+Mặt hồ phẳng lặng.
+Bên bờ, một chiếc thuyền vừa cập bến.
+```
+
+Đặt dem-trang-001.png và dem-trang-002.jpg trong inbox của 04 trước khi nạp. Cũng nhận .jpeg và .webp. Nếu không có ảnh đi kèm, TXT dùng nền đồ họa mặc định. Nếu JSON chỉ định rõ một ảnh thiếu, job dừng ở bước kiểm nguồn. Dùng JSON khi cần điều khiển giọng, hiệu ứng hoặc thời gian nghỉ. Nếu một file không hợp lệ ở lúc add, cả lượt nạp được hoàn tác. Khi sửa nội dung job lỗi hãy add lại tệp đã sửa thay vì retry bản cũ.
+
+### Tài nguyên và khôi phục
+
+- 07/batch.py lưu hàng đợi trong 02_frontend_remotion/output/.queue/queue.sqlite bằng SQLite WAL. Giữ riêng tư vì có lời dẫn. Một id chỉ được chờ hoặc xử lý một lần. Mỗi lô có thư mục nhật ký riêng. 07/worker.py chạy công việc từng bước và sử dụng lại pipeline chung.
+- Các video trong cùng bước chạy đồng thời. Bước tiếp theo chờ bước trước kết thúc. Giới hạn dựa trên số luồng CPU và RAM còn khả dụng. Tối đa 4 tiến trình chuẩn hóa ảnh của các job khác nhau, 2 luồng công việc gửi yêu cầu âm thanh, 2 video dựng cùng lúc. Một engine TTS nhận tuần tự. Giới hạn số tiến trình không phải hạn mức bộ nhớ cứng.
+- Khóa .pipeline.lock điều phối mỗi đợt công việc. .bundle.lock chỉ khóa lúc Remotion đóng gói để tránh tranh chấp bộ nhớ đệm. Mỗi render chung tối đa 2 luồng Remotion, Nguyệt Lâu 5. Phim 12 ghép phụ đề và âm thanh với H.264 VAAPI trên Intel. Khi không khả dụng hoặc bản mã hóa không qua kiểm tra, chuyển sang libx264. Không ép dựng lại bản đã xác nhận chỉ vì thay bộ mã hóa.
+- Nếu bị ngắt giữa chừng, không xóa cơ sở dữ liệu hoặc tệp khóa. Chờ worker cũ thoát, kiểm tra status rồi resume. Job đã hoàn tất một bước không làm lại bước đó. Các tệp đầu vào cần giữ ổn định đến cuối lô. Có lỗi trong một job thì job khác vẫn chạy. Xem kết quả ở output/<id>/final.mp4 và current.json.

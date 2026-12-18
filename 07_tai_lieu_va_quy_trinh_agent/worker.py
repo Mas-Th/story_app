@@ -1,0 +1,120 @@
+"""One job, one stage. No shell strings from the job cross this boundary."""
+
+import json
+import signal
+import sys
+from contextlib import ExitStack
+from datetime import datetime
+from pathlib import Path
+
+import film
+import pipeline as api
+from checkpoint import Checkpoint, digest, write
+from contracts_v1 import Job
+from releases import Releases, fingerprint
+from video import FRONT
+
+
+def sources(job):
+    return [
+        digest(api.resources.source(s.image)) if s.image else None for s in job.scenes
+    ]
+
+
+def work(job, step, folder, state, log):
+    token = folder / "batch.json"
+    public = FRONT / "public"
+    if step == "script":
+        if job.id == "nguyet-lau" and (
+            len(job.scenes) != 24 or not all(s.image for s in job.scenes)
+        ):
+            raise ValueError("Nguyệt Lâu cần 24 cảnh có ảnh")
+        if (folder / "final.mp4").exists() and not Releases(folder).ids():
+            raise ValueError("Cần lưu phiên bản video cũ trước khi chạy")
+        write(folder / "job.json", job.model_dump())
+        write(token, {"job": fingerprint(job.model_dump())})
+        return "ok"
+    ctx = json.loads(token.read_text())
+    if (
+        ctx["job"] != fingerprint(job.model_dump())
+        or json.loads((folder / "job.json").read_text()) != job.model_dump()
+    ):
+        raise ValueError("Job đã thay đổi. Chạy lại từ đầu")
+    if step == "brief":
+        write(api.ART / "briefs" / (job.id + ".json"), api.resources.plan(job, folder))
+        ctx["sources"] = sources(job)
+        write(token, ctx)
+        return "ok"
+    if ctx["sources"] != sources(job):
+        raise ValueError("Ảnh nguồn thay đổi giữa hai bước")
+    if step == "images":
+        _, pictures, hashes = api.prepare_images(job, state, folder)
+        ctx.update(pictures=pictures, images=hashes)
+        write(token, ctx)
+        return "ok"
+    hashes = [digest(public / name) for name in ctx["pictures"].values()]
+    if hashes != ctx["images"]:
+        raise ValueError("Ảnh đầu ra đã thay đổi")
+    if step == "voice":
+        with ExitStack() as stack:
+            hashes, frames = api.prepare_voice(
+                job, state, folder, stack, api.motion_presets(), ctx["pictures"], hashes
+            )
+        if job.id == "nguyet-lau":
+            film.edit(folder, log)
+        ctx.update(key=api.render_key(folder, hashes), frames=frames)
+        write(token, ctx)
+        return "ok"
+    hashes.extend(
+        digest(public / "asset" / job.id / (s.id + ".wav")) for s in job.scenes
+    )
+    key = api.render_key(folder, hashes)
+    if key != ctx["key"]:
+        raise ValueError("Dữ liệu hoặc mã dựng đã thay đổi sau khi tạo timeline")
+    releases = Releases(folder)
+    if step == "cache":
+        return "cached" if releases.find(key) else "new"
+    if step == "render":
+        api.publish(folder, hashes, ctx["frames"], key, state, log)
+        return "ok"
+    if step == "review":
+        record = releases.find(key)
+        if not record or record["sha256"] != digest(releases.final):
+            raise ValueError("Sai SHA bản phát hoặc chưa có phiên bản")
+        state.mark("done", "render")
+        return record["version"]
+    raise ValueError(step)
+
+
+def main():
+    signal.signal(signal.SIGTERM, api.stop)
+    step, path = sys.argv[1:]
+    job = Job.model_validate_json(Path(path).read_bytes())
+    folder = FRONT / "output" / job.id
+    (folder / "logs").mkdir(exist_ok=True, parents=True)
+    state = Checkpoint(folder)
+    log = (
+        folder / "logs" / (datetime.now().strftime("%Y%m%d-%H%M%S-%f-") + step + ".log")
+    )
+    state.data["log"] = str(log.relative_to(folder))
+    with log.open("a") as stream:
+        from contextlib import redirect_stdout
+
+        with redirect_stdout(stream):
+            try:
+                state.mark("running", step)
+                result = work(job, step, folder, state, log)
+                if step not in ("review", "render"):
+                    state.mark("prepared", step)
+            except (Exception, KeyboardInterrupt) as exc:
+                state.mark(
+                    "cancelled" if isinstance(exc, KeyboardInterrupt) else "failed",
+                    step,
+                    str(exc)[:600],
+                )
+                raise
+    print(result)
+
+
+if __name__ == "__main__":
+    main()

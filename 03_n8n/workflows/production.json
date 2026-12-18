@@ -1,0 +1,269 @@
+[
+  {
+    "id": "qnNvJD8PRIstvEyl",
+    "name": "WF2_Image",
+    "active": false,
+    "nodes": [
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.executeWorkflowTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          140
+        ],
+        "id": "4f92732d-0689-4717-bdb3-4e88dd6f1c86",
+        "name": "Nhận lô từ WF1_Write"
+      },
+      {
+        "parameters": {
+          "command": "=cd /home/thieu/youtube && bash 03_n8n/worker.sh brief {{ JSON.parse($json.stdout).batch.replace(/[^a-f0-9]/g,'') }}"
+        },
+        "type": "n8n-nodes-base.executeCommand",
+        "typeVersion": 1,
+        "position": [
+          240,
+          140
+        ],
+        "id": "a2bd3321-af0e-421b-ab2c-1206e109caa9",
+        "name": "Lập danh sách ảnh và kiểm nguồn"
+      },
+      {
+        "parameters": {
+          "command": "=cd /home/thieu/youtube && bash 03_n8n/worker.sh images {{ JSON.parse($json.stdout).batch.replace(/[^a-f0-9]/g,'') }}"
+        },
+        "type": "n8n-nodes-base.executeCommand",
+        "typeVersion": 1,
+        "position": [
+          480,
+          140
+        ],
+        "id": "05013f08-5be9-422b-a230-4960b6b920da",
+        "name": "Chuẩn hóa ảnh song song"
+      }
+    ],
+    "connections": {
+      "Nhận lô từ WF1_Write": {
+        "main": [
+          [
+            {
+              "node": "Lập danh sách ảnh và kiểm nguồn",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Lập danh sách ảnh và kiểm nguồn": {
+        "main": [
+          [
+            {
+              "node": "Chuẩn hóa ảnh song song",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1"
+    }
+  },
+  {
+    "id": "MmWd2kfmouUJt0vh",
+    "name": "WF1_Write",
+    "active": false,
+    "nodes": [
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          140
+        ],
+        "id": "266d082e-cf53-4932-9b19-837de4cc1444",
+        "name": "Bắt đầu thủ công"
+      },
+      {
+        "parameters": {
+          "command": "cd /home/thieu/youtube && bash 03_n8n/worker.sh start"
+        },
+        "type": "n8n-nodes-base.executeCommand",
+        "typeVersion": 1,
+        "position": [
+          240,
+          140
+        ],
+        "id": "5a960761-7a5e-47a6-8689-495e2ccb1704",
+        "name": "Nhận lô từ hàng đợi"
+      },
+      {
+        "parameters": {
+          "command": "=cd /home/thieu/youtube && bash 03_n8n/worker.sh script {{ JSON.parse($json.stdout).batch.replace(/[^a-f0-9]/g,'') }}"
+        },
+        "type": "n8n-nodes-base.executeCommand",
+        "typeVersion": 1,
+        "position": [
+          480,
+          140
+        ],
+        "id": "9c511329-367e-4c71-bc22-54d425f1cdf2",
+        "name": "Kiểm tra kịch bản"
+      },
+      {
+        "parameters": {
+          "source": "database",
+          "workflowId": "qnNvJD8PRIstvEyl",
+          "mode": "once",
+          "options": {
+            "waitForSubWorkflow": true
+          }
+        },
+        "type": "n8n-nodes-base.executeWorkflow",
+        "typeVersion": 1,
+        "position": [
+          720,
+          140
+        ],
+        "id": "c8a19525-f9d8-4552-9541-8343d380cdc3",
+        "name": "Gọi WF2_Image"
+      },
+      {
+        "parameters": {
+          "command": "=cd /home/thieu/youtube && bash 03_n8n/worker.sh voice {{ JSON.parse($json.stdout).batch.replace(/[^a-f0-9]/g,'') }}"
+        },
+        "type": "n8n-nodes-base.executeCommand",
+        "typeVersion": 1,
+        "position": [
+          960,
+          140
+        ],
+        "id": "0e653663-485f-48fd-ae81-9892e7e5bcdd",
+        "name": "TTS và timeline"
+      },
+      {
+        "parameters": {
+          "command": "=cd /home/thieu/youtube && bash 03_n8n/worker.sh cache {{ JSON.parse($json.stdout).batch.replace(/[^a-f0-9]/g,'') }}"
+        },
+        "type": "n8n-nodes-base.executeCommand",
+        "typeVersion": 1,
+        "position": [
+          1200,
+          140
+        ],
+        "id": "4a8152dc-105c-44bc-a7ae-9f45ca55b3b4",
+        "name": "Kiểm tra phiên bản"
+      },
+      {
+        "parameters": {
+          "command": "=cd /home/thieu/youtube && bash 03_n8n/worker.sh render {{ JSON.parse($json.stdout).batch.replace(/[^a-f0-9]/g,'') }}"
+        },
+        "type": "n8n-nodes-base.executeCommand",
+        "typeVersion": 1,
+        "position": [
+          1440,
+          140
+        ],
+        "id": "9d989273-3a08-49f5-bea8-1aa8d62a7bdf",
+        "name": "Dựng hoặc dùng lại MP4"
+      },
+      {
+        "parameters": {
+          "command": "=cd /home/thieu/youtube && bash 03_n8n/worker.sh review {{ JSON.parse($json.stdout).batch.replace(/[^a-f0-9]/g,'') }}"
+        },
+        "type": "n8n-nodes-base.executeCommand",
+        "typeVersion": 1,
+        "position": [
+          1680,
+          140
+        ],
+        "id": "32aaa67e-2d6e-4c11-8fcc-2530a58c6bce",
+        "name": "Đối chiếu SHA và bàn giao"
+      }
+    ],
+    "connections": {
+      "Bắt đầu thủ công": {
+        "main": [
+          [
+            {
+              "node": "Nhận lô từ hàng đợi",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Nhận lô từ hàng đợi": {
+        "main": [
+          [
+            {
+              "node": "Kiểm tra kịch bản",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Kiểm tra kịch bản": {
+        "main": [
+          [
+            {
+              "node": "Gọi WF2_Image",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Gọi WF2_Image": {
+        "main": [
+          [
+            {
+              "node": "TTS và timeline",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "TTS và timeline": {
+        "main": [
+          [
+            {
+              "node": "Kiểm tra phiên bản",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Kiểm tra phiên bản": {
+        "main": [
+          [
+            {
+              "node": "Dựng hoặc dùng lại MP4",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Dựng hoặc dùng lại MP4": {
+        "main": [
+          [
+            {
+              "node": "Đối chiếu SHA và bàn giao",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1"
+    }
+  }
+]

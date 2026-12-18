@@ -58,3 +58,15 @@ Lệnh đầu dựng hoặc dùng lại bản trùng nội dung. Lệnh thứ ha
 Mỗi video nằm trong `02_frontend_remotion/output/<id>/`. Video hiện hành là final.mp4. Lịch sử ở versions/, nhật ký ở logs/. Không có tác vụ tự xóa phiên bản. Các bản này nằm cùng ổ đĩa, hãy sao lưu riêng khi cần giữ lâu dài.
 
 Trên Linux Mint mở System Monitor bằng `gnome-system-monitor`. Dùng `top` để xem tiến trình và `df -h .` để xem dung lượng trống. Khi dựng phim, tiến độ xuất hiện tại terminal.
+
+## Sản xuất nhiều video trên máy
+
+```bash
+cd ~/youtube
+./queue.sh add 07_tai_lieu_va_quy_trinh_agent/examples/demo.json 12_nguyet_lau/job.json
+./queue.sh status
+```
+
+Để n8n điều phối, chạy `./start-all.sh` khi ba dịch vụ đang tắt, mở [WF1_Write](http://127.0.0.1:5678/workflow/MmWd2kfmouUJt0vh) và nhấn Execute workflow. WF1 gọi WF2_Image. Khi hàng chờ trống, nút này dùng job mặc định trong 03_n8n/active-job.json. Cả hai workflow đều ở chế độ thủ công.
+
+Để xử lý trực tiếp bằng cùng bộ xử lý local, chạy `./queue.sh run` thay cho nút trong n8n. Không cần mở Codex. Lệnh run chỉ lấy các job đang chờ. [Hướng dẫn hàng đợi](07_tai_lieu_va_quy_trinh_agent/README.md#hàng-đợi-local).
