@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Math lesson source v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "id",
+    "grade",
+    "lesson",
+    "title",
+    "objective",
+    "definition",
+    "conditions",
+    "scenes",
+    "review"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^toan201-l(0[1-9]|1[0-2])-b(0[1-9]|10)$"
+    },
+    "grade": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "lesson": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "definition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "title",
+          "narration",
+          "heading",
+          "visual",
+          "pause_ms"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "hook",
+              "concept",
+              "definition",
+              "example",
+              "quiz",
+              "answer",
+              "summary"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "narration": {
+            "type": "string",
+            "minLength": 1
+          },
+          "heading": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pause_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "visual": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "description",
+              "labels",
+              "reveal"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "objects",
+                  "number_line",
+                  "formula",
+                  "geometry",
+                  "graph",
+                  "table",
+                  "diagram",
+                  "text"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "labels": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "reveal": {
+                "enum": [
+                  "sequential",
+                  "highlight",
+                  "transform",
+                  "static"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "math",
+        "curriculum",
+        "visual"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "math": {
+          "enum": [
+            "pending",
+            "approved"
+          ]
+        },
+        "curriculum": {
+          "enum": [
+            "pending",
+            "approved"
+          ]
+        },
+        "visual": {
+          "enum": [
+            "pending",
+            "approved"
+          ]
+        }
+      }
+    }
+  }
+}
