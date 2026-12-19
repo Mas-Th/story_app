@@ -84,3 +84,7 @@ Thumbs.db
 /DATA/02_shared_assets/tranh/
 /DATA/02_shared_assets/nhac/
 /08_ollama_story_engine/database/.auto.lock
+
+# Private local handoff, including notes and logs
+/CURRENT_STATE.json
+/.handoff/

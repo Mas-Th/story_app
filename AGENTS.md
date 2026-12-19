@@ -1,6 +1,7 @@
 # Bắt đầu tại đây
 
-1. Đọc [luồng tổng thể](README.md) và [quy trình tiếp quản](07_tai_lieu_va_quy_trinh_agent/README.md). Chạy `git status --short`, kiểm tra các job trong `02_frontend_remotion/output/*/state.json`. Xác nhận đúng id và file đầu vào trước khi ghi.
+1. Phiên mới chạy `./local.sh` trước. Lệnh đã kiểm tra Git, các state.json, khóa và hàng đợi. Xác nhận id và đầu vào. Xem [bản đồ](PROJECT_MAP.md) khi cần. Chỉ mở phần liên quan của README.md và 07_tai_lieu_va_quy_trinh_agent/README.md khi sửa hệ thống, xử lý lỗi hoặc chưa rõ luồng. Ưu tiên trạng thái thực và yêu cầu mới hơn ghi chú.
+   Ghim trước việc dài, khi đổi công việc hoặc bàn giao bằng `./local.sh pin --series THU_MUC_BO --job DUONG_DAN --note "Tiến độ và bước kế"` (có thể bỏ một trong hai tham số nguồn). Giữ CURRENT_STATE.json ngoài Git. Chỉ chạy lại khi được yêu cầu. Ưu tiên lệnh local và log tóm tắt.
 2. Dùng `./produce.sh <job.json>` cho cả chạy mới và tiếp tục. Nếu có tiến trình đang chạy, xem log của job. Khóa tự giải phóng khi tiến trình thoát. Không xóa file khóa để mở phiên cạnh tranh.
 3. Nếu chưa có job, sao chép [mẫu](07_tai_lieu_va_quy_trinh_agent/examples/demo.json) sang thư mục dự án nội dung, đặt id mới. Không ghi đè bản gốc của người dùng. Chỉ dùng hình ảnh và giọng được phép.
 4. Sửa ở nơi sở hữu hợp đồng. Khi thay đổi schema, chạy `01_backend_tts/.venv/bin/python 07_tai_lieu_va_quy_trinh_agent/contracts_v1.py` rồi kiểm tra kiểu bên 02, client API, ví dụ và tài liệu. Thay đổi không tương thích cần phiên bản mới.

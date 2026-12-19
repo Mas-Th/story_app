@@ -1,5 +1,7 @@
 # YouTube local · Từ lời dẫn đến MP4
 
+Chạy `./local.sh` để xem công việc đang dở. [Bản đồ tiếp quản và lệnh local](PROJECT_MAP.md).
+
 [Chạy tự động tới Studio](08_ollama_story_engine/docs/auto-preview.md) · [Mẫu 2D và 2.5D](DATA/99_thu_nghiem/00_mau/studio-modes.json)
 
 [Mở kho DATA theo bộ và bản thử](DATA/README.md) · [Đang xem](DATA/00_dang_xem/) · [Studio](http://127.0.0.1:3000/MyComp)
