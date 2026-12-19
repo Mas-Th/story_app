@@ -1,5 +1,21 @@
 # 02 · Remotion, Three.js và kết xuất
 
+## Tìm giọng, hình và video
+
+Mở [00_TRA_CUU](00_TRA_CUU/) hoặc [tìm theo lời thoại](00_TRA_CUU/00_TIM_KIEM.html). Trong `01_theo_bo`, chọn bộ rồi chọn phim, tập hoặc chương. Bản phát nằm trong `05_video_phu_de` của phim hoặc bản dựng. [Cách phân biệt các bản và tệp](../DATA/README.md).
+
+| Nơi hệ thống đọc và ghi | Nội dung |
+|---|---|
+| `public/asset/<nhóm>/<id>` | Tệp theo mã cảnh trong `audio`, `image`, `layers`, `nhac` và `ban_tron`. Tên giống nhau trong hai job có thể chỉ hai cảnh khác nhau |
+| `public/shared` | Kho chia theo loại và mã nội dung để tránh lưu trùng. Một tệp có thể chỉ dùng ở một bộ |
+| `output/<nhóm>/<id>` | Trạng thái, nhật ký, timeline, bản phát và phiên bản |
+| `src/remotion`, `films` | Mã dựng chung và mã phim riêng |
+| `node_modules` | Thư viện cài tự động |
+
+Giữ nguyên tên và vị trí các mục trên. Sau khi thêm dữ liệu, chạy `./data.sh` từ gốc dự án.
+
+## Xem trong Studio
+
 Xem [danh sách bộ và chương](../DATA/README.md) trong thanh Compositions của Studio.
 
 Từ thư mục youtube, chạy lệnh sau để xem phim trong [MyComp](http://127.0.0.1:3000/MyComp).
@@ -44,7 +60,7 @@ flowchart LR
 ## Ranh giới
 
 - [Timeline v1](../07_tai_lieu_va_quy_trinh_agent/contracts/timeline.v1.json) do CLI tạo. Props demo nội bộ cho phép audio null. Không gọi mạng hoặc suy luận TTS trong lúc vẽ frame. Client trong src/api dùng khi xây giao diện tạo lời.
-- `public/asset/<id>/` chứa JPG và WAV dùng trong Studio. Không đặt thông tin nhạy cảm tại đây. `output/<id>/` chứa file dựng và checkpoint. Mỗi id có một bản kết quả hiện hành.
+- `public/asset/<nhóm>/<id>/` chứa JPG và WAV dùng trong Studio. Không đặt thông tin nhạy cảm tại đây. `output/<nhóm>/<id>/` chứa file dựng và checkpoint. Mỗi id có một bản kết quả hiện hành.
 - 1280 × 720, 30 fps. Frame của mỗi cảnh tính từ 0. Chuyển động 3D dùng thời gian theo frame, không dùng đồng hồ, useFrame hoặc số ngẫu nhiên. CLI dùng swangle trên CPU, concurrency 1. Cảnh 2D không tạo WebGL context. Phụ đề chia đều theo thời gian, chưa căn từng từ.
 - `studio-local.cjs` giới hạn Studio trên loopback bằng API nội bộ của Remotion 4.0.550. Khi nâng cấp cần kiểm tra cổng thực tế, phiên bản @remotion/three và kết xuất thử cảnh 3D.
 

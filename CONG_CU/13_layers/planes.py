@@ -17,7 +17,7 @@ def normalize(source, out):
         plane.save(out, "PNG")
 
 
-def prepare(scene, assets, pictures, hashes, state, source):
+def prepare(scene, assets, pictures, hashes, state, source, job_id):
     if not scene.direction:
         return
     for i, layer in enumerate(scene.direction.layers):
@@ -26,7 +26,7 @@ def prepare(scene, assets, pictures, hashes, state, source):
         original = source(layer.image)
         hashes.append(state.produce("layer/" + key, [digest(original), digest(Path(__file__))],
                                     path, partial(normalize, original)))
-        pictures[key] = path.relative_to(assets.parents[1]).as_posix()
+        pictures[key] = f"asset/{job_id}/{path.name}"
 
 
 def resolve(scene, pictures):

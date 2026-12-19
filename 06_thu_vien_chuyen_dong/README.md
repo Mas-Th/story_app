@@ -5,6 +5,8 @@
 | Tên | Hành vi |
 |---|---|
 | still | Giữ camera, vật thể 3D vẫn có thể quay |
+| ease-in, closer | Tiến nhẹ từ 100% đến 104,5% rồi 109% qua hai câu cùng tranh |
+| wider, ease-out | Lùi nhẹ từ 109% đến 104,5% rồi 100% qua hai câu cùng tranh |
 | push, pull | Phóng gần, thu xa |
 | left, right | Dịch ảnh sang trái hoặc phải |
 

@@ -1,5 +1,9 @@
 # 04 · Ảnh nguồn và tài nguyên
 
+Đặt ảnh theo bộ trong `inbox/<tên_bộ>/`. Ảnh nhiều bộ cùng dùng để trong `inbox/00_dung_chung/`. Tên tệp phải duy nhất trong toàn inbox vì job v1 lưu tên tệp. Ảnh chưa xác định được nơi dùng ở `00_chua_phan_loai`. Mô tả từng job được ghi theo bộ trong `briefs/`.
+
+[Tìm ảnh theo bộ](00_TRA_CUU/01_theo_bo/) · [Ảnh chưa xác định được nguồn sử dụng](00_TRA_CUU/04_chua_phan_loai/) · [Tranh dùng chung](00_TRA_CUU/02_dung_chung/). Ảnh gốc ở `01_anh_goc`, ảnh đã xử lý ở `02_anh_dung` trong từng job.
+
 Đặt ảnh gốc ở `inbox/`, rồi ghi tên vào trường image của cảnh. Tên chỉ dùng chữ Latin không dấu, chữ số, gạch ngang hoặc gạch dưới và phần mở rộng chữ thường jpg, jpeg, png hoặc webp. Không dẫn URL hoặc đường dẫn bên ngoài inbox.
 
 Tạo ảnh nền từ hai mẫu dựng sẵn tại thư mục gốc bằng các lệnh sau.

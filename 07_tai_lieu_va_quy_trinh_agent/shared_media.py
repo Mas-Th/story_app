@@ -5,6 +5,7 @@ import os
 import re
 import shutil
 from contextlib import contextmanager
+import layout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -19,7 +20,7 @@ CACHE = LIB / ".cache"
 
 def eligible(path, name):
     return (name.partition("/")[0] in {"image", "audio", "layer"}
-            and path.parent.parent == PUBLIC / "asset" and not path.parent.is_symlink())
+            and path.is_relative_to(PUBLIC / "asset") and not path.parent.is_symlink())
 
 
 @contextmanager
@@ -46,7 +47,7 @@ def lookup(key, suffix):
     if ref.exists():
         sha = json.loads(ref.read_bytes())["sha256"]
         if re.fullmatch("[a-f0-9]{64}", sha):
-            obj = STORE / (sha + suffix)
+            obj = STORE / layout.category(sha + suffix) / (sha + suffix)
             if not obj.is_symlink() and obj.is_file() and digest(obj) == sha:
                 return obj
     return None
@@ -65,7 +66,8 @@ def attach(obj, path):
 
 def intern(path, sha):
     STORE.mkdir(exist_ok=True)
-    obj = STORE / (sha + path.suffix)
+    obj = STORE / layout.category(sha + path.suffix) / (sha + path.suffix)
+    obj.parent.mkdir(exist_ok=True)
     if obj.is_symlink() or path.is_symlink() or digest(path) != sha:
         raise ValueError(f"Sai SHA hoặc đường dẫn: {path}")
     if not obj.exists() or digest(obj) != sha:
@@ -99,10 +101,8 @@ class Inventory:
     def add(self, job, relative, step=None, record=None, source=None):
         if relative in self.paths:
             return self.paths[relative]
-        if not re.fullmatch(r"asset/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+\.(jpg|png|wav)", relative):
-            raise ValueError(relative)
-        path = PUBLIC / relative
-        if path.parent.name != job or path.parent.is_symlink():
+        path = layout.media(job, Path(relative).name)
+        if relative not in (f"asset/{job}/{path.name}", path.relative_to(PUBLIC).as_posix()) or path.parent.is_symlink():
             raise ValueError("Sai bộ tài nguyên")
         sha = record["sha256"] if record else digest(path)
         obj = intern(path, sha)

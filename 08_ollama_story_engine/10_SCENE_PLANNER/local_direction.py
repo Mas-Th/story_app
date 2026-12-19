@@ -14,7 +14,7 @@ from prompts import compact
 from checkpoint import write
 from contracts_v1 import Job
 
-sys.path.insert(0, str(ROOT.parent / "10_director"))
+sys.path.insert(0, str(ROOT.parent / "CONG_CU/10_director"))
 from direct import Plan, direct
 from preflight import inspect_job
 

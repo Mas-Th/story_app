@@ -1,5 +1,9 @@
 # YouTube local · Từ lời dẫn đến MP4
 
+**Thư mục gốc** · [Bộ truyện và phim](NOI_DUNG/) · [Kết quả](02_frontend_remotion/output/) · [Ảnh và tiếng theo cảnh](02_frontend_remotion/public/asset/) · [Công cụ 09–16](CONG_CU/) · [Cách tìm tệp](PROJECT_MAP.md)
+
+**Tìm tệp trên máy** · [Tra cứu theo bộ, tập, chương và loại tệp](00_TRA_CUU/00_TIM_KIEM.html) · [Mở thư mục](00_TRA_CUU/01_theo_bo/) · [Hướng dẫn](DATA/README.md). Chạy `./data.sh` để tạo hoặc cập nhật danh mục.
+
 Chạy `./local.sh` để xem công việc đang dở. [Bản đồ tiếp quản và lệnh local](PROJECT_MAP.md).
 
 [Chạy tự động tới Studio](08_ollama_story_engine/docs/auto-preview.md) · [Mẫu 2D và 2.5D](DATA/99_thu_nghiem/00_mau/studio-modes.json)
@@ -21,7 +25,7 @@ cd ~/youtube
 ./produce.sh 07_tai_lieu_va_quy_trinh_agent/examples/demo.json
 ```
 
-Kết quả mẫu nằm trong `02_frontend_remotion/output/mien-suong/`. Chỉ dùng `final.mp4` khi `state.json` ghi `done` cho đúng phiên bản job. Thêm `--prepare-only` để dừng sau khi chuẩn bị ảnh, giọng và timeline.
+Kết quả mẫu nằm trong `DATA/99_thu_nghiem/mien-suong/output/`. Chỉ dùng `final.mp4` khi `state.json` ghi `done` cho đúng phiên bản job. Thêm `--prepare-only` để dừng sau khi chuẩn bị ảnh, giọng và timeline.
 
 ```mermaid
 flowchart TD
@@ -66,14 +70,14 @@ Git chỉ lưu mã, tài liệu và các mẫu đã công khai. Thư mục bộ 
 ## Quản lý bản dựng
 
 ```bash
-bash 112_nguyet_lau/build.sh
+bash NOI_DUNG/112_nguyet_lau/build.sh
 ./versions.sh nguyet-lau
 ./versions.sh nguyet-lau --restore v001
 ```
 
 Lệnh đầu dựng hoặc dùng lại bản trùng nội dung. Lệnh thứ hai liệt kê phiên bản và kiểm tra SHA-256. Lệnh cuối chủ động đổi final.mp4 sang bản đã chọn. Dùng id khác thay cho nguyet-lau với dự án khác. [Chi tiết và phục hồi](07_tai_lieu_va_quy_trinh_agent/README.md#phiên-bản).
 
-Mỗi video nằm trong `02_frontend_remotion/output/<id>/`. Video hiện hành là final.mp4. Lịch sử ở versions/, nhật ký ở logs/. Không có tác vụ tự xóa phiên bản. Các bản này nằm cùng ổ đĩa, hãy sao lưu riêng khi cần giữ lâu dài.
+Mỗi video nằm trong `02_frontend_remotion/output/<nhóm>/<id>/`. Video hiện hành là final.mp4. Lịch sử ở versions/, nhật ký ở logs/. Không có tác vụ tự xóa phiên bản. Các bản này nằm cùng ổ đĩa, hãy sao lưu riêng khi cần giữ lâu dài.
 
 Trên Linux Mint mở System Monitor bằng `gnome-system-monitor`. Dùng `top` để xem tiến trình và `df -h .` để xem dung lượng trống. Khi dựng phim, tiến độ xuất hiện tại terminal.
 
@@ -81,7 +85,7 @@ Trên Linux Mint mở System Monitor bằng `gnome-system-monitor`. Dùng `top` 
 
 ```bash
 cd ~/youtube
-./queue.sh add 07_tai_lieu_va_quy_trinh_agent/examples/demo.json 112_nguyet_lau/job.json
+./queue.sh add 07_tai_lieu_va_quy_trinh_agent/examples/demo.json NOI_DUNG/112_nguyet_lau/job.json
 ./queue.sh status
 ```
 
@@ -95,10 +99,10 @@ Dùng [08 · Ollama Story Engine](08_ollama_story_engine/README.md) để tạo 
 
 ## Làm video 2D và 2.5D
 
-Xem [hướng dẫn đạo diễn](10_director/README.md). Dùng chung kịch bản, ảnh, giọng, hàng đợi và phiên bản. Các thư mục 09–16 chứa hệ thống, các bộ nội dung hiện dùng số từ 111. Mẫu dưới đây có ba cảnh và dùng đồ họa dựng sẵn.
+Xem [hướng dẫn đạo diễn](CONG_CU/10_director/README.md). Dùng chung kịch bản, ảnh, giọng, hàng đợi và phiên bản. Các mô-đun 09–16 nằm trong `CONG_CU/`, các bộ nội dung hiện dùng số từ 111. Mẫu dưới đây có ba cảnh và dùng đồ họa dựng sẵn.
 
 ```bash
 ./direct.sh DATA/99_thu_nghiem/00_mau/studio-modes.json
 ./produce.sh DATA/99_thu_nghiem/00_mau/studio-modes.json
-01_backend_tts/.venv/bin/python 16_quality/review.py DATA/99_thu_nghiem/00_mau/studio-modes.json
+01_backend_tts/.venv/bin/python CONG_CU/16_quality/review.py DATA/99_thu_nghiem/00_mau/studio-modes.json
 ```

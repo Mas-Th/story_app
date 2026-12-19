@@ -1,5 +1,23 @@
 # Tiếp quản trong một phút
 
+## Vị trí tệp thật
+
+| Cần tìm | Thư mục |
+|---|---|
+| Nguồn bộ phim, bản thảo, job, dàn ý | [NOI_DUNG](NOI_DUNG/) → bộ → `chapters`, `jobs`, `approved` hoặc `tap_XX` |
+| Mã công cụ 09–16 | [CONG_CU](CONG_CU/) |
+| Cache giọng theo mã nội dung | [01_backend_tts/outputs/audio](01_backend_tts/outputs/audio/) |
+| Ảnh gốc | [04/inbox](04_kiem_soat_tai_nguyen_va_xay_dung_hinh_anh/inbox/) → bộ hoặc `00_dung_chung` |
+| Lời đọc, tranh, lớp trong suốt, nhạc, bản trộn | [02/public/asset](02_frontend_remotion/public/asset/) → nhóm → mã job → `audio`, `image`, `layers`, `nhac`, `ban_tron` |
+| Tệp dùng lại theo mã nội dung | [02/public/shared](02_frontend_remotion/public/shared/) → loại tệp |
+| Video, phiên bản, trạng thái, log | [02/output](02_frontend_remotion/output/) → nhóm → mã job |
+| Kế hoạch và job xem thử | [DATA/01_bo](DATA/01_bo/) → bộ → `10_preview_ai/chuong_XX`. Biên nhận camera ở `cache_camera` |
+| Mẫu và thử nghiệm | [DATA/99_thu_nghiem](DATA/99_thu_nghiem/) |
+
+Phim đơn dùng nhóm `<bộ>/phim`. Tập dựng riêng dùng `<bộ>/tap_XX`. Job chương có thêm `chuong_XX/dung_chuong` hoặc `chuong_XX/xem_thu`. Bản xem cũ đã phân loại nằm ở `xem_thu_cu`. Job rời nằm trong `00_job_le`.
+
+[layout.py](07_tai_lieu_va_quy_trinh_agent/layout.py) xác định vị trí từ ID, thư mục nguồn và kết quả đã có. Timeline v1 tiếp tục dùng tên logic `asset/<id>/<tệp>`. Khi dựng, hệ thống chuyển riêng trường media sang đường dẫn thật. Giữ nguyên biên nhận và lịch sử phiên bản. Dùng `./versions.sh <id>` để xác nhận bản phát. Dùng `./data.sh` để làm mới trang tìm kiếm và Studio sau khi thêm dữ liệu.
+
 Chạy `./local.sh` từ gốc. Lệnh đọc trạng thái hiện tại, các job lỗi, khóa, hàng đợi, Git, nguồn đã ghim và ảnh khai báo. Không bật dịch vụ. Ghi chú chỉ phản ánh ý định tại thời điểm ghi, ưu tiên yêu cầu mới và trạng thái thật. Nếu chưa ghim, xác định đúng nguồn theo yêu cầu. Job prepared có thể là bản xem chủ ý.
 
 ## Điểm dừng riêng trên máy

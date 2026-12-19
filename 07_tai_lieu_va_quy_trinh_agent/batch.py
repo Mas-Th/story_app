@@ -4,6 +4,7 @@ import argparse
 from capacity import available, budget, split
 import delivery
 import json
+import layout
 import os
 import signal
 import sqlite3
@@ -306,7 +307,7 @@ def interleave(args):
     """One chapter from each input directory per round."""
     groups = []
     for arg in args:
-        p = Path(arg)
+        p = layout.input_path(arg)
         files = sorted([*p.glob("*.json"), *p.glob("*.txt")]) if p.is_dir() else [p]
         if files:
             groups.append(iter(files))

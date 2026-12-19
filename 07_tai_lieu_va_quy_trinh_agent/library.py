@@ -5,6 +5,7 @@ import json
 import os
 import sys
 import re
+import layout
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,15 +42,19 @@ def move(path, dest, compatible=True):
 def archive(key):
     if not re.fullmatch(r"[a-zA-Z0-9_-]{1,48}", key):
         raise ValueError(key)
-    folder = FRONT / "output" / key
+    folder = layout.output(key)
     if json.loads((folder / "job.json").read_text())["id"] != key:
         raise ValueError(key)
     if json.loads((folder / "state.json").read_text())["status"] not in ("done", "prepared"):
         raise ValueError(f"Chưa hoàn tất {key}")
     target = TRIALS / key
-    move(folder, target / "output")
-    move(FRONT / "public/asset" / key, target / "asset")
-    brief = ART / "briefs" / (key + ".json")
+    if folder == target / "output":
+        return
+    assets = layout.assets(key)
+    move(folder, target / "output", False)
+    move(assets, target / "asset", False)
+    link(FRONT / "public/asset/99_thu_nghiem" / key, target / "asset")
+    brief = layout.brief(key)
     if brief.exists():
         move(brief, target / "brief.json", False)
     link(target / "job.json", target / "output/job.json")
@@ -63,7 +68,7 @@ def current(key):
     elif len(choices) == 1:
         target = choices[0].parents[1]
     else:
-        target = FRONT / "output" / key
+        target = layout.output(key)
     path = DATA / "00_dang_xem"
     if path.exists() and not path.is_symlink():
         raise FileExistsError(path)
@@ -96,7 +101,7 @@ def select(number, chapter):
 
 def index():
     entries = {}
-    for src in sorted(ROOT.glob("[1-9][0-9][0-9]*_*")):
+    for src in sorted(layout.SERIES.glob("[1-9][0-9][0-9]*_*")):
         if not src.is_dir() or not re.fullmatch(r"\d{3,}_[a-zA-Z0-9_-]+", src.name):
             continue
         view = DATA / "01_bo" / src.name
@@ -120,13 +125,13 @@ def index():
                 for name in filter(None, names):
                     if not re.fullmatch(r"[a-zA-Z0-9_-]+\.(png|jpg|jpeg|webp)", name):
                         raise ValueError(name)
-                    if (ART / "inbox" / name).is_file():
-                        link(view / "05_anh_goc" / name, ART / "inbox" / name)
-            folder = FRONT / "output" / key
-            for label, path in [("06_anh_va_giong", FRONT / "public/asset" / key),
+                    if (layout.original(name)).is_file():
+                        link(view / "05_anh_goc" / name, layout.original(name))
+            folder = layout.output(key)
+            for label, path in [("06_anh_va_giong", layout.assets(key)),
                                 ("07_timeline", folder / "timeline.json"),
                                 ("08_ket_qua", folder),
-                                ("09_mo_ta", ART / "briefs" / (key + ".json"))]:
+                                ("09_mo_ta", layout.brief(key))]:
                 if path.exists():
                     link(view / label / (key + path.suffix), path)
     return entries

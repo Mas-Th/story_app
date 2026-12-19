@@ -8,7 +8,7 @@ import planes
 from checkpoint import digest
 from contracts_v1 import Motion
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def inspect_job(job):

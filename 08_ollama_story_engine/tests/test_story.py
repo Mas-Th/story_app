@@ -34,12 +34,12 @@ class Story(unittest.TestCase):
     def test_init_empty_only(self):
         from create_series import create
         args = ("111_test", "Tựa", "Tìm", "Ngắn", 1, 80, "test")
-        dest = self.folder / args[0]
-        dest.mkdir()
+        dest = self.folder / "NOI_DUNG" / args[0]
+        dest.mkdir(parents=True)
         with patch("create_series.ROOT", self.folder / "engine"):
             with self.assertRaises(ValueError):
                 create(*args)
-            alias = self.folder / "111_alias"
+            alias = dest.parent / "111_alias"
             alias.symlink_to(dest, target_is_directory=True)
             with self.assertRaises(ValueError):
                 create(*args, use_empty=True)
@@ -99,7 +99,7 @@ class Story(unittest.TestCase):
             with self.assertRaises(ValueError):
                 create("08_tap", *args)
             create("15_song", *args)
-            self.assertTrue((self.folder / "15_song/series.json").exists())
+            self.assertTrue((self.folder / "NOI_DUNG/15_song/series.json").exists())
             with self.assertRaises(ValueError):
                 create("15_tap", *args)
 

@@ -26,7 +26,7 @@ def shortcuts(cards, tracks):
 
 
 def gallery(inventory):
-    sys.path.insert(0, str(ROOT / "10_director"))
+    sys.path.insert(0, str(ROOT / "CONG_CU/10_director"))
     from direct import Presets
     presets = Presets.model_validate_json((LIB / "presets.json").read_bytes())
     motions = json.loads((ROOT / "06_thu_vien_chuyen_dong/presets.json").read_bytes())

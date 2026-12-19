@@ -1,11 +1,13 @@
 # 07 · Điều phối và tiếp quản
 
+Xem [vị trí tệp thật và quy ước nhóm](../PROJECT_MAP.md). Dùng `layout.output(id)`, `layout.media(id, tên_tệp)` và `layout.original(tên_tệp)` để tìm kết quả, media và ảnh gốc. Chỉ sinh đường dẫn vật lý khi đọc tệp và chuyển dữ liệu cho bộ dựng.
+
 ## Từ đầu vào đến kết quả
 
 1. Sao chép [demo.json](examples/demo.json) sang một file riêng. Dùng [Job v1](contracts/job.v1.json) làm chuẩn. Mỗi video có một id ổn định, mỗi cảnh có id duy nhất. Trình tự mảng là trình tự phát. Không dùng chung id cho hai dự án.
 2. Chọn voice_id từ API 01 hoặc bỏ qua. Mỗi cảnh gồm title tối đa 42 ký tự, text 1–500 ký tự. Chia đoạn dài tại dấu câu. Tùy chọn image, brief, three, motion và pause_ms từ 0 đến 5000. Không đặt đồng thời image và three=true.
 3. Chạy từ gốc bằng `./produce.sh <job.json> --prepare-only` nếu muốn duyệt trước. Nếu muốn chạy trọn vòng, bỏ cờ này. CLI tự mở TTS tạm ở 127.0.0.1 từ cổng 8000 đến 8003 khi cần và chỉ dừng tiến trình nó mở. Nên dùng API đang chạy nếu đã cấu hình .env riêng vì API tạm thừa hưởng môi trường shell.
-4. Kiểm tra `02_frontend_remotion/output/<id>/state.json`. Sau khi done, mở final.mp4 nghe thử giọng, xem ảnh cắt và chữ. Chưa có bước đăng YouTube.
+4. Kiểm tra `02_frontend_remotion/output/<nhóm>/<id>/state.json`. Sau khi done, mở final.mp4 nghe thử giọng, xem ảnh cắt và chữ. Chưa có bước đăng YouTube.
 
 ```mermaid
 stateDiagram-v2
@@ -24,7 +26,7 @@ stateDiagram-v2
 
 ## Các tệp cần đọc khi tiếp quản
 
-| Tệp trong output/<id> | Ý nghĩa |
+| Tệp trong output/<nhóm>/<id> | Ý nghĩa |
 |---|---|
 | job.json | Ảnh chụp đầu vào đã qua kiểm tra và điền mặc định |
 | state.json | status, current, error và steps gồm khóa đầu vào, SHA-256 đầu ra |
@@ -35,7 +37,7 @@ stateDiagram-v2
 
 ```bash
 cd ~/youtube
-job=02_frontend_remotion/output/mien-suong
+job=DATA/99_thu_nghiem/mien-suong/output
 cat "$job/state.json"
 tail -n 20 "$(ls -t "$job"/logs/build-*.log | head -1)"
 ./produce.sh "$job/job.json"
@@ -93,7 +95,7 @@ Bên bờ, một chiếc thuyền vừa cập bến.
 - 07/batch.py lưu hàng đợi trong 02_frontend_remotion/output/.queue/queue.sqlite bằng SQLite WAL. Giữ riêng tư vì có lời dẫn. Một id chỉ được chờ hoặc xử lý một lần. Mỗi lô có thư mục nhật ký riêng. 07/worker.py chạy công việc từng bước và sử dụng lại pipeline chung.
 - Các video trong cùng bước chạy đồng thời. Bước tiếp theo chờ bước trước kết thúc. Giới hạn dựa trên số luồng CPU và RAM còn khả dụng. Trên máy 16 luồng với ít nhất 20 GiB RAM khả dụng, mặc định tối đa 6 job ảnh, 4 máy chủ TTS và 4 video dựng đồng thời. Các bước chạy ở thời điểm khác nhau. Giới hạn số tiến trình không phải hạn mức bộ nhớ cứng.
 - Khóa .pipeline.lock điều phối mỗi đợt công việc. .bundle.lock chỉ khóa lúc Remotion đóng gói để tránh tranh chấp bộ nhớ đệm. Chia tối đa 8 tab Remotion cho các video đang dựng trong lô. Phim 12 ghép phụ đề và âm thanh với H.264 VAAPI trên Intel. Khi không khả dụng hoặc bản mã hóa không qua kiểm tra, chuyển sang libx264. Không ép dựng lại bản đã xác nhận chỉ vì thay bộ mã hóa.
-- Nếu bị ngắt giữa chừng, không xóa cơ sở dữ liệu hoặc tệp khóa. Chờ worker cũ thoát, kiểm tra status rồi resume. Job đã hoàn tất một bước không làm lại bước đó. Các tệp đầu vào cần giữ ổn định đến cuối lô. Có lỗi trong một job thì job khác vẫn chạy. Xem kết quả ở output/<id>/final.mp4 và current.json.
+- Nếu bị ngắt giữa chừng, không xóa cơ sở dữ liệu hoặc tệp khóa. Chờ worker cũ thoát, kiểm tra status rồi resume. Job đã hoàn tất một bước không làm lại bước đó. Các tệp đầu vào cần giữ ổn định đến cuối lô. Có lỗi trong một job thì job khác vẫn chạy. Xem kết quả ở output/<nhóm>/<id>/final.mp4 và current.json.
 
 ### Phim có thời lượng cố định
 
@@ -117,7 +119,7 @@ Có thể chạy WF1_Write thay cho dòng thứ hai. Kiểm tra bằng `./queue.
 
 - capacity.py tính ngân sách từ số luồng CPU được cấp và RAM khả dụng, chừa khoảng 4 GiB khi lập kế hoạch. Tối đa một máy chủ TTS trên 4 luồng và 4 GiB, một tab dựng trên 2 luồng và 2 GiB. Khi thiếu tài nguyên vẫn chạy tối thiểu một tác vụ. Không tự dừng tiến trình đã chạy.
 - Ví dụ 1 video nhận 8 tab, 2 video mỗi video 4 tab, 4 video mỗi video 2 tab. Phân bổ cố định theo nhóm tại đầu bước, không thu hồi tab giữa chừng. Một chương có nhiều cảnh gửi song song qua các máy chủ riêng và ghép lại theo thứ tự kịch bản. Mỗi máy chủ suy luận tuần tự. TTS chỉ mở trên loopback, kiểm tra dịch vụ trước khi dùng, đóng các tiến trình do lô tự mở. Giữ cổng 8000–8003 cho TTS. Khóa ghi WAV dùng chung giữa các tiến trình.
-- Giảm tải khi cần bằng `YT_TTS_SERVERS=2 YT_RENDER_TABS=4 ./queue.sh run`. Đặt biến trước khi khởi động n8n nếu dùng WF1. Dùng số nguyên dương. Các giá trị là trần cho cả bước. Theo dõi CPU và RAM bằng `top` và `free -h`. Xem nhật ký trong 02_frontend_remotion/output/<id>/logs.
+- Giảm tải khi cần bằng `YT_TTS_SERVERS=2 YT_RENDER_TABS=4 ./queue.sh run`. Đặt biến trước khi khởi động n8n nếu dùng WF1. Dùng số nguyên dương. Các giá trị là trần cho cả bước. Theo dõi CPU và RAM bằng `top` và `free -h`. Xem nhật ký trong 02_frontend_remotion/output/<nhóm>/<id>/logs.
 
 ### Chờ, nhận kết quả và tiếp quản khi gián đoạn
 
@@ -143,7 +145,7 @@ Mỗi công việc có số seq. Dùng bộ ba mã lô, seq và bước để đ
 
 ## Cảnh có chỉ dẫn dựng
 
-Job v1 nhận thêm direction tùy chọn, timeline giữ đường dẫn ảnh lớp đã chuẩn hóa và speech_frames cho phụ đề. Khi thiếu direction, cách tuần tự hóa cảnh gốc được giữ để bản duyệt của 08 vẫn khớp. CLI và worker dùng chung prepare_images, prepare_voice, render_key và publish. Xem [kế hoạch v2 và mẫu](../10_director/README.md).
+Job v1 nhận thêm direction tùy chọn, timeline giữ đường dẫn ảnh lớp đã chuẩn hóa và speech_frames cho phụ đề. Khi thiếu direction, cách tuần tự hóa cảnh gốc được giữ để bản duyệt của 08 vẫn khớp. CLI và worker dùng chung prepare_images, prepare_voice, render_key và publish. Xem [kế hoạch v2 và mẫu](../CONG_CU/10_director/README.md).
 
 ### Đổi giọng trong cùng job
 

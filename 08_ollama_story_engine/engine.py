@@ -30,10 +30,11 @@ def schema_files():
 
 
 def project(path):
-    folder = Path(path).resolve(strict=True)
+    from layout import series_path
+    folder = series_path(path)
     match = re.fullmatch(r"(\d{2,})_[A-Za-z0-9_-]+", folder.name)
-    if folder.parent != ROOT.parent or not match or int(match[1]) < 11:
-        raise ValueError("Bộ truyện phải ở thư mục 11_ trở lên ngay dưới youtube")
+    if folder.parent != ROOT.parent / "NOI_DUNG" or not match or int(match[1]) < 11:
+        raise ValueError("Bộ truyện phải ở thư mục 11_ trở lên trong NOI_DUNG")
     return folder
 
 

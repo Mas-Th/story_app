@@ -62,11 +62,13 @@ class VieneuTtsEngine:
         settings.tts_output_dir.mkdir(parents=True, exist_ok=True)
         key = json.dumps([self.name, version("vieneu"), voice_id, text]).encode()
         audio_id = hashlib.sha256(key).hexdigest()
-        path = settings.tts_output_dir / f"{audio_id}.wav"
+        bucket = settings.tts_output_dir / "audio" / audio_id[0]
+        bucket.mkdir(parents=True, exist_ok=True)
+        path = bucket / f"{audio_id}.wav"
         temp = path.with_suffix(f".{os.getpid()}.partial.wav")
         with (
             self._inference_lock,
-            (path.parent / (".tts-" + audio_id[:2])).open("a") as lock,
+            (settings.tts_output_dir / (".tts-" + audio_id[:2])).open("a") as lock,
         ):
             fcntl.flock(lock, fcntl.LOCK_EX)
             if not valid_wav(path):

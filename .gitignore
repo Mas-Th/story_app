@@ -88,3 +88,16 @@ Thumbs.db
 # Private local handoff, including notes and logs
 /CURRENT_STATE.json
 /.handoff/
+
+# Local media browser and module shortcuts (private scripts and media)
+/00_TRA_CUU/
+/[0-9][0-9]_*/00_TRA_CUU
+/DATA/00_TRA_CUU
+
+# Private titles and regenerated briefs stay local. Only existing public examples are tracked.
+/NOI_DUNG/*
+!/NOI_DUNG/112_nguyet_lau/
+!/NOI_DUNG/113_loi_hen_moc_lan/
+!/NOI_DUNG/114_chuyen_do_luc_ba_gio/
+/NOI_DUNG/*/memory.sqlite*
+/04_*/briefs/*/

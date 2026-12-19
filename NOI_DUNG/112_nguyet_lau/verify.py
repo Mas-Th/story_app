@@ -1,9 +1,12 @@
 """Validate the film separately from the base preparation checkpoint."""
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'07_tai_lieu_va_quy_trinh_agent'))
+import layout
 import json,subprocess,sys
 import numpy as np,soundfile as sf
-root=Path(__file__).resolve().parents[1]/'02_frontend_remotion'
-out=root/'output/nguyet-lau'
+root=Path(__file__).resolve().parents[2]/'02_frontend_remotion'
+out=layout.output("nguyet-lau")
 movie=Path(sys.argv[1]) if len(sys.argv)>1 else out/'final.mp4'
 streams=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',movie]))['streams']
 assert [s['codec_name'] for s in streams]==['h264','aac']

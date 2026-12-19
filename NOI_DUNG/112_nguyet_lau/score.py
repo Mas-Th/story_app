@@ -1,10 +1,13 @@
 """Original pentatonic score, narration bus and scene cues for Nguyet Lau."""
 from pathlib import Path
 import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'07_tai_lieu_va_quy_trinh_agent'))
+import layout
+import sys
 import numpy as np, soundfile as sf, json
 from scipy.signal import butter,sosfilt
-root=Path(__file__).resolve().parents[1]/'02_frontend_remotion'
-d=root/'output/nguyet-lau'
+root=Path(__file__).resolve().parents[2]/'02_frontend_remotion'
+d=layout.output("nguyet-lau")
 shots=json.loads((d/'film.json').read_text())['shots']
 sr=48000
 length=180*sr
@@ -40,7 +43,7 @@ def noise(at,duration,lo,hi,amp,pan):
     x=sosfilt(butter(2,[lo,hi],btype="bandpass",output='sos',fs=sr),rng.normal(size=len(t)))
     mix(at,x/x.std()*amp*fade(t,duration,duration*.37,duration*.58),pan)
 for i,s in enumerate(shots):
-    a,rate=sf.read(root/'public'/s['image'].replace('.jpg','.wav'))
+    a,rate=sf.read(layout.physical(s['image'].replace('.jpg','.wav')))
     assert rate==sr and abs(len(a)/sr-s['duration'])<.001
     if a.ndim>1:a=a.mean(1)
     a=sosfilt(butter(2,72,btype='highpass',fs=sr,output='sos'),a)

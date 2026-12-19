@@ -35,7 +35,7 @@ Node access to environment variables and bare Git repositories is disabled by de
 
 Mẫu [local-render.json](workflows/local-render.json) chạy thủ công. Import từ file vào phiên n8n local nếu cần. Không ghi đè WF1_Write hoặc WF2_Image. Node Execute Command gọi đúng một lệnh cố định trên máy đã cài dự án. Nếu node này bị tắt, dùng CLI ở README gốc. Không ghép dữ liệu từ webhook, tiêu đề hay lời thoại vào lệnh shell. Khi đổi job, sửa đường dẫn cố định sau khi kiểm tra file.
 
-Mã thoát 0 và dòng cuối stdout là đường dẫn MP4. Khi lỗi, xem output/<job>/state.json ở 02. Chỉ một pipeline chạy mỗi lúc. Không bật tự thử lại trong n8n vì 01 và 07 đã xử lý lỗi tạm thời.
+Mã thoát 0 và dòng cuối stdout là đường dẫn MP4. Khi lỗi, xem output/<nhóm>/<job>/state.json ở 02. Chỉ một pipeline chạy mỗi lúc. Không bật tự thử lại trong n8n vì 01 và 07 đã xử lý lỗi tạm thời.
 
 Mẫu [Nguyệt Lâu](workflows/nguyet-lau.json) dùng cùng quy trình lưu phiên bản. Chạy thủ công sau khi import nếu cần. Cả hai mẫu trả đường dẫn final.mp4 ở dòng cuối khi thành công. Đọc current.json cùng thư mục để lấy version và sha256. Nếu cần giữ tham chiếu lâu dài, dùng versions/<version>.mp4. Mã thoát 130 là người dùng ngắt, không chuyển sang bước xử lý tiếp. Không cần thay đổi workflow nào đã gọi đúng lệnh CLI chung.
 

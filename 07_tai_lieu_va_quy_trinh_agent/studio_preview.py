@@ -1,6 +1,7 @@
 """Publish Studio props under the existing pipeline lock. Never encode video."""
 import hashlib
 import json
+import layout
 from pathlib import Path
 
 import resources
@@ -34,7 +35,7 @@ def ready(job, folder):
                 if hashlib.sha256(json.dumps(key).encode()).hexdigest() != state["steps"][step]["key"]:
                     return False
             for step, name in [(k,n) for _,k,n in inputs] + [("audio/" + scene.id, scene.id + ".wav")]:
-                if digest(FRONT / "public/asset" / job.id / name) != state["steps"][step]["sha256"]:
+                if digest(layout.media(job.id, name)) != state["steps"][step]["sha256"]:
                     return False
         return True
     except (OSError, KeyError, ValueError):
@@ -46,7 +47,7 @@ def activate(job, folder, run):
         run(job, folder, True)
     source = folder / "timeline.json"
     timeline = Timeline.model_validate_json(source.read_bytes())
-    props = timeline.model_dump(by_alias=True)
+    props = layout.render_props(timeline.model_dump(by_alias=True))
     frames = sum(s.frames for s in timeline.scenes)
     if job.soundtrack:
         from studio_catalog import soundtrack

@@ -1,3 +1,4 @@
+import { MathStory } from "../04_ELEMENT_ENGINE/MathStory";
 import { StoryGraphic } from "../04_ELEMENT_ENGINE/StoryGraphic";
 import { FocusFrame } from "../06_CINEMATIC_ENGINE/FocusFrame";
 import { Embers } from "../07_VFX_ENGINE/Embers";
@@ -13,6 +14,16 @@ import { Titles } from "../09_POST_PRODUCTION";
 export const Shot = ({ scene }: { scene: Scene }) => {
   const frame = useCurrentFrame();
   const t = progress(frame, scene.frames);
+  const math = /^toan201-l(0[1-9]|1[0-2])-b01-s([1-4])$/.exec(scene.id);
+  if (math)
+    return (
+      <MathStory
+        scene={scene}
+        grade={Number(math[1])}
+        step={Number(math[2])}
+        frame={frame}
+      />
+    );
   return (
     <AbsoluteFill style={{ background: "#071727" }}>
       <FocusFrame scene={scene} frame={frame} t={t}>

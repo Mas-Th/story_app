@@ -1,5 +1,7 @@
 # 01 · API giọng nói
 
+Tìm WAV theo giọng và câu thoại trong [00_TRA_CUU](00_TRA_CUU/00_TIM_KIEM.html). Chọn bộ và lọc **Giọng đọc**. Thư mục `outputs` là bộ nhớ đệm của dịch vụ.
+
 Chạy từ đây bằng `./run-local.sh`. Dùng một worker trên CPU. [OpenAPI](http://127.0.0.1:8000/docs) là hợp đồng HTTP trực tiếp. Cài đặt và dựng video theo [README gốc](../README.md).
 
 ```mermaid

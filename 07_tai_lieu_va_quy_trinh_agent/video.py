@@ -5,6 +5,7 @@ import os
 import re
 import signal
 import subprocess
+import layout
 from pathlib import Path
 
 FRONT = Path(__file__).resolve().parents[1] / "02_frontend_remotion"
@@ -73,6 +74,14 @@ def execute(cmd, log, cwd=FRONT, frames=0):
 
 
 def render(props, path, log, film=False):
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory(dir=props.parent) as work:
+        staged = Path(work) / props.name
+        staged.write_text(json.dumps(layout.render_props(json.loads(props.read_bytes()))))
+        _render(staged, path, log, film)
+
+
+def _render(props, path, log, film):
     entry, comp = (
         ("films/NguyetLau.tsx", "NguyetLau") if film else ("src/index.ts", "MyComp")
     )

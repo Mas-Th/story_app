@@ -8,8 +8,10 @@ def create(name, title, idea, style, chapters, words, model, use_empty=False):
     match = re.fullmatch(r"([1-9]\d+)_([a-z][a-z0-9_-]*)", name)
     if not match or int(match[1]) < 11:
         raise ValueError("Ví dụ tên bộ: 15_ben_song")
-    folder = ROOT.parent / name
-    existing = list(ROOT.parent.glob(match[1] + "_*"))
+    base = ROOT.parent / "NOI_DUNG"
+    base.mkdir(exist_ok=True)
+    folder = base / name
+    existing = list(base.glob(match[1] + "_*"))
     reuse = (use_empty and existing == [folder] and not folder.is_symlink()
              and folder.is_dir() and not any(folder.iterdir()))
     if existing and not reuse:

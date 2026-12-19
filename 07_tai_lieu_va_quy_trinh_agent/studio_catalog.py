@@ -5,6 +5,7 @@ import shared_media
 import re
 import shutil
 import sys
+import layout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -17,9 +18,10 @@ ROOT = FRONT.parent
 
 
 def soundtrack(job, source, frames):
-    assets = PUBLIC / "asset" / job.id
+    assets = layout.media(job.id, "studio-track.wav").parent
+    assets.mkdir(parents=True, exist_ok=True)
     if job.soundtrack == "silk":
-        sys.path.insert(0, str(ROOT / "15_sound"))
+        sys.path.insert(0, str(ROOT / "CONG_CU/15_sound"))
         import silk
         cues = [(s["frames"], s.get("speech_frames"), (s.get("direction") or {}).get("cue"))
                 for s in json.loads(source.read_bytes())["scenes"]]
@@ -42,7 +44,8 @@ def soundtrack(job, source, frames):
 
 def moon(folder):
     source = folder / "mix.wav"
-    target = PUBLIC / "asset/nguyet-lau" / ("film-" + digest(source)[:16] + ".wav")
+    target = layout.media("nguyet-lau", "film-" + digest(source)[:16] + ".wav")
+    target.parent.mkdir(parents=True, exist_ok=True)
     if not target.exists():
         with TemporaryDirectory(dir=target.parent) as tmp:
             staged = Path(tmp) / "mix.wav"
@@ -63,7 +66,7 @@ def moon(folder):
 
 
 def load(job, inventory):
-    folder = FRONT / "output" / job.id
+    folder = layout.output(job.id)
     state = json.loads((folder / "state.json").read_bytes())
     if state["status"] not in ("done", "prepared"):
         raise ValueError("Chưa chuẩn bị xong")
@@ -86,7 +89,7 @@ def load(job, inventory):
         if scene.direction:
             paths.extend(layer.image for layer in scene.direction.layers)
         for path in filter(None, paths):
-            if not path.startswith(f"asset/{job.id}/") or not (PUBLIC / path).is_file():
+            if not path.startswith(f"asset/{job.id}/") or not layout.physical(path).is_file():
                 raise ValueError(f"Thiếu hoặc sai tài nguyên {path}")
     if job.soundtrack:
         music = soundtrack(job, source, sum(s.frames for s in timeline.scenes))
@@ -133,7 +136,7 @@ def ai_items(src, number, inventory):
             raise ValueError("Mã bản xem AI không hợp lệ")
         original = src / ("approved/jobs" if item["origin"] == "approved" else "jobs")
         source = original / f"{series['id']}-{n:04}.json"
-        path = dest / (item["job"] + ".json")
+        path = dest / f"chuong_{n:02}" / (item["job"] + ".json")
         if not source.is_file() or not path.is_file() or digest(source) != item["source_sha"] or digest(path) != item["job_sha"]:
             print(f"Bỏ qua bản AI cũ của {src.name} chương {n}", file=sys.stderr)
             continue
@@ -173,7 +176,18 @@ def publish(entries):
         number, title = name.split("_", 1)
         group = {"name": number + "-" + title.replace("_", "-").title(), "items": []}
         groups.append(group)
-        src = ROOT / name
+        src = layout.SERIES / name
+        for file in layout.lessons(src):
+            grade = file.parent.parent.name[-2:]
+            lesson = file.parent.name[-2:]
+            job = Job.model_validate_json(file.read_bytes())
+            item = dict(id=f"Bo-{number}-Lop-{grade}-Bai-{lesson}", title=job.scenes[0].title)
+            try:
+                item.update(load(job, inventory))
+            except (OSError, ValueError, KeyError) as exc:
+                item["message"] = f"Chưa có bản xem. Dùng ./produce.sh {file.relative_to(ROOT)} --prepare-only"
+                print(f"{job.id}: {exc}", file=sys.stderr)
+            group["items"].append(item)
         for key in keys:
             single = src / "job.json"
             movie = single.exists() and json.loads(single.read_bytes())["id"] == key
@@ -208,3 +222,7 @@ def publish(entries):
         temp = dest.with_suffix(".tmp")
         temp.write_text(data)
         commit(temp, dest)
+
+    # Ancillary file browser, kept outside the Studio bundle.
+    from organize import build
+    build(ROOT, entries, groups)

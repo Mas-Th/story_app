@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from paths import ROOT
+import layout
 from capacity import available, budget
 from checkpoint import digest, write
 from contracts_v1 import Job, Timeline
@@ -47,7 +48,7 @@ def prepare(job, path, source, chapter, plan, origin, source_sha):
     if not path.exists():
         write(path, job.model_dump())
     command("produce.sh", path, "--prepare-only")
-    out = FRONT / "output" / job.id
+    out = layout.output(job.id)
     if json.loads((out / "state.json").read_bytes())["status"] != "prepared":
         raise ValueError(f"Chưa chuẩn bị xong {job.id}")
     timeline = Timeline.model_validate_json((out / "timeline.json").read_bytes())
@@ -102,11 +103,15 @@ def run(src, dest, limit, status):
             if job.id != source.stem:
                 raise ValueError("Sai ID chương")
             mark("directing", chapter=n)
-            directed, plan = plan_job(job, dest, series.model, dest / (job.id + ".plan.json"), source_sha)
+            part = dest / f"chuong_{n:02}"
+            part.mkdir(exist_ok=True)
+            cache = dest / "cache_camera"
+            cache.mkdir(exist_ok=True)
+            directed, plan = plan_job(job, cache, series.model, part / (job.id + ".plan.json"), source_sha)
             if pending:
                 items.append(pending.result())
             mark("preparing", chapter=n)
-            pending = pool.submit(prepare, directed, dest / (directed.id + ".json"),
+            pending = pool.submit(prepare, directed, part / (directed.id + ".json"),
                                   source, n, plan, origin, source_sha)
             if available() < 15 or status["resources"]["cpu"] < 8:
                 items.append(pending.result())
@@ -134,7 +139,7 @@ def main():
     parser.add_argument("number", type=int)
     parser.add_argument("--until", type=int)
     args = parser.parse_args()
-    paths = list(BASE.glob(f"{args.number}_*"))
+    paths = list(layout.SERIES.glob(f"{args.number}_*"))
     if args.number < 111 or len(paths) != 1 or paths[0].is_symlink():
         parser.error("Chọn số bộ hiện có từ 111")
     src = paths[0]

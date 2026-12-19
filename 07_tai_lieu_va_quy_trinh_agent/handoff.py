@@ -5,6 +5,7 @@ from datetime import datetime
 import fcntl
 import json
 import os
+import layout
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -30,14 +31,14 @@ def save(data):
 
 
 def source(name):
-    path = Path(name).resolve(strict=True)
+    path = layout.input_path(name).resolve(strict=True)
     return str(path.relative_to(ROOT)), Job.model_validate_json(path.read_bytes())
 
 
 def scan(out):
     counts = Counter()
     alerts = []
-    for file in sorted(out.glob("*/state.json")):
+    for file in sorted(out.rglob("state.json")):
         try:
             status = read(file)["status"]
             if not isinstance(status, str):
@@ -78,7 +79,7 @@ def assets(job):
     for scene in job.scenes:
         if scene.direction:
             names.update(layer.image for layer in scene.direction.layers)
-    return sorted(n for n in names if not (INBOX / n).is_file())
+    return sorted(n for n in names if not layout.original(n, INBOX).is_file())
 
 
 def report(pin, deep=False):
@@ -103,7 +104,7 @@ def report(pin, deep=False):
     path, job = source(pin["job"])
     if job.id != pin["id"]:
         raise ValueError("ID nguồn đã đổi, kiểm tra lại trước khi tiếp tục")
-    folder = OUT / job.id
+    folder = layout.output(job.id)
     state = read(folder / "state.json") if (folder / "state.json").exists() else {}
     version = state.get("active_version")
     print(job.id, state.get("status", "new"), state.get("current"), version, path)
@@ -133,14 +134,14 @@ def run(action, pin):
     if job.id != pin["id"] or Path(path).is_relative_to(OUT.relative_to(ROOT)):
         raise ValueError("Kiểm tra ID và chọn job nguồn bên ngoài output")
     if action == "review":
-        cmd = ["01_backend_tts/.venv/bin/python", "16_quality/review.py", path]
+        cmd = ["01_backend_tts/.venv/bin/python", "CONG_CU/16_quality/review.py", path]
     else:
         if busy(OUT) or assets(job):
             raise ValueError("Pipeline bận hoặc thiếu ảnh. Chạy ./local.sh")
         cmd = ["./produce.sh", path]
         if action == "prepare":
             cmd.append("--prepare-only")
-        elif (OUT / job.id).exists():
+        elif (layout.output(job.id)).exists():
             subprocess.run(["./versions.sh", job.id], check=True)
     logs = ROOT / ".handoff"
     logs.mkdir(exist_ok=True)
@@ -168,10 +169,10 @@ def main():
             parser.error("Cần --note tối đa 400 ký tự và --series hoặc --job")
         pin = dict(time=datetime.now().isoformat(timespec="seconds"), note=a.note)
         if a.series:
-            folder = Path(a.series).resolve(strict=True)
-            if folder.parent != ROOT or not (folder/"series.json").is_file():
+            folder = layout.series_path(a.series)
+            if folder.parent != layout.SERIES or not (folder/"series.json").is_file():
                 parser.error("Sai thư mục bộ truyện")
-            pin["series"] = folder.name
+            pin["series"] = str(folder.relative_to(ROOT))
         if a.job:
             path, job = source(a.job)
             pin.update(job=path, id=job.id)

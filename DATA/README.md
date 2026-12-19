@@ -1,5 +1,21 @@
 # Chọn bộ trong Studio
 
+## Tìm tệp trên máy
+
+Chạy `./data.sh` từ gốc dự án. Mở [00_TIM_KIEM.html](../00_TRA_CUU/00_TIM_KIEM.html) bằng trình duyệt hoặc [duyệt bằng thư mục](../00_TRA_CUU/). Trang hoạt động ngoại tuyến. Có thể tìm không dấu, chẳng hạn `tap 2 chuong 8`, rồi chọn bộ và loại tệp. Tìm theo một câu thoại để mở WAV tương ứng.
+
+| Mục | Cách dùng |
+|---|---|
+| 01_theo_bo | Chọn bộ rồi chọn phim, tập, chương. 00_bien_tap có truyện và bảng giọng. Mở ban_dung để lấy bản xuất của tập |
+| 02_dung_chung | Thư viện tranh, nhạc, mẫu chuyển động. nhieu_bo là tệp thực sự được nhiều bộ tham chiếu |
+| 03_he_thong | Mã nguồn, tài liệu, công cụ, mẫu và nhật ký của các mô-đun 01–16 |
+| 04_chua_phan_loai | Ảnh, kết quả hoặc tệp đệm chưa đối chiếu được. Kiểm tra trước khi sử dụng |
+| 99_thu_nghiem | Bản thử, dữ liệu mẫu và thử nghiệm cũ |
+
+Trong mỗi chương, `00_ban_thao` chứa bản máy và biên tập, `01_dang_viet` là job đang làm, `02_da_duyet` là bản duyệt, `03_xem_thu` là bản xem hiện hành. Bản xem cũ có đủ dữ liệu đối chiếu nằm ở `90_xem_thu_cu`. Trong mỗi job, ảnh gốc, ảnh dựng, giọng đọc, nhạc, âm thanh đã trộn, video, phụ đề và nhật ký được tách theo loại khi có dữ liệu.
+
+**Liên kết mở tệp thật.** Sửa tệp qua liên kết sẽ sửa bản nguồn. Đặt dữ liệu mới vào thư mục gốc theo quy trình của từng mô-đun. Danh mục có lời thoại riêng tư, chỉ sử dụng trên máy. Chạy lại `./data.sh` sau khi đổi dữ liệu. Quá trình đồng bộ Studio cũng làm mới danh mục.
+
 [Kho tài nguyên dùng chung](02_shared_assets/README.md) · [Xem tranh](http://127.0.0.1:3000/Kho-Tranh) · [Xem camera](http://127.0.0.1:3000/Kho-Camera)
 
 Mở [Studio](http://127.0.0.1:3000/), chọn Compositions bên trái, mở nhóm theo số bộ, chọn chương và nhấn Space. Nếu tab đã mở từ trước, tải lại trang. Tên tại thanh bên viết không dấu theo giới hạn của Remotion. MyComp theo lựa chọn gần nhất của preview.sh. Bấm một chương trong Studio chỉ đổi phần đang xem trên tab đó.

@@ -1,6 +1,7 @@
 """Local script intake. Preserve prose and split only at word boundaries."""
 
 import textwrap
+import layout
 from pathlib import Path
 
 from contracts_v1 import Job
@@ -30,7 +31,7 @@ def read_job(path):
             names = [
                 f"{path.stem}-{sid}.{ext}" for ext in ("jpg", "png", "jpeg", "webp")
             ]
-            found = [name for name in names if (INBOX / name).is_file()]
+            found = [name for name in names if layout.original(name, INBOX).is_file()]
             if len(found) > 1:
                 raise ValueError(f"Nhiều ảnh cùng cảnh {sid}")
             scenes.append(

@@ -10,7 +10,8 @@ INBOX = ROOT / "inbox"
 def source(name):
     if not name:
         return None
-    path = (INBOX / name).resolve(strict=True)
+    from layout import original
+    path = original(name, INBOX).resolve(strict=True)
     if not path.is_relative_to(INBOX) or not path.is_file():
         raise ValueError(f"Outside inbox: {name}")
     if path.stat().st_size > 32 * 1024**2:

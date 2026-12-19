@@ -6,6 +6,7 @@ import signal
 import sys
 from contextlib import ExitStack
 from datetime import datetime
+import layout
 from pathlib import Path
 
 import film
@@ -28,7 +29,6 @@ def sources(job):
 
 def work(job, step, folder, state, log):
     token = folder / "batch.json"
-    public = FRONT / "public"
     if step == "script":
         if job.id == "nguyet-lau" and (
             len(job.scenes) != 24 or not all(s.image for s in job.scenes)
@@ -46,6 +46,7 @@ def work(job, step, folder, state, log):
     ):
         raise ValueError("Job đã thay đổi. Chạy lại từ đầu")
     if step == "brief":
+        api.brief_path(job).parent.mkdir(parents=True, exist_ok=True)
         write(api.brief_path(job), api.resources.plan(job, folder))
         ctx["sources"] = sources(job)
         write(token, ctx)
@@ -57,7 +58,7 @@ def work(job, step, folder, state, log):
         ctx.update(pictures=pictures, images=hashes)
         write(token, ctx)
         return "ok"
-    hashes = [digest(public / name) for name in ctx["pictures"].values()]
+    hashes = [digest(layout.physical(name)) for name in ctx["pictures"].values()]
     if hashes != ctx["images"]:
         raise ValueError("Ảnh đầu ra đã thay đổi")
     if step == "voice":
@@ -71,7 +72,7 @@ def work(job, step, folder, state, log):
         write(token, ctx)
         return "ok"
     hashes.extend(
-        digest(public / "asset" / job.id / (s.id + ".wav")) for s in job.scenes
+        digest(layout.media(job.id, s.id + ".wav")) for s in job.scenes
     )
     key = api.render_key(folder, hashes)
     if key != ctx["key"]:
@@ -98,7 +99,7 @@ def main():
     if delivery.checksum(raw) != os.environ["YT_INPUT_SHA"]:
         raise ValueError("Gói giao cho worker đã thay đổi")
     job = Job.model_validate_json(raw)
-    folder = FRONT / "output" / job.id
+    folder = layout.output(job.id)
     (folder / "logs").mkdir(exist_ok=True, parents=True)
     state = Checkpoint(folder)
     log = (

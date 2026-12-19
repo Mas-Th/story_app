@@ -18,6 +18,7 @@ from contextlib import ExitStack
 from datetime import datetime
 from functools import partial
 from importlib.metadata import version
+import layout
 from pathlib import Path
 
 import film
@@ -31,7 +32,7 @@ ROOT = FRONT.parent
 ART = ROOT / "04_kiem_soat_tai_nguyen_va_xay_dung_hinh_anh"
 CONVERT = ROOT / "05_chuyen_doi_hinh_anh_va_kiem_tra"
 PRESETS = ROOT / "06_thu_vien_chuyen_dong/presets.json"
-sys.path.extend([str(ART), str(CONVERT), str(ROOT / "13_layers")])
+sys.path.extend([str(ART), str(CONVERT), str(ROOT / "CONG_CU/13_layers")])
 import planes
 import images
 import resources
@@ -45,17 +46,18 @@ def motion_presets():
 
 def brief_path(job):
     trial = ROOT / "DATA/99_thu_nghiem" / job.id
-    if trial.is_dir() and (FRONT / "output" / job.id).resolve() == trial / "output":
+    if trial.is_dir() and (layout.output(job.id)).resolve() == trial / "output":
         return trial / "brief.json"
-    return ART / "briefs" / (job.id + ".json")
+    return layout.brief(job.id)
 
 
 def prepare_images(job, state, folder):
     motions = motion_presets()
     briefs = resources.plan(job, folder)
+    brief_path(job).parent.mkdir(parents=True, exist_ok=True)
     write(brief_path(job), briefs)
-    assets = FRONT / "public/asset" / job.id
-    assets.mkdir(parents=True, exist_ok=True)
+    layout.media(job.id, "voice.wav").parent.mkdir(parents=True, exist_ok=True)
+    layers = layout.media(job.id, "layer.png").parent
     pictures = {}
     hashes = []
     for scene in job.scenes:
@@ -64,7 +66,8 @@ def prepare_images(job, state, folder):
             raise ValueError(f"Unknown motion: {scene.motion}")
         source = resources.source(scene.image)
         if source:
-            target = assets / (scene.id + ".jpg")
+            target = layout.media(job.id, scene.id + ".jpg")
+            target.parent.mkdir(parents=True, exist_ok=True)
             hashes.append(
                 state.produce(
                     "image/" + scene.id,
@@ -73,14 +76,15 @@ def prepare_images(job, state, folder):
                     partial(images.normalize, source),
                 )
             )
-            pictures[scene.id] = target.relative_to(FRONT / "public").as_posix()
+            pictures[scene.id] = f"asset/{job.id}/{target.name}"
 
-        planes.prepare(scene, assets, pictures, hashes, state, resources.source)
+        if scene.direction and scene.direction.layers:
+            layers.mkdir(parents=True, exist_ok=True)
+            planes.prepare(scene, layers, pictures, hashes, state, resources.source, job.id)
     return motions, pictures, hashes
 
 
 def prepare_voice(job, state, folder, stack, motions, pictures, hashes):
-    assets = FRONT / "public/asset" / job.id
     count = min(len(job.scenes), budget("voice", available()))
     ports = Queue()
     for p in os.getenv(
@@ -112,7 +116,7 @@ def prepare_voice(job, state, folder, stack, motions, pictures, hashes):
             ports.put(port)
 
     def build(scene):
-        path = assets / (scene.id + ".wav")
+        path = layout.media(job.id, scene.id + ".wav")
         return state.produce(
             "audio/" + scene.id,
             [version("vieneu"), scene.text, scene.voice_id or job.voice_id]
@@ -125,7 +129,7 @@ def prepare_voice(job, state, folder, stack, motions, pictures, hashes):
         hashes.extend(pool.map(build, job.scenes))
     shots = []
     for scene in job.scenes:
-        path = assets / (scene.id + ".wav")
+        path = layout.media(job.id, scene.id + ".wav")
         frames = math.ceil((samples(path) + 48 * scene.pause_ms) / 1600)
         shots.append(
             Shot(
@@ -138,7 +142,7 @@ def prepare_voice(job, state, folder, stack, motions, pictures, hashes):
                 three=scene.three,
                 image=pictures.get(scene.id),
                 direction=planes.resolve(scene, pictures),
-                audio=path.relative_to(FRONT / "public").as_posix(),
+                audio=f"asset/{job.id}/{path.name}",
             )
         )
     if job.target_seconds is not None:
@@ -183,7 +187,7 @@ def raw_key(folder, hashes):
         return key
     soundtrack = json.loads((folder / "job.json").read_text()).get("soundtrack")
     if soundtrack == "silk":
-        common.append(digest(ROOT / "15_sound/silk.py"))
+        common.append(digest(ROOT / "CONG_CU/15_sound/silk.py"))
     elif soundtrack:
         common.extend([soundtrack, digest(Path(__file__).with_name("rain.py"))])
     src = FRONT / "src"
@@ -265,7 +269,7 @@ def publish(folder, hashes, frames, key, state, log):
         render(folder / "timeline.json", temp, log)
         soundtrack = json.loads((folder / "job.json").read_text()).get("soundtrack")
         if soundtrack == "silk":
-            sys.path.insert(0, str(ROOT / "15_sound"))
+            sys.path.insert(0, str(ROOT / "CONG_CU/15_sound"))
             import silk
             state.mark("running", "score")
             silk.mix(temp, folder / "timeline.json", frames, log)
@@ -323,14 +327,14 @@ def main():
     if args.versions:
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,48}", args.job):
             parser.error("ID không hợp lệ")
-        folder = FRONT / "output" / args.job
+        folder = layout.output(args.job)
         if not folder.is_dir():
             parser.error("Không có dự án này")
     else:
         if args.restore:
             parser.error("Dùng ./versions.sh ID --restore v001")
-        job = Job.model_validate_json(Path(args.job).read_bytes())
-        folder = FRONT / "output" / job.id
+        job = Job.model_validate_json(layout.input_path(args.job).read_bytes())
+        folder = layout.output(job.id)
         folder.mkdir(parents=True, exist_ok=True)
     with (FRONT / "output/.pipeline.lock").open("a") as lock:
         delivery.acquire(lock)

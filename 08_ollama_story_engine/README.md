@@ -1,5 +1,7 @@
 # 08 · Viết truyện với Ollama local
 
+Nguồn mỗi bộ nằm trong `NOI_DUNG/<tên_bộ>/`. Lệnh `./story.sh` vẫn nhận tên bộ ngắn. Khi dùng `init --use-empty`, đặt thư mục trống trong `NOI_DUNG/`. Bản xem và biên nhận của từng chương nằm trong `DATA/01_bo/<tên_bộ>/10_preview_ai/`.
+
 [Tự động viết, kiểm tra và làm bản xem](docs/auto-preview.md) bằng `./auto.sh SỐ_BỘ`.
 
 Mọi lệnh chạy từ thư mục youtube. Hệ thống chỉ gọi Ollama tại 127.0.0.1:11434. Mã nguồn, schema và khóa điều phối nằm trong 08. Mỗi bộ truyện có thư mục riêng từ 111 trở lên. Bộ mẫu ở 114_chuyen_do_luc_ba_gio.

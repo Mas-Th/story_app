@@ -88,6 +88,7 @@ def music_track(wav, timeline, frames):
 
 
 def mix(path, timeline, frames, log):
+    seconds = frames / 30
     wav = path.with_name("silk.wav")
     music_track(wav, timeline, frames)
     dest = path.with_name("scored.mp4")

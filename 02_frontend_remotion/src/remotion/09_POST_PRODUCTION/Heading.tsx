@@ -5,8 +5,51 @@ export const Heading = ({
 }: {
   heading: string;
   frame: number;
-}) =>
-  frame < 110 ? (
+}) => {
+  if (frame >= 110) return null;
+  const [label, title] = heading.split("\n");
+  if (title && heading.split("\n").length === 2) {
+    const enter = Math.min(1, frame / 23);
+    return (
+      <AbsoluteFill
+        style={{
+          justifyContent: "center",
+          paddingLeft: 92,
+          background: "linear-gradient(90deg,#040a14ba,transparent 76%)",
+          opacity: Math.min(enter, (110 - frame) / 22),
+          textShadow: "0 3px 14px #040910",
+        }}
+      >
+        <div
+          style={{
+            font: "bold 21px Noto Sans",
+            letterSpacing: 5,
+            color: "#efc47c",
+          }}
+        >
+          {label}
+        </div>
+        <div
+          style={{
+            margin: "24px 0 18px",
+            height: 2,
+            width: 110 * enter,
+            background: "#efc47c",
+          }}
+        />
+        <div
+          style={{
+            font: "bold 58px Noto Serif",
+            color: "#fff5df",
+            transform: `translateY(${12 * (1 - enter)}px)`,
+          }}
+        >
+          {title}
+        </div>
+      </AbsoluteFill>
+    );
+  }
+  return (
     <AbsoluteFill
       style={{
         opacity: Math.min(1, frame / 14, (110 - frame) / 22),
@@ -28,4 +71,5 @@ export const Heading = ({
         }}
       />
     </AbsoluteFill>
-  ) : null;
+  );
+};

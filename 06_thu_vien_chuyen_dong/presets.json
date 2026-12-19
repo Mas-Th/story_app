@@ -1,5 +1,9 @@
 {
   "still": {"from": 1, "to": 1, "pan": 0},
+  "ease-in": {"from": 1, "to": 1.045, "pan": 0},
+  "ease-out": {"from": 1.045, "to": 1, "pan": 0},
+  "closer": {"from": 1.045, "to": 1.09, "pan": 0},
+  "wider": {"from": 1.09, "to": 1.045, "pan": 0},
   "push": {"from": 1, "to": 1.14, "pan": 0},
   "pull": {"from": 1.14, "to": 1, "pan": 0},
   "left": {"from": 1.14, "to": 1.14, "pan": -6},

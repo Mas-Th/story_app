@@ -9,16 +9,17 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import correlate
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT / "07_tai_lieu_va_quy_trinh_agent"))
 from checkpoint import digest
 from contracts_v1 import Job, Timeline
 from video import FRONT, check
+import layout
 
 
 def review(source):
     job = Job.model_validate_json(source.read_bytes())
-    folder = FRONT / "output" / job.id
+    folder = layout.output(job.id)
     state = json.loads((folder / "state.json").read_bytes())
     current = json.loads((folder / "current.json").read_bytes())
     movie = folder / "final.mp4"
@@ -40,7 +41,7 @@ def review(source):
     scores = {}
     for scene in timeline.scenes:
         if not scene.direction or scene.direction.voice_gain > 0:
-            raw, rate = sf.read(FRONT / "public" / scene.audio, always_2d=True)
+            raw, rate = sf.read(layout.physical(scene.audio), always_2d=True)
             if rate != 48000:
                 raise ValueError("WAV phải là 48 kHz")
             voice = raw.mean(axis=1)

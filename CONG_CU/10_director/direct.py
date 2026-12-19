@@ -7,12 +7,12 @@ from typing import Literal
 
 from pydantic import Field
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 for module in ("04_kiem_soat_tai_nguyen_va_xay_dung_hinh_anh",
                "05_chuyen_doi_hinh_anh_va_kiem_tra", "07_tai_lieu_va_quy_trinh_agent",
                "09_knowledge", "11_characters", "12_environments", "13_layers",
                "14_camera", "15_sound", "16_quality"):
-    sys.path.append(str(ROOT / module))
+    sys.path.append(str((ROOT if module[:2] in ("04", "05", "07") else ROOT / "CONG_CU") / module))
 
 from contracts_v1 import Focus, Id, Job, Plane, Strict
 from intake import read_job

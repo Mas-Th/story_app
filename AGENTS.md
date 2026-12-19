@@ -9,7 +9,7 @@
 
 ## Bảo toàn phiên bản
 
-- Xem `./versions.sh <id>` trước khi thay đổi bản hiện hành. Dùng `bash 112_nguyet_lau/build.sh` cho Nguyệt Lâu. Mọi lệnh sản xuất chạy qua pipeline.py và cùng một khóa.
+- Xem `./versions.sh <id>` trước khi thay đổi bản hiện hành. Dùng `bash NOI_DUNG/112_nguyet_lau/build.sh` cho Nguyệt Lâu. Mọi lệnh sản xuất chạy qua pipeline.py và cùng một khóa.
 - Không dùng FFmpeg hoặc Remotion ghi trực tiếp vào final.mp4 hay versions/. Lưu video ứng viên ở tệp tạm riêng, kiểm tra xong mới chuyển sang bản hiện hành.
 - Khi bị ngắt, đọc state.json và logs/. Chạy lại lệnh cũ để dùng lại các bước có SHA-256 khớp. Không tự phục hồi bản cũ nếu người dùng chưa chọn. Trạng thái restored cho biết người dùng đã chọn bản phát khác với job đang biên tập.
 - Khi bàn giao ghi cả id, active_version và đường dẫn. Không đưa video, ảnh nguồn hoặc cache vào Git. Hợp đồng chung ở 07.

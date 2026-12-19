@@ -1,11 +1,14 @@
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'07_tai_lieu_va_quy_trinh_agent'))
+import layout
 import json, wave, re, textwrap
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 FRONT=ROOT/"02_frontend_remotion"
-OUT=FRONT/"output/nguyet-lau"
+OUT=layout.output("nguyet-lau")
 scenes=json.loads((OUT/"timeline.json").read_text())["scenes"]
 def duration(s):
-    with wave.open(str(FRONT/'public'/s['audio'])) as w: return w.getnframes()/w.getframerate()
+    with wave.open(str(layout.physical(s['audio']))) as w: return w.getnframes()/w.getframerate()
 dur=list(map(duration,scenes))
 # Camera moves, normalized focal points. Keep the faces clear of the subtitle track.
 cuts=[
