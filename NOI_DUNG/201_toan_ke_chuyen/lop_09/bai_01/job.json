@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "toan201-l09-b01",
+  "voice_id": "Quỳnh Anh",
+  "scenes": [
+    {
+      "id": "toan201-l09-b01-s1",
+      "title": "Hai loại vé",
+      "text": "Mi bán năm vé. Gọi số vé người lớn là x, số vé trẻ em là y. Tổng hai số là năm.",
+      "motion": "still",
+      "pause_ms": 600,
+      "speed": 1.12,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "x + y = 5"
+      }
+    },
+    {
+      "id": "toan201-l09-b01-s2",
+      "title": "Tổng tiền vé",
+      "text": "Tính theo chục nghìn đồng, vé người lớn giá ba, vé trẻ em giá hai. Tổng tiền là mười hai. Nghiệm của hệ phải thỏa cả hai phương trình.",
+      "motion": "still",
+      "pause_ms": 700,
+      "speed": 1.12,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "3x + 2y = 12"
+      }
+    },
+    {
+      "id": "toan201-l09-b01-s3",
+      "title": "Nếu toàn vé trẻ em",
+      "text": "Nếu cả năm vé đều là vé trẻ em, ta thu mười. Đổi một vé trẻ em thành vé người lớn thì thu thêm một. Cần đổi mấy vé?",
+      "motion": "still",
+      "pause_ms": 3000,
+      "speed": 1.12,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "12 − 2 × 5 = ?"
+      }
+    },
+    {
+      "id": "toan201-l09-b01-s4",
+      "title": "Kiểm tra cả hai điều",
+      "text": "Cần đổi hai vé. Hai vé người lớn và ba vé trẻ em, vừa đủ năm vé. Sáu cộng sáu bằng mười hai, đúng số tiền đã thu.",
+      "motion": "still",
+      "pause_ms": 1400,
+      "speed": 1.12,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "x = 2, y = 3"
+      }
+    }
+  ]
+}

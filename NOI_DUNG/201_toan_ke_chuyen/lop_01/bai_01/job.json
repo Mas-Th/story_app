@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "toan201-l01-b01",
+  "voice_id": "Quỳnh Anh",
+  "scenes": [
+    {
+      "id": "toan201-l01-b01-s1",
+      "title": "Hai quả đỏ",
+      "text": "Mít tìm thấy hai quả táo đỏ. Cùng đếm nhé. Một, hai!",
+      "motion": "still",
+      "pause_ms": 600,
+      "speed": 1.0,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "2"
+      }
+    },
+    {
+      "id": "toan201-l01-b01-s2",
+      "title": "Thêm táo xanh",
+      "text": "Mi đặt thêm một quả táo xanh. Mình dùng phép cộng để tìm xem có tất cả bao nhiêu quả.",
+      "motion": "still",
+      "pause_ms": 700,
+      "speed": 1.0,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "2 + 1"
+      }
+    },
+    {
+      "id": "toan201-l01-b01-s3",
+      "title": "Đến lượt em",
+      "text": "Em đếm cùng Mít nhé. Bây giờ có mấy quả táo?",
+      "motion": "still",
+      "pause_ms": 3000,
+      "speed": 1.0,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "2 + 1 = ?"
+      }
+    },
+    {
+      "id": "toan201-l01-b01-s4",
+      "title": "Cả giỏ có ba quả",
+      "text": "Một, hai, ba! Hai thêm một bằng ba. Vừa đủ cho ba bạn, mỗi bạn một quả.",
+      "motion": "still",
+      "pause_ms": 1400,
+      "speed": 1.0,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "2 + 1 = 3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toán kể chuyện · Mi và Mít</title>
+<style>
+*{box-sizing:border-box}body{background:#fbf8ef;color:#183d48;font:16px/1.55 system-ui;margin:0}
+main{max-width:1350px;margin:auto;padding:28px 4% 60px}
+header,nav,footer,.answers{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:22px}
+.logo{display:flex;align-items:center;gap:13px;font-weight:800;font-size:23px;letter-spacing:-.5px}
+small{color:#426563}button,a{color:#056e60;font:inherit;cursor:pointer;text-decoration:none;font-weight:650}
+button{background:#fffefa;border:1px solid #c6d8d0;padding:10px 13px;border-radius:12px}
+button:hover,a:hover{color:#103f42;background:#e3eee2}button:focus-visible,a:focus-visible{outline:3px solid #e47d2d}
+button[aria-current=true]{background:#086b60;color:white;border-color:#086b60}button:disabled{cursor:default;opacity:.4}
+nav{display:grid;grid-template-columns:repeat(12,1fr);gap:7px}nav button{padding:10px 1px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1.95fr 1fr;gap:26px;align-items:start;margin-top:26px}
+h1,h2,p{margin:0}h1{font:750 clamp(26px,3vw,39px)/1.2 system-ui;letter-spacing:-1px;margin:6px 0 18px}
+h2{font-size:21px;line-height:1.35;margin:5px 0 14px}
+video{width:100%;aspect-ratio:16/9;display:block;background:#193d46;border-radius:19px}
+.box{border-radius:20px;padding:23px;background:white;border:1px solid #e7e4d9;margin-top:18px}
+aside.box{margin:0}label{display:flex;align-items:flex-start;gap:10px;font-size:15px;padding:10px 0;border-bottom:1px solid #edf0ec;cursor:pointer}
+label:has(input:checked){color:#54716d;background:#f1f9f5}
+input{width:18px;height:18px;flex:none;accent-color:#087364;margin:3px 0}
+progress{width:100%;height:11px;accent-color:#087364}
+.kicker{text-transform:uppercase;font-size:12px;color:#097664;letter-spacing:1.7px;font-weight:800}
+footer{justify-content:space-between;margin:14px 0}.answers button{flex:1}
+button.ok{background:#d6f6dd;border-color:#087364}button.no{background:#ffe4da;border-color:#b94b21}
+#feedback:not(:empty){margin-top:14px;border-left:4px solid #efac37;padding:11px 14px;background:#fff7dc}
+aside small{display:block;margin-top:14px}
+@media(max-width:950px){nav{grid-template-columns:repeat(6,1fr)}.grid{grid-template-columns:1fr}main{padding-top:16px}}
+@media(max-width:480px){nav{grid-template-columns:repeat(4,1fr)}.box{padding:16px}}
+</style>
+<main><header><div class="logo"><svg width="50" height="45" viewBox="0 0 54 47" aria-hidden="true"><path stroke="#173e49" stroke-width="2.5" fill="#ffb44a" d="M6 22L4 3L19 11Q27 9 35 11L50 3L48 22C60 51 -6 51 6 22Z"/><g fill="#173e49"><circle cx="17" cy="23" r="3"/><circle cx="37" cy="23" r="3"/><path d="M23 26h8l-4 5z"/></g><path stroke="#173e49" stroke-width="2" fill="none" d="M19 31q4 5 8 0q4 5 8 0"/></svg>Toán kể chuyện</div><small>Mi và Mít &nbsp;·&nbsp; 12 bài mở đầu</small></header>
+<nav aria-label="Chọn lớp" id="grades"></nav>
+<div class="grid"><section><div class="kicker" id="info"></div><h1 id="title"></h1>
+<video id="video" controls playsinline preload="metadata" aria-label="Video bài học"></video>
+<footer><button id="prev">← Lớp trước</button><a id="direct">Mở MP4</a><button id="next">Lớp sau →</button></footer>
+<section class="box"><div class="kicker">Thử lại với số mới</div><h2 id="question"></h2><div class="answers" id="answers"></div><p role="status" id="feedback"></p></section>
+</section>
+<aside class="box"><div class="kicker" id="class"></div><h2 id="topic"></h2><progress max="8" value="0" id="progress"></progress><p id="count"></p><div id="goals"></div><small>Đánh dấu khi em đã tự giải thích được hoặc làm được bài tương tự. Mỗi lớp hiện có một video minh họa.</small></aside></div>
+<footer><a href="README.md">Mục lục và nguồn tham khảo</a><small id="save"></small></footer></main>
+<script>
+const lessons=LESSONS_JSON;
+const $=id=>document.getElementById(id);
+let active=0,checks={};
+try{checks=JSON.parse(localStorage.getItem('toan201-v1')||'{}')}catch{}
+const make=(tag,text,parent)=>{const n=document.createElement(tag);n.textContent=text;parent.append(n);return n};
+function change(i){if(i>=0&&i<12){location.hash='lop-'+(i+1);show(i)}}
+lessons.forEach((d,i)=>make('button','Lớp '+d.n,$('grades')).onclick=()=>change(i));
+function show(i){
+ active=i;const d=lessons[i];document.title=d.name+' · Toán lớp '+d.n;
+ Array.from($('grades').children).forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));
+ $('info').textContent='Lớp '+d.n+'  ·  Bài 01  ·  '+d.seconds+' giây';
+ $('title').textContent=d.name;$('video').src=d.url;$('direct').href=d.url;
+ $('prev').disabled=i===0;$('next').disabled=i===11;
+ $('class').textContent='Mục tiêu lớp '+d.n;$('topic').textContent=d.topic;
+ $('goals').replaceChildren();$('question').textContent=d.q;$('answers').replaceChildren();$('feedback').textContent='';
+ const update=()=>{const count=d.goals.filter((_,j)=>checks[i+'-'+j]).length;$('progress').value=count;$('count').textContent=count+' / 8 mục tiêu đã đánh dấu'};
+ d.goals.forEach((s,j)=>{const k=i+'-'+j;const label=make('label','',$('goals'));const box=make('input','',label);box.type='checkbox';box.checked=!!checks[k];make('span',s,label);box.onchange=()=>{checks[k]=box.checked;update();try{localStorage.setItem('toan201-v1',JSON.stringify(checks));$('save').textContent='Đã lưu trên trình duyệt này'}catch{$('save').textContent='Đã ghi trong lần mở này'}}});
+ update();
+ d.options.forEach((answer,j)=>{const b=make('button',answer,$('answers'));b.onclick=()=>{for(const c of $('answers').children)c.className='';b.className=j===d.key?'ok':'no';$('feedback').textContent=(j===d.key?'Đúng rồi! ':'Mình cùng kiểm tra nhé. ')+d.why}});
+}
+$('prev').onclick=()=>change(active-1);$('next').onclick=()=>change(active+1);
+function route(){const n=Number(location.hash.slice(5));const i=Number.isInteger(n)&&n>=1&&n<=12?n-1:0;if(active!==i||!$('video').getAttribute('src'))show(i)}
+window.onhashchange=route;route();
+</script></html>

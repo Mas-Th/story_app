@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "toan201-l03-b01",
+  "voice_id": "Quỳnh Anh",
+  "scenes": [
+    {
+      "id": "toan201-l03-b01-s1",
+      "title": "May thảm cho Mít",
+      "text": "Mi vẽ mẫu thảm hình chữ nhật, dài bốn xăng ti mét và rộng ba xăng ti mét.",
+      "motion": "still",
+      "pause_ms": 600,
+      "speed": 1.0,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "4 cm × 3 cm"
+      }
+    },
+    {
+      "id": "toan201-l03-b01-s2",
+      "title": "Diện tích là gì?",
+      "text": "Diện tích cho biết độ lớn của phần mặt được phủ. Mỗi ô vuông cạnh một xăng ti mét có diện tích một xăng ti mét vuông.",
+      "motion": "still",
+      "pause_ms": 700,
+      "speed": 1.0,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "1 cm²"
+      }
+    },
+    {
+      "id": "toan201-l03-b01-s3",
+      "title": "Ba hàng ô vuông",
+      "text": "Mỗi hàng có bốn ô. Có ba hàng như thế. Mẫu thảm có diện tích bao nhiêu xăng ti mét vuông?",
+      "motion": "still",
+      "pause_ms": 3000,
+      "speed": 1.0,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "4 × 3 = ?"
+      }
+    },
+    {
+      "id": "toan201-l03-b01-s4",
+      "title": "Dài nhân rộng",
+      "text": "Bốn nhân ba bằng mười hai. Mẫu thảm có diện tích mười hai xăng ti mét vuông.",
+      "motion": "still",
+      "pause_ms": 1400,
+      "speed": 1.0,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "4 × 3 = 12"
+      }
+    }
+  ]
+}

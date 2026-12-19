@@ -1,0 +1,82 @@
+[
+  {
+    "id": "toan201-l04-b01-s1",
+    "brief": "Bốn phần bằng nhau",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "1 chiếc bánh",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  },
+  {
+    "id": "toan201-l04-b01-s2",
+    "brief": "Một phần tư",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "1/4",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  },
+  {
+    "id": "toan201-l04-b01-s3",
+    "brief": "Ba miếng cho bạn",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "? / 4",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  },
+  {
+    "id": "toan201-l04-b01-s4",
+    "brief": "Tử số đếm phần chọn",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "3/4",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  }
+]

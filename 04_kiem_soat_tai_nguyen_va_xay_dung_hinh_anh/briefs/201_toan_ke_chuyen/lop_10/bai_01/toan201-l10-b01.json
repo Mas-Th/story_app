@@ -1,0 +1,82 @@
+[
+  {
+    "id": "toan201-l10-b01-s1",
+    "brief": "Đường cong qua hai chân",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "y = −x² + 4x",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  },
+  {
+    "id": "toan201-l10-b01-s2",
+    "brief": "Đưa về dạng đỉnh",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "y = 4 − (x − 2)²",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  },
+  {
+    "id": "toan201-l10-b01-s3",
+    "brief": "Điểm cao nhất",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "y ≤ 4",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  },
+  {
+    "id": "toan201-l10-b01-s4",
+    "brief": "Đỉnh parabol",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "I(2; 4)",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  }
+]

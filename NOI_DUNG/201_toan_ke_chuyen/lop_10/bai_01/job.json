@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "toan201-l10-b01",
+  "voice_id": "Quỳnh Anh",
+  "scenes": [
+    {
+      "id": "toan201-l10-b01-s1",
+      "title": "Đường cong qua hai chân",
+      "text": "Mi mô hình hóa cổng vòm bằng một parabol. Cả hai trục tính bằng mét. Hai chân cổng nằm tại hoành độ không và bốn.",
+      "motion": "still",
+      "pause_ms": 600,
+      "speed": 1.12,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "y = −x² + 4x"
+      }
+    },
+    {
+      "id": "toan201-l10-b01-s2",
+      "title": "Đưa về dạng đỉnh",
+      "text": "Hoàn thành bình phương, ta được bốn trừ bình phương của hiệu giữa x và hai. Bình phương của một số thực luôn không âm.",
+      "motion": "still",
+      "pause_ms": 700,
+      "speed": 1.12,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "y = 4 − (x − 2)²"
+      }
+    },
+    {
+      "id": "toan201-l10-b01-s3",
+      "title": "Điểm cao nhất",
+      "text": "Chiều cao không thể vượt quá bốn mét. X bằng bao nhiêu thì phần bị trừ bằng không?",
+      "motion": "still",
+      "pause_ms": 3000,
+      "speed": 1.12,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "y ≤ 4"
+      }
+    },
+    {
+      "id": "toan201-l10-b01-s4",
+      "title": "Đỉnh parabol",
+      "text": "Khi x bằng hai, phần bị trừ bằng không. Cổng cao nhất ở chính giữa, tại đỉnh có tọa độ hai, bốn. Chiều cao là bốn mét.",
+      "motion": "still",
+      "pause_ms": 1400,
+      "speed": 1.12,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "I(2; 4)"
+      }
+    }
+  ]
+}

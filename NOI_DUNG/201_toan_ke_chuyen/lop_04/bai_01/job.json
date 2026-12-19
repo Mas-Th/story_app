@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "toan201-l04-b01",
+  "voice_id": "Quỳnh Anh",
+  "scenes": [
+    {
+      "id": "toan201-l04-b01-s1",
+      "title": "Bốn phần bằng nhau",
+      "text": "Mi chia một chiếc bánh tròn thành bốn phần bằng nhau. Mít trông bánh giúp Mi.",
+      "motion": "still",
+      "pause_ms": 600,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "1 chiếc bánh"
+      }
+    },
+    {
+      "id": "toan201-l04-b01-s2",
+      "title": "Một phần tư",
+      "text": "Mỗi miếng là một phần tư chiếc bánh. Mẫu số bốn cho biết cả chiếc bánh được chia thành bốn phần bằng nhau.",
+      "motion": "still",
+      "pause_ms": 700,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "1/4"
+      }
+    },
+    {
+      "id": "toan201-l04-b01-s3",
+      "title": "Ba miếng cho bạn",
+      "text": "Mi chọn ba miếng để đem tặng. Ba miếng ấy chiếm bao nhiêu phần chiếc bánh?",
+      "motion": "still",
+      "pause_ms": 3000,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "? / 4"
+      }
+    },
+    {
+      "id": "toan201-l04-b01-s4",
+      "title": "Tử số đếm phần chọn",
+      "text": "Tử số ba cho biết Mi chọn ba phần. Ba miếng bằng ba phần tư chiếc bánh.",
+      "motion": "still",
+      "pause_ms": 1400,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "3/4"
+      }
+    }
+  ]
+}

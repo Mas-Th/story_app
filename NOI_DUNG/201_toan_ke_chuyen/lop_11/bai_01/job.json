@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "toan201-l11-b01",
+  "voice_id": "Quỳnh Anh",
+  "scenes": [
+    {
+      "id": "toan201-l11-b01-s1",
+      "title": "Xe chạy nhanh dần",
+      "text": "Mi thử xe trên đường thẳng. Sau t giây, xe đi được t bình phương mét. Tại giây thứ hai, xe đang chạy nhanh thế nào?",
+      "motion": "still",
+      "pause_ms": 600,
+      "speed": 1.12,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "s(t) = t²"
+      }
+    },
+    {
+      "id": "toan201-l11-b01-s2",
+      "title": "Từ trung bình đến tức thời",
+      "text": "Tốc độ trung bình từ giây thứ hai đến giây thứ ba là năm mét mỗi giây. Thu nhỏ khoảng thời gian về không, ta tìm tốc độ tức thời.",
+      "motion": "still",
+      "pause_ms": 700,
+      "speed": 1.12,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "Δs / Δt"
+      }
+    },
+    {
+      "id": "toan201-l11-b01-s3",
+      "title": "Độ dốc tiếp tuyến",
+      "text": "Ở đây, đạo hàm của quãng đường theo thời gian là tốc độ tức thời. Đạo hàm của t bình phương bằng hai t. Thay t bằng hai, ta được gì?",
+      "motion": "still",
+      "pause_ms": 3000,
+      "speed": 1.12,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "s′(t) = 2t"
+      }
+    },
+    {
+      "id": "toan201-l11-b01-s4",
+      "title": "Tại giây thứ hai",
+      "text": "Hai nhân hai bằng bốn mét mỗi giây. Đó là độ dốc của tiếp tuyến, khác với độ dốc năm của cát tuyến lúc đầu.",
+      "motion": "still",
+      "pause_ms": 1400,
+      "speed": 1.12,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "s′(2) = 4"
+      }
+    }
+  ]
+}

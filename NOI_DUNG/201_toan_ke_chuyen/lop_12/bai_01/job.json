@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "toan201-l12-b01",
+  "voice_id": "Quỳnh Anh",
+  "scenes": [
+    {
+      "id": "toan201-l12-b01-s1",
+      "title": "Lưu lượng tăng dần",
+      "text": "Mi mở van bơm vào bể rỗng. Sau t phút, lưu lượng là hai t lít mỗi phút. Bể không bị rò nước.",
+      "motion": "still",
+      "pause_ms": 600,
+      "speed": 1.12,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "q(t) = 2t"
+      }
+    },
+    {
+      "id": "toan201-l12-b01-s2",
+      "title": "Tích lũy theo thời gian",
+      "text": "Thể tích nước sau ba phút bằng tích phân của lưu lượng từ không đến ba. Vì lưu lượng không âm, kết quả bằng diện tích dưới đồ thị trên đoạn này.",
+      "motion": "still",
+      "pause_ms": 700,
+      "speed": 1.12,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "V = ∫₀³ 2t dt"
+      }
+    },
+    {
+      "id": "toan201-l12-b01-s3",
+      "title": "Một tam giác quen thuộc",
+      "text": "Đáy ứng với ba phút, chiều cao ứng với sáu lít mỗi phút. Em tính được bao nhiêu lít nước?",
+      "motion": "still",
+      "pause_ms": 3000,
+      "speed": 1.12,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "½ × 3 × 6 = ?"
+      }
+    },
+    {
+      "id": "toan201-l12-b01-s4",
+      "title": "Kiểm tra bằng nguyên hàm",
+      "text": "Diện tích tam giác cho chín lít. Kiểm tra lại, một nguyên hàm của hai t là t bình phương. Ba bình phương trừ không bình phương cũng bằng chín.",
+      "motion": "still",
+      "pause_ms": 1400,
+      "speed": 1.12,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "3² − 0² = 9"
+      }
+    }
+  ]
+}

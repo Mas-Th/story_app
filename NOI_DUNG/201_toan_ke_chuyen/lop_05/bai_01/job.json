@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "toan201-l05-b01",
+  "voice_id": "Quỳnh Anh",
+  "scenes": [
+    {
+      "id": "toan201-l05-b01-s1",
+      "title": "Một trăm ô đất",
+      "text": "Mi chia vườn thành một trăm ô bằng nhau. Mít đi dọc theo những ô trồng hoa vàng.",
+      "motion": "still",
+      "pause_ms": 600,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "100 ô"
+      }
+    },
+    {
+      "id": "toan201-l05-b01-s2",
+      "title": "Phần trăm",
+      "text": "Hai mươi lăm phần trăm nghĩa là hai mươi lăm phần trong một trăm phần bằng nhau.",
+      "motion": "still",
+      "pause_ms": 700,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "25% = 25/100"
+      }
+    },
+    {
+      "id": "toan201-l05-b01-s3",
+      "title": "Một góc vườn",
+      "text": "Hai mươi lăm ô trồng hoa vàng xếp thành hình vuông. Có mấy hình vuông như thế thì kín vườn?",
+      "motion": "still",
+      "pause_ms": 3000,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "25% = ?"
+      }
+    },
+    {
+      "id": "toan201-l05-b01-s4",
+      "title": "Bốn phần bằng nhau",
+      "text": "Bốn hình vuông vừa kín vườn. Vậy hoa vàng chiếm một phần tư diện tích vườn.",
+      "motion": "still",
+      "pause_ms": 1400,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "25% = 1/4"
+      }
+    }
+  ]
+}

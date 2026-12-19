@@ -101,3 +101,13 @@ Thumbs.db
 !/NOI_DUNG/114_chuyen_do_luc_ba_gio/
 /NOI_DUNG/*/memory.sqlite*
 /04_*/briefs/*/
+
+# ==========================================
+# 201 - TOAN KE CHUYEN
+# ==========================================
+
+!/NOI_DUNG/201_toan_ke_chuyen/
+!/NOI_DUNG/201_toan_ke_chuyen/**
+
+!/04_kiem_soat_tai_nguyen_va_xay_dung_hinh_anh/briefs/201_toan_ke_chuyen/
+!/04_kiem_soat_tai_nguyen_va_xay_dung_hinh_anh/briefs/201_toan_ke_chuyen/**

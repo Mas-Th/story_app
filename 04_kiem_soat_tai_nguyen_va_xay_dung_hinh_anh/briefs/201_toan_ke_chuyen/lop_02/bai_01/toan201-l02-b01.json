@@ -1,0 +1,82 @@
+[
+  {
+    "id": "toan201-l02-b01-s1",
+    "brief": "Mỗi đĩa hai quả",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "2 + 2 + 2 + 2",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  },
+  {
+    "id": "toan201-l02-b01-s2",
+    "brief": "Bốn nhóm bằng nhau",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "2 × 4",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  },
+  {
+    "id": "toan201-l02-b01-s3",
+    "brief": "Đếm theo từng đôi",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "2 × 4 = ?",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  },
+  {
+    "id": "toan201-l02-b01-s4",
+    "brief": "Đủ cho bốn bạn",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "2 × 4 = 8",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  }
+]

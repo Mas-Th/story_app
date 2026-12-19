@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "toan201-l06-b01",
+  "voice_id": "Quỳnh Anh",
+  "scenes": [
+    {
+      "id": "toan201-l06-b01-s1",
+      "title": "Mốc mặt nước",
+      "text": "Mi cùng Mít đi thang máy ngắm cá. Chọn mặt nước làm mốc không, chiều lên là chiều dương.",
+      "motion": "still",
+      "pause_ms": 600,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "0 m"
+      }
+    },
+    {
+      "id": "toan201-l06-b01-s2",
+      "title": "Số nguyên âm",
+      "text": "Cabin ở dưới mặt nước ba mét. Ta ghi âm ba mét. Trên trục số thẳng đứng này, số âm nằm dưới số không.",
+      "motion": "still",
+      "pause_ms": 700,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "−3 m"
+      }
+    },
+    {
+      "id": "toan201-l06-b01-s3",
+      "title": "Đi lên năm mét",
+      "text": "Cabin đi lên năm mét. Khi dừng lại, cabin ở trên hay dưới mặt nước, cách mấy mét?",
+      "motion": "still",
+      "pause_ms": 3000,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "−3 + 5 = ?"
+      }
+    },
+    {
+      "id": "toan201-l06-b01-s4",
+      "title": "Vượt qua mốc không",
+      "text": "Lên ba mét thì đến mặt nước. Lên tiếp hai mét nữa, cabin ở trên mặt nước hai mét.",
+      "motion": "still",
+      "pause_ms": 1400,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "−3 + 5 = 2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+Đếm và gộp nhóm
+Đếm từng vật một lần, đọc và viết số đến 100. Thử xếp 23 que thành hai bó chục và ba que lẻ.
+So sánh hai nhóm đồ vật bằng cách ghép đôi, rồi dùng các dấu >, <, =.
+Gộp hai nhóm để cộng, bớt hoặc tách một nhóm để trừ. Tập tính trong phạm vi 10.
+Cộng, trừ không nhớ trong phạm vi 100. Nói xem chữ số nào chỉ chục và chữ số nào chỉ đơn vị.
+Tìm hình tròn, vuông, tam giác, chữ nhật trên đồ vật. Phân biệt khối lập phương với khối hộp chữ nhật.
+Xác định trái, phải, trên, dưới. Đặt vạch 0 của thước đúng đầu bút khi đo bằng xăng-ti-mét.
+Đọc giờ đúng và kể các ngày trong tuần. Kể lại một việc đã làm hôm qua, hôm nay hoặc ngày mai.
+Nhìn tranh, đặt câu hỏi và chọn phép tính. Kiểm tra bằng cách đếm lại.
+Mi có 3 quả táo. Mít mang thêm 2 quả. Có tất cả mấy quả?|4 quả|5 quả|6 quả|1|Đếm tiếp từ 3, ta có 4 rồi 5. Vậy 3 + 2 = 5.
+
+Nhóm bằng nhau
+Đọc, viết, sắp xếp số đến 1 000. Giải thích vì sao 409 nhỏ hơn 490.
+Đặt tính cộng, trừ theo cột. Dùng phép cộng để kiểm tra kết quả trừ.
+Đổi tổng các số hạng bằng nhau thành phép nhân. Chia đều đồ vật vào các nhóm.
+Luyện bảng nhân và chia 2, 5. Phân biệt số nhóm với số vật trong một nhóm.
+Vẽ đoạn thẳng, đường gấp khúc, nhận biết ba điểm thẳng hàng, hình tứ giác, khối trụ và khối cầu.
+Chọn đơn vị đo phù hợp cho chiều dài, khối lượng và dung tích. Đọc giờ, ngày và lịch.
+Gạch dấu để kiểm đếm, đọc biểu đồ tranh và giải thích mỗi biểu tượng đại diện cho bao nhiêu vật.
+Mô tả sự việc chắc chắn, có thể hoặc không thể xảy ra bằng một túi bi màu.
+Có 3 đĩa. Mỗi đĩa 2 quả dâu. Tổng cộng bao nhiêu quả?|5 quả|8 quả|6 quả|2|2 + 2 + 2 = 2 × 3 = 6. Ba đĩa là ba nhóm, mỗi nhóm có hai quả.
+
+Đo và lát hình
+Đọc và viết số đến 100 000, so sánh và làm tròn trong các tình huống mua bán.
+Dùng bảng nhân, chia từ 2 đến 9. Tìm thành phần chưa biết của phép tính.
+Nhân, chia với số có một chữ số. Trong phép chia có dư, kiểm tra số dư bé hơn số chia.
+Nhận ra một phần bằng nhau của một hình. Tính biểu thức có dấu ngoặc và giải bài toán hai bước.
+Dùng ê ke kiểm tra góc vuông. Tìm tâm, bán kính, đường kính trên một hình tròn.
+Đo đường bao để tìm chu vi. Dùng ô vuông đơn vị để giải thích diện tích hình chữ nhật và hình vuông.
+Đọc bảng giờ, đổi tiền và chọn đơn vị đo khối lượng, dung tích, nhiệt độ.
+Đọc bảng số liệu đơn giản, đếm số kết quả có thể xảy ra trong một trò chơi nhỏ.
+Một tấm bìa hình chữ nhật dài 5 cm, rộng 2 cm. Diện tích là bao nhiêu?|10 cm²|14 cm²|7 cm²|0|Xếp 2 hàng, mỗi hàng 5 ô vuông cạnh 1 cm. Diện tích bằng 5 × 2 = 10 cm². Số 14 là chu vi tính bằng cm.
+
+Phân số quanh ta
+Đọc số nhiều chữ số đến lớp triệu. Phân biệt hàng với lớp và ước lượng kết quả trước khi tính.
+Thực hiện bốn phép tính với số tự nhiên. Vận dụng tính chất phép tính để nhóm số thuận tiện.
+Chia một đơn vị thành các phần bằng nhau. Chỉ rõ tử số, mẫu số và đơn vị đang xét.
+Tìm phân số bằng nhau, rút gọn, quy đồng và so sánh các phân số trong trường hợp đơn giản.
+Tính với phân số, tìm phân số của một số. Kiểm tra mẫu số và số chia khác 0.
+Tìm số trung bình cộng. Giải bài toán tìm hai số khi biết tổng và hiệu.
+Đo góc bằng độ, nhận ra hai đường thẳng song song hoặc vuông góc, hình bình hành và hình thoi.
+Đổi đơn vị diện tích và thời gian. Đọc biểu đồ cột, ghi kết quả sau nhiều lần thử.
+Một bánh chia 8 phần bằng nhau. Mi lấy 3 phần. Phần còn lại là bao nhiêu?|3/8|5/8|5/3|1|Còn 8 − 3 = 5 phần. Cỡ mỗi phần vẫn là một phần tám chiếc bánh.
+
+Tỉ số và phần trăm
+Đọc, viết và so sánh số thập phân. Dùng bảng giá trị hàng để phân biệt 0,5 với 0,05.
+Tính với số thập phân, làm tròn theo yêu cầu và kiểm tra độ lớn của kết quả.
+Dùng tỉ số để so sánh hai lượng cùng loại. Tìm hai số khi biết tổng hoặc hiệu và tỉ số.
+Đổi giữa phân số, số thập phân và phần trăm. Xác định toàn bộ đại lượng ứng với 100%.
+Dùng tỉ lệ bản đồ và các đại lượng vận tốc, quãng đường, thời gian. Đổi về đơn vị phù hợp trước khi tính.
+Tìm diện tích tam giác, hình thang, hình tròn và tính chu vi đường tròn. Xác định chiều cao vuông góc với đáy.
+Phân biệt diện tích mặt ngoài với thể tích. Xếp khối lập phương đơn vị vào hình hộp chữ nhật.
+Đọc biểu đồ hình quạt tròn. So sánh số lần một kết quả xuất hiện với tổng số lần thử.
+Vườn có 80 cây. Một phần tư số cây là cam. Có bao nhiêu cây cam?|25 cây|40 cây|20 cây|2|Một phần tư bằng 25%. Chia 80 cây thành 4 nhóm đều nhau thì mỗi nhóm có 20 cây.
+
+Từ số tự nhiên đến số âm
+Mô tả tập hợp và phần tử. Tính lũy thừa, thực hiện đúng thứ tự phép tính.
+Dùng dấu hiệu chia hết, phân tích ra thừa số nguyên tố. Tìm ước chung lớn nhất và bội chung nhỏ nhất.
+Đặt số nguyên và số đối lên trục số. Giải thích cộng, trừ bằng dịch chuyển, luyện nhân và chia hết số nguyên.
+So sánh phân số, tính với phân số và số thập phân, vận dụng tỉ số và phần trăm.
+Đo chu vi, diện tích một số hình phẳng. Tìm trục hoặc tâm đối xứng khi có.
+Phân biệt điểm, đường thẳng, tia và đoạn thẳng. Xác định trung điểm, đo và phân loại góc.
+Lập bảng, đọc biểu đồ tranh, biểu đồ cột và cột kép. So sánh hai nhóm dữ liệu có cùng đơn vị.
+Liệt kê kết quả của thí nghiệm đơn giản. Tính xác suất thực nghiệm từ số lần quan sát.
+Nhiệt độ đang là −4 °C rồi tăng 7 °C. Nhiệt độ mới bằng bao nhiêu?|3 °C|−3 °C|11 °C|0|Tăng 4 độ tới 0 °C, còn tăng thêm 3 độ. Tổng là −4 + 7 = 3.
+
+Tỉ lệ và lập luận
+Biểu diễn số hữu tỉ, tính lũy thừa với số mũ tự nhiên và so sánh trên trục số.
+Nhận biết số vô tỉ và số thực, tính căn bậc hai số học của số không âm, làm tròn số theo yêu cầu.
+Dùng tỉ lệ thức và dãy tỉ số bằng nhau. Phân biệt tỉ lệ thuận với tỉ lệ nghịch.
+Viết biểu thức đại số. Thu gọn, tính giá trị, làm phép tính và tìm nghiệm đơn giản của đa thức một biến.
+Lập giả thiết, kết luận của định lí. Dùng dấu hiệu song song, tính chất góc và tia phân giác.
+Chứng minh hai tam giác bằng nhau. Dùng tổng ba góc, bất đẳng thức tam giác và các đường đồng quy.
+Tính diện tích xung quanh, thể tích hình hộp và lăng trụ đứng có đáy tam giác hoặc tứ giác.
+Đọc biểu đồ đoạn thẳng, hình quạt tròn. Mô tả biến cố và tính xác suất trong các mô hình đơn giản.
+Một bản đồ có 1 cm ứng với 2 km. Trên bản đồ, đoạn đường dài 3,5 cm. Thực tế dài bao nhiêu?|1,75 km|7 km|5,5 km|1|Hệ số tỉ lệ là 2 khi x đo bằng cm và y đo bằng km. Ta có y = 2 × 3,5 = 7 km.
+
+Hình học bằng chứng minh
+Thu gọn đa thức nhiều biến. Dùng hằng đẳng thức và phân tích đa thức thành nhân tử.
+Nêu điều kiện xác định của phân thức rồi mới rút gọn và tính toán.
+Lập phương trình bậc nhất một ẩn từ một tình huống và thử nghiệm vào điều kiện ban đầu.
+Đọc tọa độ điểm. Vẽ đường thẳng biểu diễn hàm số bậc nhất và giải thích hệ số góc.
+Áp dụng định lí Pythagore và định lí đảo. Phân biệt tính chất với dấu hiệu nhận biết các tứ giác đặc biệt.
+Dùng định lí Thalès, đường trung bình, tính chất đường phân giác và tam giác đồng dạng để đo gián tiếp.
+Tính diện tích xung quanh và thể tích hình chóp tam giác đều, hình chóp tứ giác đều.
+Chọn biểu đồ phù hợp, kiểm tra dữ liệu và so sánh xác suất lí thuyết với kết quả thực nghiệm.
+Hai cạnh góc vuông dài 6 m và 8 m. Cạnh huyền dài bao nhiêu?|14 m|100 m|10 m|2|Bình phương cạnh huyền là 36 + 64 = 100 m². Độ dài dương nên bằng 10 m.
+
+Hai ẩn và hai điều kiện
+Xét điều kiện rồi giải phương trình tích, phương trình chứa ẩn ở mẫu. Kiểm tra nghiệm ngoại lai.
+Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế hoặc cộng đại số.
+Dùng tính chất bất đẳng thức, giải bất phương trình bậc nhất một ẩn và biểu diễn tập nghiệm.
+Tính và biến đổi biểu thức chứa căn bậc hai, căn bậc ba trong miền xác định.
+Vẽ đồ thị y = ax² với a khác 0. Giải phương trình bậc hai, vận dụng định lí Viète.
+Dùng tỉ số lượng giác của góc nhọn trong tam giác vuông. Tìm cạnh và góc qua bài toán đo đạc.
+Xét đường tròn, tiếp tuyến, góc nội tiếp, tứ giác nội tiếp. Tính diện tích và thể tích liên quan đến hình trụ, nón, cầu.
+Lập bảng tần số, tần số tương đối và nhóm dữ liệu. Đếm kết quả đồng khả năng để tính xác suất.
+Có 6 vé giá 30 hoặc 20 nghìn đồng, thu 140 nghìn. Có mấy vé giá 30 nghìn?|2 vé|3 vé|4 vé|0|Nếu cả 6 vé đều giá 20 nghìn thì thu 120 nghìn. Chênh lệch 20 nghìn ứng với 2 lần tăng 10 nghìn.
+
+Mô hình và hàm số
+Phát biểu mệnh đề, tìm phản ví dụ. Thực hiện các phép toán tập hợp và biểu diễn khoảng trên trục số.
+Vẽ miền nghiệm bất phương trình và hệ bất phương trình bậc nhất hai ẩn.
+Xác định tập xác định, đọc đồ thị hàm số. Tìm đỉnh, trục đối xứng và các khoảng đồng biến, nghịch biến của hàm bậc hai.
+Xét dấu tam thức bậc hai, giải bất phương trình bậc hai và phương trình quy về bậc hai.
+Dùng quy tắc cộng, nhân, hoán vị, chỉnh hợp, tổ hợp và nhị thức Newton trong các trường hợp đã học.
+Áp dụng định lí sin, cosin, diện tích tam giác, vectơ và tích vô hướng.
+Viết phương trình đường thẳng, đường tròn. Nhận dạng ba đường conic trong mặt phẳng tọa độ.
+Xử lí sai số và số gần đúng. Phân tích vị trí trung tâm, độ phân tán của mẫu không ghép nhóm và xác suất cổ điển.
+Giá trị lớn nhất của y = 9 − (x − 3)² trên tập số thực là bao nhiêu?|3|9|Không có|1|Bình phương luôn không âm. Dấu bằng xảy ra tại x = 3 nên giá trị lớn nhất bằng 9.
+
+Giới hạn và tốc độ
+Dùng số đo góc theo radian, công thức lượng giác, đồ thị hàm số lượng giác và phương trình lượng giác cơ bản.
+Phân biệt cấp số cộng với cấp số nhân. Tìm số hạng tổng quát và tính tổng hữu hạn.
+Tìm giới hạn dãy số và hàm số. Kiểm tra tính liên tục tại một điểm.
+Vận dụng lũy thừa, hàm mũ và lôgarit. Kiểm tra điều kiện khi giải phương trình, bất phương trình.
+Từ giới hạn của tỉ số thay đổi, xác định đạo hàm, viết phương trình tiếp tuyến và tính đạo hàm cấp hai.
+Xét quan hệ song song, vuông góc giữa đường và mặt trong không gian. Tìm góc và khoảng cách.
+Tính thể tích khối chóp và khối lăng trụ. Phác hình chiếu vuông góc.
+Tính số đặc trưng đo xu thế trung tâm của mẫu ghép nhóm. Áp dụng quy tắc cộng, nhân xác suất đúng điều kiện.
+Xe có quãng đường s(t) = t² mét sau t giây, t ≥ 0. Tốc độ lúc t = 3 là bao nhiêu?|9 m/s|3 m/s|6 m/s|2|Đạo hàm s′(t) = 2t. Thế t = 3 được 6 m/s. Số 9 là quãng đường tính bằng mét.
+
+Từ biến thiên đến tích lũy
+Xét dấu đạo hàm, tính đơn điệu và cực trị. Phân biệt cực trị địa phương với giá trị lớn nhất, nhỏ nhất.
+Tìm tiệm cận, khảo sát và vẽ đồ thị các hàm số trong chương trình. Giải bài toán tối ưu có ràng buộc.
+Tìm nguyên hàm, phân biệt một nguyên hàm với họ nguyên hàm có hằng số C. Tính tích phân xác định.
+Tính diện tích giữa hai đồ thị, chia đoạn khi cần. Tính thể tích bằng tích phân trong các mô hình phù hợp.
+Dùng vectơ và hệ tọa độ trong không gian, tích vô hướng, khoảng cách và góc.
+Viết phương trình mặt phẳng, đường thẳng và mặt cầu. Xác định vị trí tương đối.
+Phân tích độ phân tán của số liệu ghép nhóm, đánh giá giới hạn của kết luận rút ra từ mẫu.
+Tính xác suất có điều kiện với biến cố điều kiện có xác suất dương. Dùng công thức xác suất toàn phần và Bayes.
+Bơm vào bể rỗng với lưu lượng q(t) = 2t lít mỗi phút. Không có nước thoát ra. Sau 4 phút bể có bao nhiêu lít?|16 lít|8 lít|32 lít|0|Tích phân từ 0 đến 4 của 2t bằng 4² − 0² = 16 lít. Số 8 là lưu lượng ở phút thứ tư, tính bằng lít mỗi phút.

@@ -1,0 +1,71 @@
+Vườn táo của Mít
+Hai quả đỏ|2|Mít tìm thấy hai quả táo đỏ. Cùng đếm nhé. Một, hai!
+Thêm táo xanh|2 + 1|Mi đặt thêm một quả táo xanh. Mình dùng phép cộng để tìm xem có tất cả bao nhiêu quả.
+Đến lượt em|2 + 1 = ?|Em đếm cùng Mít nhé. Bây giờ có mấy quả táo?
+Cả giỏ có ba quả|2 + 1 = 3|Một, hai, ba! Hai thêm một bằng ba. Vừa đủ cho ba bạn, mỗi bạn một quả.
+
+Bữa tiệc dâu tây
+Mỗi đĩa hai quả|2 + 2 + 2 + 2|Mi bày bốn đĩa dâu cho bữa tiệc. Đĩa nào cũng có hai quả.
+Bốn nhóm bằng nhau|2 × 4|Hai được lấy bốn lần. Ta viết gọn tổng bốn số hai bằng phép nhân hai nhân bốn.
+Đếm theo từng đôi|2 × 4 = ?|Mít muốn biết cả bốn đĩa có bao nhiêu quả dâu. Em đếm theo từng đôi được không?
+Đủ cho bốn bạn|2 × 4 = 8|Hai, bốn, sáu, tám! Hai nhân bốn bằng tám. Cả bốn đĩa có tám quả dâu.
+
+Tấm thảm ô vuông
+May thảm cho Mít|4 cm × 3 cm|Mi vẽ mẫu thảm hình chữ nhật, dài bốn xăng ti mét và rộng ba xăng ti mét.
+Diện tích là gì?|1 cm²|Diện tích cho biết độ lớn của phần mặt được phủ. Mỗi ô vuông cạnh một xăng ti mét có diện tích một xăng ti mét vuông.
+Ba hàng ô vuông|4 × 3 = ?|Mỗi hàng có bốn ô. Có ba hàng như thế. Mẫu thảm có diện tích bao nhiêu xăng ti mét vuông?
+Dài nhân rộng|4 × 3 = 12|Bốn nhân ba bằng mười hai. Mẫu thảm có diện tích mười hai xăng ti mét vuông.
+
+Chiếc bánh bốn phần
+Bốn phần bằng nhau|1 chiếc bánh|Mi chia một chiếc bánh tròn thành bốn phần bằng nhau. Mít trông bánh giúp Mi.
+Một phần tư|1/4|Mỗi miếng là một phần tư chiếc bánh. Mẫu số bốn cho biết cả chiếc bánh được chia thành bốn phần bằng nhau.
+Ba miếng cho bạn|? / 4|Mi chọn ba miếng để đem tặng. Ba miếng ấy chiếm bao nhiêu phần chiếc bánh?
+Tử số đếm phần chọn|3/4|Tử số ba cho biết Mi chọn ba phần. Ba miếng bằng ba phần tư chiếc bánh.
+
+Vườn hoa trăm ô
+Một trăm ô đất|100 ô|Mi chia vườn thành một trăm ô bằng nhau. Mít đi dọc theo những ô trồng hoa vàng.
+Phần trăm|25% = 25/100|Hai mươi lăm phần trăm nghĩa là hai mươi lăm phần trong một trăm phần bằng nhau.
+Một góc vườn|25% = ?|Hai mươi lăm ô trồng hoa vàng xếp thành hình vuông. Có mấy hình vuông như thế thì kín vườn?
+Bốn phần bằng nhau|25% = 1/4|Bốn hình vuông vừa kín vườn. Vậy hoa vàng chiếm một phần tư diện tích vườn.
+
+Thang máy dưới biển
+Mốc mặt nước|0 m|Mi cùng Mít đi thang máy ngắm cá. Chọn mặt nước làm mốc không, chiều lên là chiều dương.
+Số nguyên âm|−3 m|Cabin ở dưới mặt nước ba mét. Ta ghi âm ba mét. Trên trục số thẳng đứng này, số âm nằm dưới số không.
+Đi lên năm mét|−3 + 5 = ?|Cabin đi lên năm mét. Khi dừng lại, cabin ở trên hay dưới mặt nước, cách mấy mét?
+Vượt qua mốc không|−3 + 5 = 2|Lên ba mét thì đến mặt nước. Lên tiếp hai mét nữa, cabin ở trên mặt nước hai mét.
+
+Bản đồ kho báu
+Đường đến hải đăng|1 cm ↔ 2 km|Mi mở bản đồ. Mỗi xăng ti mét trên bản đồ ứng với hai ki lô mét ngoài thực tế.
+Tỉ lệ thuận|y = 2x|Gọi độ dài trên bản đồ là x và khoảng cách thực là y, theo hai đơn vị vừa chọn. Y bằng hai lần x.
+Đo đoạn đường|x = 4|Mít đặt thước lên bản đồ. Đoạn đường dài bốn xăng ti mét. Thực tế dài bao nhiêu ki lô mét?
+Hệ số không đổi|2 × 4 = 8|Hai nhân bốn bằng tám ki lô mét. Hai đại lượng tỉ lệ thuận khi đại lượng này bằng đại lượng kia nhân với một hằng số khác không.
+
+Chiếc thang bên tường
+Ba cạnh của tam giác|3 m và 4 m|Thang tựa vào tường thẳng đứng. Chân thang cách tường ba mét, đầu thang cao bốn mét so với nền ngang.
+Định lí Pythagore|c² = a² + b²|Trong tam giác vuông, bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông. Cạnh huyền đối diện góc vuông.
+Tìm chiều dài thang|c² = 3² + 4²|Chiếc thang là cạnh huyền. Ba bình phương cộng bốn bình phương bằng bao nhiêu? Thang dài mấy mét?
+Lấy căn bậc hai|c = √25 = 5|Chín cộng mười sáu bằng hai mươi lăm. Vì chiều dài dương, ta lấy căn bậc hai số học của hai mươi lăm, được năm mét.
+
+Quầy vé ngày hội
+Hai loại vé|x + y = 5|Mi bán năm vé. Gọi số vé người lớn là x, số vé trẻ em là y. Tổng hai số là năm.
+Tổng tiền vé|3x + 2y = 12|Tính theo chục nghìn đồng, vé người lớn giá ba, vé trẻ em giá hai. Tổng tiền là mười hai. Nghiệm của hệ phải thỏa cả hai phương trình.
+Nếu toàn vé trẻ em|12 − 2 × 5 = ?|Nếu cả năm vé đều là vé trẻ em, ta thu mười. Đổi một vé trẻ em thành vé người lớn thì thu thêm một. Cần đổi mấy vé?
+Kiểm tra cả hai điều|x = 2, y = 3|Cần đổi hai vé. Hai vé người lớn và ba vé trẻ em, vừa đủ năm vé. Sáu cộng sáu bằng mười hai, đúng số tiền đã thu.
+
+Cổng vòm công viên
+Đường cong qua hai chân|y = −x² + 4x|Mi mô hình hóa cổng vòm bằng một parabol. Cả hai trục tính bằng mét. Hai chân cổng nằm tại hoành độ không và bốn.
+Đưa về dạng đỉnh|y = 4 − (x − 2)²|Hoàn thành bình phương, ta được bốn trừ bình phương của hiệu giữa x và hai. Bình phương của một số thực luôn không âm.
+Điểm cao nhất|y ≤ 4|Chiều cao không thể vượt quá bốn mét. X bằng bao nhiêu thì phần bị trừ bằng không?
+Đỉnh parabol|I(2; 4)|Khi x bằng hai, phần bị trừ bằng không. Cổng cao nhất ở chính giữa, tại đỉnh có tọa độ hai, bốn. Chiều cao là bốn mét.
+
+Tốc độ xe mô hình
+Xe chạy nhanh dần|s(t) = t²|Mi thử xe trên đường thẳng. Sau t giây, xe đi được t bình phương mét. Tại giây thứ hai, xe đang chạy nhanh thế nào?
+Từ trung bình đến tức thời|Δs / Δt|Tốc độ trung bình từ giây thứ hai đến giây thứ ba là năm mét mỗi giây. Thu nhỏ khoảng thời gian về không, ta tìm tốc độ tức thời.
+Độ dốc tiếp tuyến|s′(t) = 2t|Ở đây, đạo hàm của quãng đường theo thời gian là tốc độ tức thời. Đạo hàm của t bình phương bằng hai t. Thay t bằng hai, ta được gì?
+Tại giây thứ hai|s′(2) = 4|Hai nhân hai bằng bốn mét mỗi giây. Đó là độ dốc của tiếp tuyến, khác với độ dốc năm của cát tuyến lúc đầu.
+
+Bể nước lúc bình minh
+Lưu lượng tăng dần|q(t) = 2t|Mi mở van bơm vào bể rỗng. Sau t phút, lưu lượng là hai t lít mỗi phút. Bể không bị rò nước.
+Tích lũy theo thời gian|V = ∫₀³ 2t dt|Thể tích nước sau ba phút bằng tích phân của lưu lượng từ không đến ba. Vì lưu lượng không âm, kết quả bằng diện tích dưới đồ thị trên đoạn này.
+Một tam giác quen thuộc|½ × 3 × 6 = ?|Đáy ứng với ba phút, chiều cao ứng với sáu lít mỗi phút. Em tính được bao nhiêu lít nước?
+Kiểm tra bằng nguyên hàm|3² − 0² = 9|Diện tích tam giác cho chín lít. Kiểm tra lại, một nguyên hàm của hai t là t bình phương. Ba bình phương trừ không bình phương cũng bằng chín.

@@ -1,0 +1,998 @@
+{
+  "batch": "14530c9a48d14d0eb8cb4ab1148f5e7b",
+  "next": "done",
+  "status": "done",
+  "counts": {
+    "done": 12
+  },
+  "jobs": [
+    {
+      "seq": 4,
+      "name": "toan201-l01-b01",
+      "stage": "done",
+      "result": "v001",
+      "error": null,
+      "updated": "2026-12-19 07:09:25",
+      "review": {
+        "frames": 641,
+        "duration": 21.366666666666667,
+        "version": "v001",
+        "voices": {
+          "toan201-l01-b01-s1": 1.0,
+          "toan201-l01-b01-s2": 1.0,
+          "toan201-l01-b01-s3": 1.0,
+          "toan201-l01-b01-s4": 1.0
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "name": "toan201-l02-b01",
+      "stage": "done",
+      "result": "v001",
+      "error": null,
+      "updated": "2026-12-19 07:09:25",
+      "review": {
+        "frames": 700,
+        "duration": 23.333333333333332,
+        "version": "v001",
+        "voices": {
+          "toan201-l02-b01-s1": 1.0,
+          "toan201-l02-b01-s2": 1.0,
+          "toan201-l02-b01-s3": 1.0,
+          "toan201-l02-b01-s4": 1.0
+        }
+      }
+    },
+    {
+      "seq": 6,
+      "name": "toan201-l03-b01",
+      "stage": "done",
+      "result": "v001",
+      "error": null,
+      "updated": "2026-12-19 07:09:25",
+      "review": {
+        "frames": 813,
+        "duration": 27.1,
+        "version": "v001",
+        "voices": {
+          "toan201-l03-b01-s1": 1.0,
+          "toan201-l03-b01-s2": 1.0,
+          "toan201-l03-b01-s3": 1.0,
+          "toan201-l03-b01-s4": 1.0
+        }
+      }
+    },
+    {
+      "seq": 7,
+      "name": "toan201-l04-b01",
+      "stage": "done",
+      "result": "v001",
+      "error": null,
+      "updated": "2026-12-19 07:09:25",
+      "review": {
+        "frames": 692,
+        "duration": 23.066666666666666,
+        "version": "v001",
+        "voices": {
+          "toan201-l04-b01-s1": 1.0,
+          "toan201-l04-b01-s2": 1.0,
+          "toan201-l04-b01-s3": 1.0,
+          "toan201-l04-b01-s4": 1.0
+        }
+      }
+    },
+    {
+      "seq": 8,
+      "name": "toan201-l05-b01",
+      "stage": "done",
+      "result": "v001",
+      "error": null,
+      "updated": "2026-12-19 07:09:25",
+      "review": {
+        "frames": 664,
+        "duration": 22.133333333333333,
+        "version": "v001",
+        "voices": {
+          "toan201-l05-b01-s1": 1.0,
+          "toan201-l05-b01-s2": 1.0,
+          "toan201-l05-b01-s3": 1.0,
+          "toan201-l05-b01-s4": 1.0
+        }
+      }
+    },
+    {
+      "seq": 9,
+      "name": "toan201-l06-b01",
+      "stage": "done",
+      "result": "v001",
+      "error": null,
+      "updated": "2026-12-19 07:09:25",
+      "review": {
+        "frames": 787,
+        "duration": 26.233333333333334,
+        "version": "v001",
+        "voices": {
+          "toan201-l06-b01-s1": 1.0,
+          "toan201-l06-b01-s2": 1.0,
+          "toan201-l06-b01-s3": 1.0,
+          "toan201-l06-b01-s4": 1.0
+        }
+      }
+    },
+    {
+      "seq": 10,
+      "name": "toan201-l07-b01",
+      "stage": "done",
+      "result": "v001",
+      "error": null,
+      "updated": "2026-12-19 07:09:25",
+      "review": {
+        "frames": 844,
+        "duration": 28.133333333333333,
+        "version": "v001",
+        "voices": {
+          "toan201-l07-b01-s1": 1.0,
+          "toan201-l07-b01-s2": 1.0,
+          "toan201-l07-b01-s3": 1.0,
+          "toan201-l07-b01-s4": 1.0
+        }
+      }
+    },
+    {
+      "seq": 11,
+      "name": "toan201-l08-b01",
+      "stage": "done",
+      "result": "v001",
+      "error": null,
+      "updated": "2026-12-19 07:09:25",
+      "review": {
+        "frames": 823,
+        "duration": 27.433333333333334,
+        "version": "v001",
+        "voices": {
+          "toan201-l08-b01-s1": 1.0,
+          "toan201-l08-b01-s2": 1.0,
+          "toan201-l08-b01-s3": 1.0,
+          "toan201-l08-b01-s4": 1.0
+        }
+      }
+    },
+    {
+      "seq": 12,
+      "name": "toan201-l09-b01",
+      "stage": "done",
+      "result": "v001",
+      "error": null,
+      "updated": "2026-12-19 07:09:25",
+      "review": {
+        "frames": 943,
+        "duration": 31.433333333333334,
+        "version": "v001",
+        "voices": {
+          "toan201-l09-b01-s1": 1.0,
+          "toan201-l09-b01-s2": 1.0,
+          "toan201-l09-b01-s3": 1.0,
+          "toan201-l09-b01-s4": 1.0
+        }
+      }
+    },
+    {
+      "seq": 13,
+      "name": "toan201-l10-b01",
+      "stage": "done",
+      "result": "v001",
+      "error": null,
+      "updated": "2026-12-19 07:09:25",
+      "review": {
+        "frames": 840,
+        "duration": 28.0,
+        "version": "v001",
+        "voices": {
+          "toan201-l10-b01-s1": 1.0,
+          "toan201-l10-b01-s2": 1.0,
+          "toan201-l10-b01-s3": 1.0,
+          "toan201-l10-b01-s4": 1.0
+        }
+      }
+    },
+    {
+      "seq": 14,
+      "name": "toan201-l11-b01",
+      "stage": "done",
+      "result": "v001",
+      "error": null,
+      "updated": "2026-12-19 07:09:25",
+      "review": {
+        "frames": 977,
+        "duration": 32.56666666666667,
+        "version": "v001",
+        "voices": {
+          "toan201-l11-b01-s1": 1.0,
+          "toan201-l11-b01-s2": 1.0,
+          "toan201-l11-b01-s3": 1.0,
+          "toan201-l11-b01-s4": 1.0
+        }
+      }
+    },
+    {
+      "seq": 15,
+      "name": "toan201-l12-b01",
+      "stage": "done",
+      "result": "v001",
+      "error": null,
+      "updated": "2026-12-19 07:09:25",
+      "review": {
+        "frames": 915,
+        "duration": 30.5,
+        "version": "v001",
+        "voices": {
+          "toan201-l12-b01-s1": 1.0,
+          "toan201-l12-b01-s2": 1.0,
+          "toan201-l12-b01-s3": 1.0,
+          "toan201-l12-b01-s4": 1.0
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "name": "toan201-l01-b01",
+      "seq": 4,
+      "step": "brief",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:43"
+    },
+    {
+      "name": "toan201-l01-b01",
+      "seq": 4,
+      "step": "script",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:43"
+    },
+    {
+      "name": "toan201-l01-b01",
+      "seq": 4,
+      "step": "images",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:44"
+    },
+    {
+      "name": "toan201-l01-b01",
+      "seq": 4,
+      "step": "voice",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:06:09"
+    },
+    {
+      "name": "toan201-l01-b01",
+      "seq": 4,
+      "step": "cache",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "new",
+      "updated": "2026-12-19 07:07:31"
+    },
+    {
+      "name": "toan201-l01-b01",
+      "seq": 4,
+      "step": "render",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:07:59"
+    },
+    {
+      "name": "toan201-l01-b01",
+      "seq": 4,
+      "step": "review",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "v001",
+      "updated": "2026-12-19 07:09:25"
+    },
+    {
+      "name": "toan201-l02-b01",
+      "seq": 5,
+      "step": "brief",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:43"
+    },
+    {
+      "name": "toan201-l02-b01",
+      "seq": 5,
+      "step": "script",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:43"
+    },
+    {
+      "name": "toan201-l02-b01",
+      "seq": 5,
+      "step": "images",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:44"
+    },
+    {
+      "name": "toan201-l02-b01",
+      "seq": 5,
+      "step": "voice",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:06:10"
+    },
+    {
+      "name": "toan201-l02-b01",
+      "seq": 5,
+      "step": "cache",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "new",
+      "updated": "2026-12-19 07:07:31"
+    },
+    {
+      "name": "toan201-l02-b01",
+      "seq": 5,
+      "step": "render",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:08:01"
+    },
+    {
+      "name": "toan201-l02-b01",
+      "seq": 5,
+      "step": "review",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "v001",
+      "updated": "2026-12-19 07:09:25"
+    },
+    {
+      "name": "toan201-l03-b01",
+      "seq": 6,
+      "step": "brief",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:43"
+    },
+    {
+      "name": "toan201-l03-b01",
+      "seq": 6,
+      "step": "script",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:43"
+    },
+    {
+      "name": "toan201-l03-b01",
+      "seq": 6,
+      "step": "images",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:44"
+    },
+    {
+      "name": "toan201-l03-b01",
+      "seq": 6,
+      "step": "voice",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:06:13"
+    },
+    {
+      "name": "toan201-l03-b01",
+      "seq": 6,
+      "step": "cache",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "new",
+      "updated": "2026-12-19 07:07:31"
+    },
+    {
+      "name": "toan201-l03-b01",
+      "seq": 6,
+      "step": "render",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:08:07"
+    },
+    {
+      "name": "toan201-l03-b01",
+      "seq": 6,
+      "step": "review",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "v001",
+      "updated": "2026-12-19 07:09:25"
+    },
+    {
+      "name": "toan201-l04-b01",
+      "seq": 7,
+      "step": "brief",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:43"
+    },
+    {
+      "name": "toan201-l04-b01",
+      "seq": 7,
+      "step": "script",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:43"
+    },
+    {
+      "name": "toan201-l04-b01",
+      "seq": 7,
+      "step": "images",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:44"
+    },
+    {
+      "name": "toan201-l04-b01",
+      "seq": 7,
+      "step": "voice",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:06:28"
+    },
+    {
+      "name": "toan201-l04-b01",
+      "seq": 7,
+      "step": "cache",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "new",
+      "updated": "2026-12-19 07:07:31"
+    },
+    {
+      "name": "toan201-l04-b01",
+      "seq": 7,
+      "step": "render",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:08:03"
+    },
+    {
+      "name": "toan201-l04-b01",
+      "seq": 7,
+      "step": "review",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "v001",
+      "updated": "2026-12-19 07:09:25"
+    },
+    {
+      "name": "toan201-l05-b01",
+      "seq": 8,
+      "step": "brief",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:43"
+    },
+    {
+      "name": "toan201-l05-b01",
+      "seq": 8,
+      "step": "script",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:43"
+    },
+    {
+      "name": "toan201-l05-b01",
+      "seq": 8,
+      "step": "images",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:44"
+    },
+    {
+      "name": "toan201-l05-b01",
+      "seq": 8,
+      "step": "voice",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:06:29"
+    },
+    {
+      "name": "toan201-l05-b01",
+      "seq": 8,
+      "step": "cache",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "new",
+      "updated": "2026-12-19 07:07:31"
+    },
+    {
+      "name": "toan201-l05-b01",
+      "seq": 8,
+      "step": "render",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:08:27"
+    },
+    {
+      "name": "toan201-l05-b01",
+      "seq": 8,
+      "step": "review",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "v001",
+      "updated": "2026-12-19 07:09:25"
+    },
+    {
+      "name": "toan201-l06-b01",
+      "seq": 9,
+      "step": "brief",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:43"
+    },
+    {
+      "name": "toan201-l06-b01",
+      "seq": 9,
+      "step": "script",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:43"
+    },
+    {
+      "name": "toan201-l06-b01",
+      "seq": 9,
+      "step": "images",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:44"
+    },
+    {
+      "name": "toan201-l06-b01",
+      "seq": 9,
+      "step": "voice",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:06:31"
+    },
+    {
+      "name": "toan201-l06-b01",
+      "seq": 9,
+      "step": "cache",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "new",
+      "updated": "2026-12-19 07:07:31"
+    },
+    {
+      "name": "toan201-l06-b01",
+      "seq": 9,
+      "step": "render",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:08:36"
+    },
+    {
+      "name": "toan201-l06-b01",
+      "seq": 9,
+      "step": "review",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "v001",
+      "updated": "2026-12-19 07:09:25"
+    },
+    {
+      "name": "toan201-l07-b01",
+      "seq": 10,
+      "step": "script",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:43"
+    },
+    {
+      "name": "toan201-l07-b01",
+      "seq": 10,
+      "step": "brief",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:44"
+    },
+    {
+      "name": "toan201-l07-b01",
+      "seq": 10,
+      "step": "images",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:44"
+    },
+    {
+      "name": "toan201-l07-b01",
+      "seq": 10,
+      "step": "voice",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:07:09"
+    },
+    {
+      "name": "toan201-l07-b01",
+      "seq": 10,
+      "step": "cache",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "new",
+      "updated": "2026-12-19 07:07:32"
+    },
+    {
+      "name": "toan201-l07-b01",
+      "seq": 10,
+      "step": "render",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:08:39"
+    },
+    {
+      "name": "toan201-l07-b01",
+      "seq": 10,
+      "step": "review",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "v001",
+      "updated": "2026-12-19 07:09:25"
+    },
+    {
+      "name": "toan201-l08-b01",
+      "seq": 11,
+      "step": "script",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:43"
+    },
+    {
+      "name": "toan201-l08-b01",
+      "seq": 11,
+      "step": "brief",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:44"
+    },
+    {
+      "name": "toan201-l08-b01",
+      "seq": 11,
+      "step": "images",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:44"
+    },
+    {
+      "name": "toan201-l08-b01",
+      "seq": 11,
+      "step": "voice",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:06:49"
+    },
+    {
+      "name": "toan201-l08-b01",
+      "seq": 11,
+      "step": "cache",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "new",
+      "updated": "2026-12-19 07:07:32"
+    },
+    {
+      "name": "toan201-l08-b01",
+      "seq": 11,
+      "step": "render",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:08:45"
+    },
+    {
+      "name": "toan201-l08-b01",
+      "seq": 11,
+      "step": "review",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "v001",
+      "updated": "2026-12-19 07:09:25"
+    },
+    {
+      "name": "toan201-l09-b01",
+      "seq": 12,
+      "step": "script",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:43"
+    },
+    {
+      "name": "toan201-l09-b01",
+      "seq": 12,
+      "step": "brief",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:44"
+    },
+    {
+      "name": "toan201-l09-b01",
+      "seq": 12,
+      "step": "images",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:44"
+    },
+    {
+      "name": "toan201-l09-b01",
+      "seq": 12,
+      "step": "voice",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:06:56"
+    },
+    {
+      "name": "toan201-l09-b01",
+      "seq": 12,
+      "step": "cache",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "new",
+      "updated": "2026-12-19 07:07:32"
+    },
+    {
+      "name": "toan201-l09-b01",
+      "seq": 12,
+      "step": "render",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:09:05"
+    },
+    {
+      "name": "toan201-l09-b01",
+      "seq": 12,
+      "step": "review",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "v001",
+      "updated": "2026-12-19 07:09:25"
+    },
+    {
+      "name": "toan201-l10-b01",
+      "seq": 13,
+      "step": "script",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:43"
+    },
+    {
+      "name": "toan201-l10-b01",
+      "seq": 13,
+      "step": "brief",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:44"
+    },
+    {
+      "name": "toan201-l10-b01",
+      "seq": 13,
+      "step": "images",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:44"
+    },
+    {
+      "name": "toan201-l10-b01",
+      "seq": 13,
+      "step": "voice",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:07:11"
+    },
+    {
+      "name": "toan201-l10-b01",
+      "seq": 13,
+      "step": "cache",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "new",
+      "updated": "2026-12-19 07:07:32"
+    },
+    {
+      "name": "toan201-l10-b01",
+      "seq": 13,
+      "step": "render",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:09:10"
+    },
+    {
+      "name": "toan201-l10-b01",
+      "seq": 13,
+      "step": "review",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "v001",
+      "updated": "2026-12-19 07:09:25"
+    },
+    {
+      "name": "toan201-l11-b01",
+      "seq": 14,
+      "step": "script",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:43"
+    },
+    {
+      "name": "toan201-l11-b01",
+      "seq": 14,
+      "step": "brief",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:44"
+    },
+    {
+      "name": "toan201-l11-b01",
+      "seq": 14,
+      "step": "images",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:45"
+    },
+    {
+      "name": "toan201-l11-b01",
+      "seq": 14,
+      "step": "voice",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:07:19"
+    },
+    {
+      "name": "toan201-l11-b01",
+      "seq": 14,
+      "step": "cache",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "new",
+      "updated": "2026-12-19 07:07:32"
+    },
+    {
+      "name": "toan201-l11-b01",
+      "seq": 14,
+      "step": "render",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:09:19"
+    },
+    {
+      "name": "toan201-l11-b01",
+      "seq": 14,
+      "step": "review",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "v001",
+      "updated": "2026-12-19 07:09:25"
+    },
+    {
+      "name": "toan201-l12-b01",
+      "seq": 15,
+      "step": "script",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:43"
+    },
+    {
+      "name": "toan201-l12-b01",
+      "seq": 15,
+      "step": "brief",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:44"
+    },
+    {
+      "name": "toan201-l12-b01",
+      "seq": 15,
+      "step": "images",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:05:45"
+    },
+    {
+      "name": "toan201-l12-b01",
+      "seq": 15,
+      "step": "voice",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:07:30"
+    },
+    {
+      "name": "toan201-l12-b01",
+      "seq": 15,
+      "step": "cache",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "new",
+      "updated": "2026-12-19 07:07:32"
+    },
+    {
+      "name": "toan201-l12-b01",
+      "seq": 15,
+      "step": "render",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "ok",
+      "updated": "2026-12-19 07:09:25"
+    },
+    {
+      "name": "toan201-l12-b01",
+      "seq": 15,
+      "step": "review",
+      "attempt": 1,
+      "status": "ack",
+      "detail": "v001",
+      "updated": "2026-12-19 07:09:25"
+    }
+  ],
+  "total_frames": 9639,
+  "fps": 30
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "toan201-l12-b01-s1",
+    "brief": "Lưu lượng tăng dần",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "q(t) = 2t",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  },
+  {
+    "id": "toan201-l12-b01-s2",
+    "brief": "Tích lũy theo thời gian",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "V = ∫₀³ 2t dt",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  },
+  {
+    "id": "toan201-l12-b01-s3",
+    "brief": "Một tam giác quen thuộc",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "½ × 3 × 6 = ?",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  },
+  {
+    "id": "toan201-l12-b01-s4",
+    "brief": "Kiểm tra bằng nguyên hàm",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "3² − 0² = 9",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  }
+]

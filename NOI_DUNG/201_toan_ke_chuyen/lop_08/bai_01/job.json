@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "toan201-l08-b01",
+  "voice_id": "Quỳnh Anh",
+  "scenes": [
+    {
+      "id": "toan201-l08-b01-s1",
+      "title": "Ba cạnh của tam giác",
+      "text": "Thang tựa vào tường thẳng đứng. Chân thang cách tường ba mét, đầu thang cao bốn mét so với nền ngang.",
+      "motion": "still",
+      "pause_ms": 600,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "3 m và 4 m"
+      }
+    },
+    {
+      "id": "toan201-l08-b01-s2",
+      "title": "Định lí Pythagore",
+      "text": "Trong tam giác vuông, bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông. Cạnh huyền đối diện góc vuông.",
+      "motion": "still",
+      "pause_ms": 700,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "c² = a² + b²"
+      }
+    },
+    {
+      "id": "toan201-l08-b01-s3",
+      "title": "Tìm chiều dài thang",
+      "text": "Chiếc thang là cạnh huyền. Ba bình phương cộng bốn bình phương bằng bao nhiêu? Thang dài mấy mét?",
+      "motion": "still",
+      "pause_ms": 3000,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "c² = 3² + 4²"
+      }
+    },
+    {
+      "id": "toan201-l08-b01-s4",
+      "title": "Lấy căn bậc hai",
+      "text": "Chín cộng mười sáu bằng hai mươi lăm. Vì chiều dài dương, ta lấy căn bậc hai số học của hai mươi lăm, được năm mét.",
+      "motion": "still",
+      "pause_ms": 1400,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "c = √25 = 5"
+      }
+    }
+  ]
+}

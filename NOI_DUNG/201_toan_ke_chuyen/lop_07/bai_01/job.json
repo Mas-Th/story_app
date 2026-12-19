@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "toan201-l07-b01",
+  "voice_id": "Quỳnh Anh",
+  "scenes": [
+    {
+      "id": "toan201-l07-b01-s1",
+      "title": "Đường đến hải đăng",
+      "text": "Mi mở bản đồ. Mỗi xăng ti mét trên bản đồ ứng với hai ki lô mét ngoài thực tế.",
+      "motion": "still",
+      "pause_ms": 600,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "1 cm ↔ 2 km"
+      }
+    },
+    {
+      "id": "toan201-l07-b01-s2",
+      "title": "Tỉ lệ thuận",
+      "text": "Gọi độ dài trên bản đồ là x và khoảng cách thực là y, theo hai đơn vị vừa chọn. Y bằng hai lần x.",
+      "motion": "still",
+      "pause_ms": 700,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "y = 2x"
+      }
+    },
+    {
+      "id": "toan201-l07-b01-s3",
+      "title": "Đo đoạn đường",
+      "text": "Mít đặt thước lên bản đồ. Đoạn đường dài bốn xăng ti mét. Thực tế dài bao nhiêu ki lô mét?",
+      "motion": "still",
+      "pause_ms": 3000,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "x = 4"
+      }
+    },
+    {
+      "id": "toan201-l07-b01-s4",
+      "title": "Hệ số không đổi",
+      "text": "Hai nhân bốn bằng tám ki lô mét. Hai đại lượng tỉ lệ thuận khi đại lượng này bằng đại lượng kia nhân với một hằng số khác không.",
+      "motion": "still",
+      "pause_ms": 1400,
+      "speed": 1.07,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "2 × 4 = 8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "toan201-l02-b01",
+  "voice_id": "Quỳnh Anh",
+  "scenes": [
+    {
+      "id": "toan201-l02-b01-s1",
+      "title": "Mỗi đĩa hai quả",
+      "text": "Mi bày bốn đĩa dâu cho bữa tiệc. Đĩa nào cũng có hai quả.",
+      "motion": "still",
+      "pause_ms": 600,
+      "speed": 1.0,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "2 + 2 + 2 + 2"
+      }
+    },
+    {
+      "id": "toan201-l02-b01-s2",
+      "title": "Bốn nhóm bằng nhau",
+      "text": "Hai được lấy bốn lần. Ta viết gọn tổng bốn số hai bằng phép nhân hai nhân bốn.",
+      "motion": "still",
+      "pause_ms": 700,
+      "speed": 1.0,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "2 × 4"
+      }
+    },
+    {
+      "id": "toan201-l02-b01-s3",
+      "title": "Đếm theo từng đôi",
+      "text": "Mít muốn biết cả bốn đĩa có bao nhiêu quả dâu. Em đếm theo từng đôi được không?",
+      "motion": "still",
+      "pause_ms": 3000,
+      "speed": 1.0,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "2 × 4 = ?"
+      }
+    },
+    {
+      "id": "toan201-l02-b01-s4",
+      "title": "Đủ cho bốn bạn",
+      "text": "Hai, bốn, sáu, tám! Hai nhân bốn bằng tám. Cả bốn đĩa có tám quả dâu.",
+      "motion": "still",
+      "pause_ms": 1400,
+      "speed": 1.0,
+      "direction": {
+        "mode": "2d",
+        "titles": "clean",
+        "heading": "2 × 4 = 8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "toan201-l03-b01-s1",
+    "brief": "May thảm cho Mít",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "4 cm × 3 cm",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  },
+  {
+    "id": "toan201-l03-b01-s2",
+    "brief": "Diện tích là gì?",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "1 cm²",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  },
+  {
+    "id": "toan201-l03-b01-s3",
+    "brief": "Ba hàng ô vuông",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "4 × 3 = ?",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  },
+  {
+    "id": "toan201-l03-b01-s4",
+    "brief": "Dài nhân rộng",
+    "direction": {
+      "focus": null,
+      "embers": false,
+      "cue": null,
+      "heading": "4 × 3 = 12",
+      "mode": "2d",
+      "art": "landscape",
+      "layers": [],
+      "travel": 3.0,
+      "grade": "neutral",
+      "titles": "clean",
+      "voice_gain": 1.0
+    },
+    "mode": "2d",
+    "source": null,
+    "target": "1280x720"
+  }
+]
