@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l11-b07",
+  "grade": 11,
+  "lesson": 7,
+  "title": "Giới hạn dãy số",
+  "objective": "Giải thích kiến thức trọng tâm về giới hạn dãy số và nhận biết ví dụ.",
+  "definition": "Dãy hội tụ về L nếu các số hạng đủ xa có thể gần L tùy ý.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Hôm nay chúng ta tìm hiểu giới hạn dãy số qua một ví dụ trực quan.",
+      "heading": "Giới hạn dãy số",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "formula",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Giới hạn dãy số"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Dãy hội tụ về L nếu các số hạng đủ xa có thể gần L tùy ý.",
+      "heading": "Giới hạn dãy số",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "formula",
+        "description": "Các điểm 1/n tiến về 0.",
+        "labels": [
+          "Giới hạn dãy số"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "formula",
+        "description": "Các điểm 1/n tiến về 0. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "lim 1/n=0",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "formula",
+        "description": "Các điểm 1/n tiến về 0.",
+        "labels": [
+          "lim 1/n=0"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Dãy hội tụ về L nếu các số hạng đủ xa có thể gần L tùy ý.",
+      "heading": "Giới hạn dãy số",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "formula",
+        "description": "Các điểm 1/n tiến về 0.",
+        "labels": [
+          "Giới hạn dãy số"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

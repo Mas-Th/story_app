@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l08-b06",
+  "grade": 8,
+  "lesson": 6,
+  "title": "Phân thức đại số",
+  "objective": "Giải thích kiến thức trọng tâm về phân thức đại số và nhận biết ví dụ.",
+  "definition": "Phân thức có dạng A/B với A,B là đa thức và B không là đa thức không.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Hôm nay chúng ta tìm hiểu phân thức đại số qua một ví dụ trực quan.",
+      "heading": "Phân thức đại số",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "formula",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Phân thức đại số"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Phân thức có dạng A/B với A,B là đa thức và B không là đa thức không.",
+      "heading": "Phân thức đại số",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "formula",
+        "description": "Tô mẫu và điều kiện.",
+        "labels": [
+          "Phân thức đại số"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "formula",
+        "description": "Tô mẫu và điều kiện. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "(x+1)/(x−2), x ≠ 2",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "formula",
+        "description": "Tô mẫu và điều kiện.",
+        "labels": [
+          "(x+1)/(x−2), x ≠ 2"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Phân thức có dạng A/B với A,B là đa thức và B không là đa thức không.",
+      "heading": "Phân thức đại số",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "formula",
+        "description": "Tô mẫu và điều kiện.",
+        "labels": [
+          "Phân thức đại số"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

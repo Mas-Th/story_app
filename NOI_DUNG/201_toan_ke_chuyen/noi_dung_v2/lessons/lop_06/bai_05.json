@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l06-b05",
+  "grade": 6,
+  "lesson": 5,
+  "title": "Ước chung lớn nhất",
+  "objective": "Giải thích kiến thức trọng tâm về ước chung lớn nhất và nhận biết ví dụ.",
+  "definition": "Ước chung lớn nhất của hai số nguyên dương là ước chung dương lớn nhất.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Hôm nay chúng ta tìm hiểu ước chung lớn nhất qua một ví dụ trực quan.",
+      "heading": "Ước chung lớn nhất",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "formula",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Ước chung lớn nhất"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Ước chung lớn nhất của hai số nguyên dương là ước chung dương lớn nhất.",
+      "heading": "Ước chung lớn nhất",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "formula",
+        "description": "Liệt kê hai tập ước.",
+        "labels": [
+          "Ước chung lớn nhất"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "formula",
+        "description": "Liệt kê hai tập ước. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "ƯCLN(12,18) = 6",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "formula",
+        "description": "Liệt kê hai tập ước.",
+        "labels": [
+          "ƯCLN(12,18) = 6"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Ước chung lớn nhất của hai số nguyên dương là ước chung dương lớn nhất.",
+      "heading": "Ước chung lớn nhất",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "formula",
+        "description": "Liệt kê hai tập ước.",
+        "labels": [
+          "Ước chung lớn nhất"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

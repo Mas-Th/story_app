@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l07-b05",
+  "grade": 7,
+  "lesson": 5,
+  "title": "Tỉ lệ thức",
+  "objective": "Giải thích kiến thức trọng tâm về tỉ lệ thức và nhận biết ví dụ.",
+  "definition": "Tỉ lệ thức là đẳng thức giữa hai tỉ số.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Hôm nay chúng ta tìm hiểu tỉ lệ thức qua một ví dụ trực quan.",
+      "heading": "Tỉ lệ thức",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "formula",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Tỉ lệ thức"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Tỉ lệ thức là đẳng thức giữa hai tỉ số.",
+      "heading": "Tỉ lệ thức",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "formula",
+        "description": "Hai nhóm có cùng tỉ số.",
+        "labels": [
+          "Tỉ lệ thức"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "formula",
+        "description": "Hai nhóm có cùng tỉ số. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "2/3 = 4/6",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "formula",
+        "description": "Hai nhóm có cùng tỉ số.",
+        "labels": [
+          "2/3 = 4/6"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Tỉ lệ thức là đẳng thức giữa hai tỉ số.",
+      "heading": "Tỉ lệ thức",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "formula",
+        "description": "Hai nhóm có cùng tỉ số.",
+        "labels": [
+          "Tỉ lệ thức"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l02-b07",
+  "grade": 2,
+  "lesson": 7,
+  "title": "Trừ có nhớ",
+  "objective": "Giải thích kiến thức trọng tâm về trừ có nhớ và nhận biết ví dụ.",
+  "definition": "Có thể đổi một chục thành mười đơn vị để trừ.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Mi và Mít cùng khám phá trừ có nhớ nhé!",
+      "heading": "Trừ có nhớ",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "formula",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Trừ có nhớ"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Có thể đổi một chục thành mười đơn vị để trừ.",
+      "heading": "Trừ có nhớ",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "formula",
+        "description": "Đổi một chục rồi bớt bảy đơn vị.",
+        "labels": [
+          "Trừ có nhớ"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "formula",
+        "description": "Đổi một chục rồi bớt bảy đơn vị. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "42 − 17 = 25",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "formula",
+        "description": "Đổi một chục rồi bớt bảy đơn vị.",
+        "labels": [
+          "42 − 17 = 25"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Có thể đổi một chục thành mười đơn vị để trừ.",
+      "heading": "Trừ có nhớ",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "formula",
+        "description": "Đổi một chục rồi bớt bảy đơn vị.",
+        "labels": [
+          "Trừ có nhớ"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

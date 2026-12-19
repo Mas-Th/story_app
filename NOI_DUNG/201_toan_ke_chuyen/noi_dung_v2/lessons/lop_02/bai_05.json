@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l02-b05",
+  "grade": 2,
+  "lesson": 5,
+  "title": "Số đến 1000",
+  "objective": "Giải thích kiến thức trọng tâm về số đến 1000 và nhận biết ví dụ.",
+  "definition": "Mười chục tạo thành một trăm.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Mi và Mít cùng khám phá số đến 1000 nhé!",
+      "heading": "Số đến 1000",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "formula",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Số đến 1000"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Mười chục tạo thành một trăm.",
+      "heading": "Số đến 1000",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "formula",
+        "description": "Khối trăm, thanh chục, ô đơn vị.",
+        "labels": [
+          "Số đến 1000"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "formula",
+        "description": "Khối trăm, thanh chục, ô đơn vị. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "352 = 300 + 50 + 2",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "formula",
+        "description": "Khối trăm, thanh chục, ô đơn vị.",
+        "labels": [
+          "352 = 300 + 50 + 2"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Mười chục tạo thành một trăm.",
+      "heading": "Số đến 1000",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "formula",
+        "description": "Khối trăm, thanh chục, ô đơn vị.",
+        "labels": [
+          "Số đến 1000"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

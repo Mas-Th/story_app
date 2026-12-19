@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l03-b07",
+  "grade": 3,
+  "lesson": 7,
+  "title": "Gấp một số lên nhiều lần",
+  "objective": "Giải thích kiến thức trọng tâm về gấp một số lên nhiều lần và nhận biết ví dụ.",
+  "definition": "Muốn gấp một số lên nhiều lần, nhân số đó với số lần.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Mi và Mít cùng khám phá gấp một số lên nhiều lần nhé!",
+      "heading": "Gấp một số lên nhiều lần",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "formula",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Gấp một số lên nhiều lần"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Muốn gấp một số lên nhiều lần, nhân số đó với số lần.",
+      "heading": "Gấp một số lên nhiều lần",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "formula",
+        "description": "Ba nhóm bốn vật.",
+        "labels": [
+          "Gấp một số lên nhiều lần"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "formula",
+        "description": "Ba nhóm bốn vật. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "4 × 3 = 12",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "formula",
+        "description": "Ba nhóm bốn vật.",
+        "labels": [
+          "4 × 3 = 12"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Muốn gấp một số lên nhiều lần, nhân số đó với số lần.",
+      "heading": "Gấp một số lên nhiều lần",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "formula",
+        "description": "Ba nhóm bốn vật.",
+        "labels": [
+          "Gấp một số lên nhiều lần"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

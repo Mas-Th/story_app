@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l01-b08",
+  "grade": 1,
+  "lesson": 8,
+  "title": "Nhận biết hình phẳng",
+  "objective": "Giải thích kiến thức trọng tâm về nhận biết hình phẳng và nhận biết ví dụ.",
+  "definition": "Hình tam giác có ba cạnh, hình vuông có bốn cạnh bằng nhau và bốn góc vuông.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Mi và Mít cùng khám phá nhận biết hình phẳng nhé!",
+      "heading": "Nhận biết hình phẳng",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "geometry",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Nhận biết hình phẳng"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Hình tam giác có ba cạnh, hình vuông có bốn cạnh bằng nhau và bốn góc vuông.",
+      "heading": "Nhận biết hình phẳng",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "geometry",
+        "description": "Tô ba cạnh tam giác.",
+        "labels": [
+          "Nhận biết hình phẳng"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "geometry",
+        "description": "Tô ba cạnh tam giác. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "3 cạnh",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "geometry",
+        "description": "Tô ba cạnh tam giác.",
+        "labels": [
+          "3 cạnh"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Hình tam giác có ba cạnh, hình vuông có bốn cạnh bằng nhau và bốn góc vuông.",
+      "heading": "Nhận biết hình phẳng",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "geometry",
+        "description": "Tô ba cạnh tam giác.",
+        "labels": [
+          "Nhận biết hình phẳng"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

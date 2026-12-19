@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l04-b03",
+  "grade": 4,
+  "lesson": 3,
+  "title": "Rút gọn phân số",
+  "objective": "Giải thích kiến thức trọng tâm về rút gọn phân số và nhận biết ví dụ.",
+  "definition": "Chia cả tử và mẫu cho cùng một ước chung lớn hơn một giữ nguyên giá trị.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Mi và Mít cùng khám phá rút gọn phân số nhé!",
+      "heading": "Rút gọn phân số",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "formula",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Rút gọn phân số"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Chia cả tử và mẫu cho cùng một ước chung lớn hơn một giữ nguyên giá trị.",
+      "heading": "Rút gọn phân số",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "formula",
+        "description": "Ghép từng cặp phần tám.",
+        "labels": [
+          "Rút gọn phân số"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "formula",
+        "description": "Ghép từng cặp phần tám. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "6/8 = 3/4",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "formula",
+        "description": "Ghép từng cặp phần tám.",
+        "labels": [
+          "6/8 = 3/4"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Chia cả tử và mẫu cho cùng một ước chung lớn hơn một giữ nguyên giá trị.",
+      "heading": "Rút gọn phân số",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "formula",
+        "description": "Ghép từng cặp phần tám.",
+        "labels": [
+          "Rút gọn phân số"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

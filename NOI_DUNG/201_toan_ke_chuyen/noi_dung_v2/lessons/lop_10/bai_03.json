@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l10-b03",
+  "grade": 10,
+  "lesson": 3,
+  "title": "Tập hợp và phép toán",
+  "objective": "Giải thích kiến thức trọng tâm về tập hợp và phép toán và nhận biết ví dụ.",
+  "definition": "Giao hai tập hợp gồm các phần tử thuộc cả hai tập.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Hôm nay chúng ta tìm hiểu tập hợp và phép toán qua một ví dụ trực quan.",
+      "heading": "Tập hợp và phép toán",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "formula",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Tập hợp và phép toán"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Giao hai tập hợp gồm các phần tử thuộc cả hai tập.",
+      "heading": "Tập hợp và phép toán",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "formula",
+        "description": "Sơ đồ Venn.",
+        "labels": [
+          "Tập hợp và phép toán"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "formula",
+        "description": "Sơ đồ Venn. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "{1,2} ∩ {2,3} = {2}",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "formula",
+        "description": "Sơ đồ Venn.",
+        "labels": [
+          "{1,2} ∩ {2,3} = {2}"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Giao hai tập hợp gồm các phần tử thuộc cả hai tập.",
+      "heading": "Tập hợp và phép toán",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "formula",
+        "description": "Sơ đồ Venn.",
+        "labels": [
+          "Tập hợp và phép toán"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

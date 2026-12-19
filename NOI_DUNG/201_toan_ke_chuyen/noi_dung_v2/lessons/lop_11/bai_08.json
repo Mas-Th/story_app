@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l11-b08",
+  "grade": 11,
+  "lesson": 8,
+  "title": "Hàm số liên tục",
+  "objective": "Giải thích kiến thức trọng tâm về hàm số liên tục và nhận biết ví dụ.",
+  "definition": "Hàm số liên tục tại điểm nếu xác định tại điểm và giới hạn tại đó bằng giá trị hàm.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Hôm nay chúng ta tìm hiểu hàm số liên tục qua một ví dụ trực quan.",
+      "heading": "Hàm số liên tục",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "graph",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Hàm số liên tục"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Hàm số liên tục tại điểm nếu xác định tại điểm và giới hạn tại đó bằng giá trị hàm.",
+      "heading": "Hàm số liên tục",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "graph",
+        "description": "Parabol qua (2,4).",
+        "labels": [
+          "Hàm số liên tục"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "graph",
+        "description": "Parabol qua (2,4). Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "lim x→2 x²=4",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "graph",
+        "description": "Parabol qua (2,4).",
+        "labels": [
+          "lim x→2 x²=4"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Hàm số liên tục tại điểm nếu xác định tại điểm và giới hạn tại đó bằng giá trị hàm.",
+      "heading": "Hàm số liên tục",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "graph",
+        "description": "Parabol qua (2,4).",
+        "labels": [
+          "Hàm số liên tục"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

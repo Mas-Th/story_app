@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l09-b08",
+  "grade": 9,
+  "lesson": 8,
+  "title": "Đường tròn",
+  "objective": "Giải thích kiến thức trọng tâm về đường tròn và nhận biết ví dụ.",
+  "definition": "Đường tròn tâm O bán kính R dương gồm các điểm cách O đúng R.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Hôm nay chúng ta tìm hiểu đường tròn qua một ví dụ trực quan.",
+      "heading": "Đường tròn",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "geometry",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Đường tròn"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Đường tròn tâm O bán kính R dương gồm các điểm cách O đúng R.",
+      "heading": "Đường tròn",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "geometry",
+        "description": "Quay bán kính quanh tâm.",
+        "labels": [
+          "Đường tròn"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "geometry",
+        "description": "Quay bán kính quanh tâm. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "OM=R",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "geometry",
+        "description": "Quay bán kính quanh tâm.",
+        "labels": [
+          "OM=R"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Đường tròn tâm O bán kính R dương gồm các điểm cách O đúng R.",
+      "heading": "Đường tròn",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "geometry",
+        "description": "Quay bán kính quanh tâm.",
+        "labels": [
+          "Đường tròn"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

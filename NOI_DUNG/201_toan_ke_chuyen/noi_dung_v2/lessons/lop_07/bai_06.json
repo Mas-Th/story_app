@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l07-b06",
+  "grade": 7,
+  "lesson": 6,
+  "title": "Đại lượng tỉ lệ nghịch",
+  "objective": "Giải thích kiến thức trọng tâm về đại lượng tỉ lệ nghịch và nhận biết ví dụ.",
+  "definition": "Hai đại lượng tỉ lệ nghịch khi tích của chúng bằng một hằng số khác không.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Hôm nay chúng ta tìm hiểu đại lượng tỉ lệ nghịch qua một ví dụ trực quan.",
+      "heading": "Đại lượng tỉ lệ nghịch",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "formula",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Đại lượng tỉ lệ nghịch"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Hai đại lượng tỉ lệ nghịch khi tích của chúng bằng một hằng số khác không.",
+      "heading": "Đại lượng tỉ lệ nghịch",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "formula",
+        "description": "Bảng cặp (2,6), (3,4).",
+        "labels": [
+          "Đại lượng tỉ lệ nghịch"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "formula",
+        "description": "Bảng cặp (2,6), (3,4). Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "xy = 12",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "formula",
+        "description": "Bảng cặp (2,6), (3,4).",
+        "labels": [
+          "xy = 12"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Hai đại lượng tỉ lệ nghịch khi tích của chúng bằng một hằng số khác không.",
+      "heading": "Đại lượng tỉ lệ nghịch",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "formula",
+        "description": "Bảng cặp (2,6), (3,4).",
+        "labels": [
+          "Đại lượng tỉ lệ nghịch"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l10-b06",
+  "grade": 10,
+  "lesson": 6,
+  "title": "Tích vô hướng",
+  "objective": "Giải thích kiến thức trọng tâm về tích vô hướng và nhận biết ví dụ.",
+  "definition": "Tích vô hướng hai vectơ khác không bằng tích độ dài nhân cosin góc giữa chúng; nếu có vectơ không thì bằng không.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Hôm nay chúng ta tìm hiểu tích vô hướng qua một ví dụ trực quan.",
+      "heading": "Tích vô hướng",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "formula",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Tích vô hướng"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Tích vô hướng hai vectơ khác không bằng tích độ dài nhân cosin góc giữa chúng; nếu có vectơ không thì bằng không.",
+      "heading": "Tích vô hướng",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "formula",
+        "description": "Hai vectơ dài 3 và 4 tạo góc 60 độ.",
+        "labels": [
+          "Tích vô hướng"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "formula",
+        "description": "Hai vectơ dài 3 và 4 tạo góc 60 độ. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "3×4×cos 60°=6",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "formula",
+        "description": "Hai vectơ dài 3 và 4 tạo góc 60 độ.",
+        "labels": [
+          "3×4×cos 60°=6"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Tích vô hướng hai vectơ khác không bằng tích độ dài nhân cosin góc giữa chúng; nếu có vectơ không thì bằng không.",
+      "heading": "Tích vô hướng",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "formula",
+        "description": "Hai vectơ dài 3 và 4 tạo góc 60 độ.",
+        "labels": [
+          "Tích vô hướng"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

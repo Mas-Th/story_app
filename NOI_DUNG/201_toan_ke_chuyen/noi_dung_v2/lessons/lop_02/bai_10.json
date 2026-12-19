@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l02-b10",
+  "grade": 2,
+  "lesson": 10,
+  "title": "Đọc đồng hồ",
+  "objective": "Giải thích kiến thức trọng tâm về đọc đồng hồ và nhận biết ví dụ.",
+  "definition": "Một giờ có sáu mươi phút.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Mi và Mít cùng khám phá đọc đồng hồ nhé!",
+      "heading": "Đọc đồng hồ",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "formula",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Đọc đồng hồ"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Một giờ có sáu mươi phút.",
+      "heading": "Đọc đồng hồ",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "formula",
+        "description": "Kim phút ở 6, kim giờ giữa 7 và 8.",
+        "labels": [
+          "Đọc đồng hồ"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "formula",
+        "description": "Kim phút ở 6, kim giờ giữa 7 và 8. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "7 giờ 30 phút",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "formula",
+        "description": "Kim phút ở 6, kim giờ giữa 7 và 8.",
+        "labels": [
+          "7 giờ 30 phút"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Một giờ có sáu mươi phút.",
+      "heading": "Đọc đồng hồ",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "formula",
+        "description": "Kim phút ở 6, kim giờ giữa 7 và 8.",
+        "labels": [
+          "Đọc đồng hồ"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

@@ -111,3 +111,7 @@ Thumbs.db
 
 !/04_kiem_soat_tai_nguyen_va_xay_dung_hinh_anh/briefs/201_toan_ke_chuyen/
 !/04_kiem_soat_tai_nguyen_va_xay_dung_hinh_anh/briefs/201_toan_ke_chuyen/**
+
+# Mathematics development environment and generated previews
+/.venv-math/
+/NOI_DUNG/201_toan_ke_chuyen/noi_dung_v2/preview_jobs/

@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l07-b02",
+  "grade": 7,
+  "lesson": 2,
+  "title": "Số hữu tỉ",
+  "objective": "Giải thích kiến thức trọng tâm về số hữu tỉ và nhận biết ví dụ.",
+  "definition": "Số hữu tỉ viết được dưới dạng a/b với a,b nguyên và b khác không.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Hôm nay chúng ta tìm hiểu số hữu tỉ qua một ví dụ trực quan.",
+      "heading": "Số hữu tỉ",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "formula",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Số hữu tỉ"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Số hữu tỉ viết được dưới dạng a/b với a,b nguyên và b khác không.",
+      "heading": "Số hữu tỉ",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "formula",
+        "description": "Trục số và phân số.",
+        "labels": [
+          "Số hữu tỉ"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "formula",
+        "description": "Trục số và phân số. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "0,75 = 3/4",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "formula",
+        "description": "Trục số và phân số.",
+        "labels": [
+          "0,75 = 3/4"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Số hữu tỉ viết được dưới dạng a/b với a,b nguyên và b khác không.",
+      "heading": "Số hữu tỉ",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "formula",
+        "description": "Trục số và phân số.",
+        "labels": [
+          "Số hữu tỉ"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

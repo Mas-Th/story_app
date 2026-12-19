@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l09-b10",
+  "grade": 9,
+  "lesson": 10,
+  "title": "Tần số tương đối",
+  "objective": "Giải thích kiến thức trọng tâm về tần số tương đối và nhận biết ví dụ.",
+  "definition": "Tần số tương đối bằng tần số chia tổng số quan sát.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Hôm nay chúng ta tìm hiểu tần số tương đối qua một ví dụ trực quan.",
+      "heading": "Tần số tương đối",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "formula",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Tần số tương đối"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Tần số tương đối bằng tần số chia tổng số quan sát.",
+      "heading": "Tần số tương đối",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "formula",
+        "description": "Bảng 20 quan sát, 8 thuộc nhóm.",
+        "labels": [
+          "Tần số tương đối"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "formula",
+        "description": "Bảng 20 quan sát, 8 thuộc nhóm. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "8/20=40%",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "formula",
+        "description": "Bảng 20 quan sát, 8 thuộc nhóm.",
+        "labels": [
+          "8/20=40%"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Tần số tương đối bằng tần số chia tổng số quan sát.",
+      "heading": "Tần số tương đối",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "formula",
+        "description": "Bảng 20 quan sát, 8 thuộc nhóm.",
+        "labels": [
+          "Tần số tương đối"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

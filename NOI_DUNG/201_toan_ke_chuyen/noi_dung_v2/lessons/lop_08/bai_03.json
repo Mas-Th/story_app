@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l08-b03",
+  "grade": 8,
+  "lesson": 3,
+  "title": "Đa thức",
+  "objective": "Giải thích kiến thức trọng tâm về đa thức và nhận biết ví dụ.",
+  "definition": "Đa thức là tổng các đơn thức.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Hôm nay chúng ta tìm hiểu đa thức qua một ví dụ trực quan.",
+      "heading": "Đa thức",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "formula",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Đa thức"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Đa thức là tổng các đơn thức.",
+      "heading": "Đa thức",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "formula",
+        "description": "Ba hạng tử.",
+        "labels": [
+          "Đa thức"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "formula",
+        "description": "Ba hạng tử. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "x² + 2x + 1",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "formula",
+        "description": "Ba hạng tử.",
+        "labels": [
+          "x² + 2x + 1"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Đa thức là tổng các đơn thức.",
+      "heading": "Đa thức",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "formula",
+        "description": "Ba hạng tử.",
+        "labels": [
+          "Đa thức"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

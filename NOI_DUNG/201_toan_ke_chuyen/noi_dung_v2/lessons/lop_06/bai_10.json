@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l06-b10",
+  "grade": 6,
+  "lesson": 10,
+  "title": "Xác suất thực nghiệm",
+  "objective": "Giải thích kiến thức trọng tâm về xác suất thực nghiệm và nhận biết ví dụ.",
+  "definition": "Tần suất thực nghiệm bằng số lần sự kiện xảy ra chia tổng số lần thử.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Hôm nay chúng ta tìm hiểu xác suất thực nghiệm qua một ví dụ trực quan.",
+      "heading": "Xác suất thực nghiệm",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "formula",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Xác suất thực nghiệm"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Tần suất thực nghiệm bằng số lần sự kiện xảy ra chia tổng số lần thử.",
+      "heading": "Xác suất thực nghiệm",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "formula",
+        "description": "Bảng 20 lần thử, 7 lần thành công.",
+        "labels": [
+          "Xác suất thực nghiệm"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "formula",
+        "description": "Bảng 20 lần thử, 7 lần thành công. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "7/20 = 35%",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "formula",
+        "description": "Bảng 20 lần thử, 7 lần thành công.",
+        "labels": [
+          "7/20 = 35%"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Tần suất thực nghiệm bằng số lần sự kiện xảy ra chia tổng số lần thử.",
+      "heading": "Xác suất thực nghiệm",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "formula",
+        "description": "Bảng 20 lần thử, 7 lần thành công.",
+        "labels": [
+          "Xác suất thực nghiệm"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

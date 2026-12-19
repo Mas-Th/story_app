@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l09-b05",
+  "grade": 9,
+  "lesson": 5,
+  "title": "Hệ thức Viète",
+  "objective": "Giải thích kiến thức trọng tâm về hệ thức viète và nhận biết ví dụ.",
+  "definition": "Nếu phương trình bậc hai có hai nghiệm thực, tổng nghiệm bằng −b/a và tích bằng c/a.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Hôm nay chúng ta tìm hiểu hệ thức viète qua một ví dụ trực quan.",
+      "heading": "Hệ thức Viète",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "formula",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Hệ thức Viète"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Nếu phương trình bậc hai có hai nghiệm thực, tổng nghiệm bằng −b/a và tích bằng c/a.",
+      "heading": "Hệ thức Viète",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "formula",
+        "description": "Hai nghiệm 2 và 3.",
+        "labels": [
+          "Hệ thức Viète"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "formula",
+        "description": "Hai nghiệm 2 và 3. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "x²−5x+6=0; 2+3=5; 2×3=6",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "formula",
+        "description": "Hai nghiệm 2 và 3.",
+        "labels": [
+          "x²−5x+6=0; 2+3=5; 2×3=6"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Nếu phương trình bậc hai có hai nghiệm thực, tổng nghiệm bằng −b/a và tích bằng c/a.",
+      "heading": "Hệ thức Viète",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "formula",
+        "description": "Hai nghiệm 2 và 3.",
+        "labels": [
+          "Hệ thức Viète"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

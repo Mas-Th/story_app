@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l06-b09",
+  "grade": 6,
+  "lesson": 9,
+  "title": "Trục đối xứng",
+  "objective": "Giải thích kiến thức trọng tâm về trục đối xứng và nhận biết ví dụ.",
+  "definition": "Trục đối xứng là đường thẳng mà phép đối xứng qua nó giữ nguyên hình.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Hôm nay chúng ta tìm hiểu trục đối xứng qua một ví dụ trực quan.",
+      "heading": "Trục đối xứng",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "diagram",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Trục đối xứng"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Trục đối xứng là đường thẳng mà phép đối xứng qua nó giữ nguyên hình.",
+      "heading": "Trục đối xứng",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "diagram",
+        "description": "Gấp hình chữ nhật theo đường giữa.",
+        "labels": [
+          "Trục đối xứng"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "diagram",
+        "description": "Gấp hình chữ nhật theo đường giữa. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "Trục đối xứng",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "diagram",
+        "description": "Gấp hình chữ nhật theo đường giữa.",
+        "labels": [
+          "Trục đối xứng"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Trục đối xứng là đường thẳng mà phép đối xứng qua nó giữ nguyên hình.",
+      "heading": "Trục đối xứng",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "diagram",
+        "description": "Gấp hình chữ nhật theo đường giữa.",
+        "labels": [
+          "Trục đối xứng"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

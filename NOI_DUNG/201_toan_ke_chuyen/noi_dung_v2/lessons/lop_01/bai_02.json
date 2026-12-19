@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l01-b02",
+  "grade": 1,
+  "lesson": 2,
+  "title": "Đếm đến 100",
+  "objective": "Giải thích kiến thức trọng tâm về đếm đến 100 và nhận biết ví dụ.",
+  "definition": "Số đếm cho biết có bao nhiêu vật.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Mi và Mít cùng khám phá đếm đến 100 nhé!",
+      "heading": "Đếm đến 100",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "formula",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Đếm đến 100"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Số đếm cho biết có bao nhiêu vật.",
+      "heading": "Đếm đến 100",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "formula",
+        "description": "Hai bó mười que và ba que lẻ.",
+        "labels": [
+          "Đếm đến 100"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "formula",
+        "description": "Hai bó mười que và ba que lẻ. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "23 = 20 + 3",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "formula",
+        "description": "Hai bó mười que và ba que lẻ.",
+        "labels": [
+          "23 = 20 + 3"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Số đếm cho biết có bao nhiêu vật.",
+      "heading": "Đếm đến 100",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "formula",
+        "description": "Hai bó mười que và ba que lẻ.",
+        "labels": [
+          "Đếm đến 100"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

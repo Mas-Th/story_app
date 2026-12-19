@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l11-b09",
+  "grade": 11,
+  "lesson": 9,
+  "title": "Hàm số mũ và logarit",
+  "objective": "Giải thích kiến thức trọng tâm về hàm số mũ và logarit và nhận biết ví dụ.",
+  "definition": "Logarit cơ số a của b là số mũ để a lũy thừa số đó bằng b, với a dương khác một và b dương.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Hôm nay chúng ta tìm hiểu hàm số mũ và logarit qua một ví dụ trực quan.",
+      "heading": "Hàm số mũ và logarit",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "graph",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Hàm số mũ và logarit"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Logarit cơ số a của b là số mũ để a lũy thừa số đó bằng b, với a dương khác một và b dương.",
+      "heading": "Hàm số mũ và logarit",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "graph",
+        "description": "Liên kết 2³=8.",
+        "labels": [
+          "Hàm số mũ và logarit"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "graph",
+        "description": "Liên kết 2³=8. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "log₂8=3",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "graph",
+        "description": "Liên kết 2³=8.",
+        "labels": [
+          "log₂8=3"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Logarit cơ số a của b là số mũ để a lũy thừa số đó bằng b, với a dương khác một và b dương.",
+      "heading": "Hàm số mũ và logarit",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "graph",
+        "description": "Liên kết 2³=8.",
+        "labels": [
+          "Hàm số mũ và logarit"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}

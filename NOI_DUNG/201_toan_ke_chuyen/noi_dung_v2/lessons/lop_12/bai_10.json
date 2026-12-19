@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "toan201-l12-b10",
+  "grade": 12,
+  "lesson": 10,
+  "title": "Xác suất có điều kiện",
+  "objective": "Giải thích kiến thức trọng tâm về xác suất có điều kiện và nhận biết ví dụ.",
+  "definition": "Xác suất A khi biết B xảy ra bằng P(A giao B) chia P(B), với P(B)>0.",
+  "conditions": [],
+  "scenes": [
+    {
+      "role": "hook",
+      "title": "Khám phá",
+      "narration": "Hôm nay chúng ta tìm hiểu xác suất có điều kiện qua một ví dụ trực quan.",
+      "heading": "Xác suất có điều kiện",
+      "pause_ms": 600,
+      "visual": {
+        "kind": "formula",
+        "description": "Giới thiệu chủ đề, chưa hiện đáp án.",
+        "labels": [
+          "Xác suất có điều kiện"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "definition",
+      "title": "Kiến thức trọng tâm",
+      "narration": "Xác suất A khi biết B xảy ra bằng P(A giao B) chia P(B), với P(B)>0.",
+      "heading": "Xác suất có điều kiện",
+      "pause_ms": 900,
+      "visual": {
+        "kind": "formula",
+        "description": "Sơ đồ Venn giới hạn trong B.",
+        "labels": [
+          "Xác suất có điều kiện"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "quiz",
+      "title": "Thử sức",
+      "narration": "Quan sát hình minh họa. Em hãy thử giải thích bằng kiến thức vừa học.",
+      "heading": "Em thử nhé!",
+      "pause_ms": 4000,
+      "visual": {
+        "kind": "formula",
+        "description": "Sơ đồ Venn giới hạn trong B. Chưa hiện kết quả.",
+        "labels": [
+          "Em thử nhé!"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "answer",
+      "title": "Đối chiếu ví dụ",
+      "narration": "Hãy đối chiếu kết quả trên màn hình và giải thích vì sao phù hợp với kiến thức vừa học.",
+      "heading": "P(A|B)=P(A∩B)/P(B)",
+      "pause_ms": 1800,
+      "visual": {
+        "kind": "formula",
+        "description": "Sơ đồ Venn giới hạn trong B.",
+        "labels": [
+          "P(A|B)=P(A∩B)/P(B)"
+        ],
+        "reveal": "sequential"
+      }
+    },
+    {
+      "role": "summary",
+      "title": "Ghi nhớ",
+      "narration": "Xác suất A khi biết B xảy ra bằng P(A giao B) chia P(B), với P(B)>0.",
+      "heading": "Xác suất có điều kiện",
+      "pause_ms": 800,
+      "visual": {
+        "kind": "formula",
+        "description": "Sơ đồ Venn giới hạn trong B.",
+        "labels": [
+          "Xác suất có điều kiện"
+        ],
+        "reveal": "sequential"
+      }
+    }
+  ],
+  "review": {
+    "math": "pending",
+    "curriculum": "pending",
+    "visual": "pending"
+  }
+}
