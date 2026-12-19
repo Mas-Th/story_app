@@ -64,9 +64,9 @@ def job_for(lesson):
     template = read(ROOT / "07_tai_lieu_va_quy_trinh_agent/examples/demo.json")
     scenes = [dict(id=f"{lesson['id']}-s{i}",title=s["title"],text=s["narration"],
                    motion="still",pause_ms=s["pause_ms"],speed=1.0,
-                   direction=dict(mode="2d",titles="clean",heading=s["heading"]))
+                   direction=dict(mode="2d",titles="clean",heading=s["heading"] if len(s["heading"]) <= 42 else s["title"]))
               for i,s in enumerate(lesson["scenes"],1)]
-    job = dict(template,id=lesson["id"],voice_id="Quỳnh Anh",scenes=scenes)
+    job = dict(version=template["version"],id=lesson["id"],voice_id="Quỳnh Anh",scenes=scenes)
     Job.model_validate(job)
     return job
 
@@ -97,13 +97,17 @@ def main():
                 validate(lesson,schema)
                 write(path,lesson)
             validate(lesson,schema)
+            if (lesson["grade"], lesson["lesson"]) != (g,n):
+                raise ValueError(f"Source location mismatch: {path}")
+            job_for(lesson)
             if lesson["id"] in seen:
                 raise ValueError("Duplicate ID")
             seen.add(lesson["id"])
             approved = all(v == "approved" for v in lesson["review"].values())
             row = dict(id=lesson["id"],structure="valid",review=lesson["review"],exported=False)
             if a.preview or (a.export and approved):
-                dest = BASE/("preview_jobs" if a.preview else "exports")/lesson["id"]/"job.json"
+                dest = (BASE/"preview_jobs"/lesson["id"]/"job.json" if a.preview else
+                        BASE.parent/f"lop_{g:02}"/f"bai_{n:02}"/"job.json")
                 write(dest,job_for(lesson))
                 row["exported"] = True
             rows.append(row)
