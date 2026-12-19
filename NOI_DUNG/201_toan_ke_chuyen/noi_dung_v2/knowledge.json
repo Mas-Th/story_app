@@ -1,0 +1,929 @@
+{
+  "version": 1,
+  "grades": [
+    {
+      "grade": 1,
+      "lessons": [
+        {
+          "lesson": 2,
+          "title": "Đếm đến 100",
+          "definition": "Số đếm cho biết có bao nhiêu vật.",
+          "example": "23 = 20 + 3",
+          "visual": "Hai bó mười que và ba que lẻ.",
+          "review": "pending"
+        },
+        {
+          "lesson": 3,
+          "title": "So sánh số",
+          "definition": "Số lớn hơn nằm sau số nhỏ hơn khi đếm.",
+          "example": "7 > 5",
+          "visual": "Ghép đôi bảy và năm viên bi.",
+          "review": "pending"
+        },
+        {
+          "lesson": 4,
+          "title": "Phép trừ",
+          "definition": "Phép trừ giúp tìm số còn lại khi bớt một phần.",
+          "example": "8 − 3 = 5",
+          "visual": "Bớt ba trong tám quả.",
+          "review": "pending"
+        },
+        {
+          "lesson": 5,
+          "title": "Chục và đơn vị",
+          "definition": "Một chục gồm mười đơn vị.",
+          "example": "46 = 40 + 6",
+          "visual": "Bốn bó mười và sáu que.",
+          "review": "pending"
+        },
+        {
+          "lesson": 6,
+          "title": "Cộng không nhớ",
+          "definition": "Cộng các đơn vị rồi các chục khi tổng mỗi hàng nhỏ hơn mười.",
+          "example": "23 + 14 = 37",
+          "visual": "Hai cột chục và đơn vị.",
+          "review": "pending"
+        },
+        {
+          "lesson": 7,
+          "title": "Trừ không nhớ",
+          "definition": "Trừ từng hàng khi chữ số hàng trên không nhỏ hơn hàng dưới.",
+          "example": "48 − 25 = 23",
+          "visual": "Hai cột chục và đơn vị.",
+          "review": "pending"
+        },
+        {
+          "lesson": 8,
+          "title": "Nhận biết hình phẳng",
+          "definition": "Hình tam giác có ba cạnh, hình vuông có bốn cạnh bằng nhau và bốn góc vuông.",
+          "example": "3 cạnh",
+          "visual": "Tô ba cạnh tam giác.",
+          "review": "pending"
+        },
+        {
+          "lesson": 9,
+          "title": "Đo độ dài",
+          "definition": "Đo bằng thước từ vạch không đến đầu kia của vật.",
+          "example": "5 cm",
+          "visual": "Bút từ vạch 0 đến 5.",
+          "review": "pending"
+        },
+        {
+          "lesson": 10,
+          "title": "Đọc giờ đúng",
+          "definition": "Khi kim phút chỉ số 12, kim giờ chỉ giờ đúng.",
+          "example": "7 giờ",
+          "visual": "Đồng hồ kim phút ở 12, kim giờ ở 7.",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "grade": 2,
+      "lessons": [
+        {
+          "lesson": 2,
+          "title": "Phép chia",
+          "definition": "Chia đều là phân một nhóm thành các phần có số lượng bằng nhau.",
+          "example": "12 : 3 = 4",
+          "visual": "Chia 12 quả vào 3 đĩa.",
+          "review": "pending"
+        },
+        {
+          "lesson": 3,
+          "title": "Bảng nhân 2",
+          "definition": "Nhân hai với số tự nhiên là cộng số hai nhiều lần tương ứng.",
+          "example": "2 × 5 = 10",
+          "visual": "Năm nhóm hai chấm.",
+          "review": "pending"
+        },
+        {
+          "lesson": 4,
+          "title": "Bảng nhân 5",
+          "definition": "Nhân năm với số tự nhiên là cộng số năm nhiều lần tương ứng.",
+          "example": "5 × 3 = 15",
+          "visual": "Ba nhóm năm chấm.",
+          "review": "pending"
+        },
+        {
+          "lesson": 5,
+          "title": "Số đến 1000",
+          "definition": "Mười chục tạo thành một trăm.",
+          "example": "352 = 300 + 50 + 2",
+          "visual": "Khối trăm, thanh chục, ô đơn vị.",
+          "review": "pending"
+        },
+        {
+          "lesson": 6,
+          "title": "Cộng có nhớ",
+          "definition": "Mười đơn vị đổi thành một chục khi cộng.",
+          "example": "27 + 15 = 42",
+          "visual": "Đổi 12 đơn vị thành một chục và hai đơn vị.",
+          "review": "pending"
+        },
+        {
+          "lesson": 7,
+          "title": "Trừ có nhớ",
+          "definition": "Có thể đổi một chục thành mười đơn vị để trừ.",
+          "example": "42 − 17 = 25",
+          "visual": "Đổi một chục rồi bớt bảy đơn vị.",
+          "review": "pending"
+        },
+        {
+          "lesson": 8,
+          "title": "Độ dài đường gấp khúc",
+          "definition": "Độ dài đường gấp khúc bằng tổng độ dài các đoạn của nó.",
+          "example": "3 + 4 + 2 = 9 cm",
+          "visual": "Ba đoạn nối tiếp ghi số đo.",
+          "review": "pending"
+        },
+        {
+          "lesson": 9,
+          "title": "Đơn vị khối lượng",
+          "definition": "Ki-lô-gam là một đơn vị đo khối lượng.",
+          "example": "2 kg + 3 kg = 5 kg",
+          "visual": "Cân hai túi hàng.",
+          "review": "pending"
+        },
+        {
+          "lesson": 10,
+          "title": "Đọc đồng hồ",
+          "definition": "Một giờ có sáu mươi phút.",
+          "example": "7 giờ 30 phút",
+          "visual": "Kim phút ở 6, kim giờ giữa 7 và 8.",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "grade": 3,
+      "lessons": [
+        {
+          "lesson": 2,
+          "title": "Chia có dư",
+          "definition": "Số dư không âm và nhỏ hơn số chia dương.",
+          "example": "17 = 5 × 3 + 2",
+          "visual": "Năm nhóm ba và hai vật dư.",
+          "review": "pending"
+        },
+        {
+          "lesson": 3,
+          "title": "Một phần mấy",
+          "definition": "Một phần ba là một trong ba phần bằng nhau của một toàn thể.",
+          "example": "1/3",
+          "visual": "Chia thanh thành ba phần bằng nhau.",
+          "review": "pending"
+        },
+        {
+          "lesson": 4,
+          "title": "Chu vi hình chữ nhật",
+          "definition": "Chu vi là tổng độ dài các cạnh; hình chữ nhật có hai cặp cạnh đối bằng nhau.",
+          "example": "(6 + 4) × 2 = 20 cm",
+          "visual": "Hình chữ nhật 6 cm và 4 cm.",
+          "review": "pending"
+        },
+        {
+          "lesson": 5,
+          "title": "Diện tích hình vuông",
+          "definition": "Diện tích hình vuông bằng cạnh nhân cạnh.",
+          "example": "4 × 4 = 16 cm²",
+          "visual": "Lưới 4 hàng 4 cột.",
+          "review": "pending"
+        },
+        {
+          "lesson": 6,
+          "title": "Số đến 100000",
+          "definition": "Giá trị chữ số phụ thuộc vị trí của nó.",
+          "example": "23456 = 20000 + 3000 + 400 + 50 + 6",
+          "visual": "Bảng năm hàng số.",
+          "review": "pending"
+        },
+        {
+          "lesson": 7,
+          "title": "Gấp một số lên nhiều lần",
+          "definition": "Muốn gấp một số lên nhiều lần, nhân số đó với số lần.",
+          "example": "4 × 3 = 12",
+          "visual": "Ba nhóm bốn vật.",
+          "review": "pending"
+        },
+        {
+          "lesson": 8,
+          "title": "Giảm một số đi nhiều lần",
+          "definition": "Muốn giảm một số đi một số lần khác không, chia số đó cho số lần.",
+          "example": "18 : 3 = 6",
+          "visual": "Chia 18 thành ba nhóm bằng nhau.",
+          "review": "pending"
+        },
+        {
+          "lesson": 9,
+          "title": "Góc vuông",
+          "definition": "Góc vuông có độ lớn bằng góc tạo bởi hai cạnh kề hình vuông.",
+          "example": "Góc vuông",
+          "visual": "Đặt ê ke vào góc.",
+          "review": "pending"
+        },
+        {
+          "lesson": 10,
+          "title": "Bảng số liệu",
+          "definition": "Bảng số liệu sắp xếp các giá trị để dễ đọc và so sánh.",
+          "example": "5 + 3 = 8",
+          "visual": "Bảng táo 5, lê 3.",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "grade": 4,
+      "lessons": [
+        {
+          "lesson": 2,
+          "title": "Phân số bằng nhau",
+          "definition": "Hai phân số bằng nhau biểu diễn cùng một giá trị.",
+          "example": "1/2 = 2/4",
+          "visual": "Hai thanh bằng nhau chia 2 và 4 phần.",
+          "review": "pending"
+        },
+        {
+          "lesson": 3,
+          "title": "Rút gọn phân số",
+          "definition": "Chia cả tử và mẫu cho cùng một ước chung lớn hơn một giữ nguyên giá trị.",
+          "example": "6/8 = 3/4",
+          "visual": "Ghép từng cặp phần tám.",
+          "review": "pending"
+        },
+        {
+          "lesson": 4,
+          "title": "So sánh phân số",
+          "definition": "Với cùng mẫu dương, phân số có tử lớn hơn thì lớn hơn.",
+          "example": "3/5 > 2/5",
+          "visual": "Hai thanh chia năm phần.",
+          "review": "pending"
+        },
+        {
+          "lesson": 5,
+          "title": "Cộng phân số",
+          "definition": "Cộng hai phân số cùng mẫu bằng cách cộng tử và giữ mẫu.",
+          "example": "2/7 + 3/7 = 5/7",
+          "visual": "Thanh bảy phần.",
+          "review": "pending"
+        },
+        {
+          "lesson": 6,
+          "title": "Trừ phân số",
+          "definition": "Trừ hai phân số cùng mẫu bằng cách trừ tử và giữ mẫu.",
+          "example": "5/8 − 2/8 = 3/8",
+          "visual": "Bỏ hai phần trong năm phần tô.",
+          "review": "pending"
+        },
+        {
+          "lesson": 7,
+          "title": "Nhân phân số",
+          "definition": "Nhân tử với tử và mẫu với mẫu.",
+          "example": "2/3 × 3/4 = 1/2",
+          "visual": "Lưới 3 × 4 tô phần giao.",
+          "review": "pending"
+        },
+        {
+          "lesson": 8,
+          "title": "Chia phân số",
+          "definition": "Chia cho phân số khác không bằng cách nhân với phân số đảo ngược.",
+          "example": "2/3 : 1/3 = 2",
+          "visual": "Hai đoạn một phần ba.",
+          "review": "pending"
+        },
+        {
+          "lesson": 9,
+          "title": "Góc và số đo góc",
+          "definition": "Độ là đơn vị đo góc; góc vuông có số đo 90 độ.",
+          "example": "90°",
+          "visual": "Thước đo góc.",
+          "review": "pending"
+        },
+        {
+          "lesson": 10,
+          "title": "Hai đường thẳng song song",
+          "definition": "Hai đường thẳng phân biệt trong mặt phẳng không có điểm chung là song song.",
+          "example": "a ∥ b",
+          "visual": "Hai đường thẳng kéo dài không giao nhau.",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "grade": 5,
+      "lessons": [
+        {
+          "lesson": 2,
+          "title": "Số thập phân",
+          "definition": "Chữ số ngay sau dấu phẩy chỉ phần mười.",
+          "example": "2,3 = 2 + 3/10",
+          "visual": "Hai thanh nguyên và ba phần mười.",
+          "review": "pending"
+        },
+        {
+          "lesson": 3,
+          "title": "So sánh số thập phân",
+          "definition": "So sánh phần nguyên rồi lần lượt các hàng thập phân từ trái sang phải.",
+          "example": "2,35 > 2,3",
+          "visual": "Bảng hàng với 2,30.",
+          "review": "pending"
+        },
+        {
+          "lesson": 4,
+          "title": "Cộng số thập phân",
+          "definition": "Đặt các dấu phẩy thẳng cột rồi cộng theo hàng.",
+          "example": "2,5 + 1,25 = 3,75",
+          "visual": "Cột đơn vị, phần mười, phần trăm.",
+          "review": "pending"
+        },
+        {
+          "lesson": 5,
+          "title": "Nhân số thập phân",
+          "definition": "Tích có thể tính như số tự nhiên rồi đặt dấu phẩy theo tổng số chữ số thập phân của hai thừa số.",
+          "example": "1,2 × 0,3 = 0,36",
+          "visual": "Lưới diện tích.",
+          "review": "pending"
+        },
+        {
+          "lesson": 6,
+          "title": "Chia số thập phân",
+          "definition": "Nhân cả số bị chia và số chia với cùng lũy thừa của mười không đổi thương.",
+          "example": "4,8 : 0,6 = 8",
+          "visual": "Đổi thành 48 : 6.",
+          "review": "pending"
+        },
+        {
+          "lesson": 7,
+          "title": "Diện tích tam giác",
+          "definition": "Diện tích bằng nửa tích đáy và chiều cao tương ứng.",
+          "example": "6 × 4 : 2 = 12 cm²",
+          "visual": "Ghép hai tam giác bằng nhau thành hình bình hành.",
+          "review": "pending"
+        },
+        {
+          "lesson": 8,
+          "title": "Diện tích hình thang",
+          "definition": "Diện tích bằng nửa tổng hai đáy nhân chiều cao.",
+          "example": "(8 + 4) × 3 : 2 = 18 cm²",
+          "visual": "Ghép hai hình thang thành hình bình hành.",
+          "review": "pending"
+        },
+        {
+          "lesson": 9,
+          "title": "Thể tích hình hộp chữ nhật",
+          "definition": "Thể tích bằng tích chiều dài, chiều rộng và chiều cao cùng đơn vị.",
+          "example": "4 × 3 × 2 = 24 cm³",
+          "visual": "Hai lớp 12 khối lập phương.",
+          "review": "pending"
+        },
+        {
+          "lesson": 10,
+          "title": "Vận tốc",
+          "definition": "Vận tốc trung bình theo quãng đường bằng quãng đường chia thời gian.",
+          "example": "60 : 2 = 30 km/h",
+          "visual": "Xe đi 60 km trong 2 giờ.",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "grade": 6,
+      "lessons": [
+        {
+          "lesson": 2,
+          "title": "Tập hợp",
+          "definition": "Tập hợp là một nhóm đối tượng xác định; mỗi đối tượng là một phần tử.",
+          "example": "2 ∈ {1, 2, 3}",
+          "visual": "Vòng chứa ba số.",
+          "review": "pending"
+        },
+        {
+          "lesson": 3,
+          "title": "Số nguyên tố",
+          "definition": "Số tự nhiên lớn hơn một có đúng hai ước dương là một và chính nó.",
+          "example": "7 là số nguyên tố",
+          "visual": "Thử các cặp ước của 7.",
+          "review": "pending"
+        },
+        {
+          "lesson": 4,
+          "title": "Ước và bội",
+          "definition": "Nếu a chia hết cho b khác không thì b là ước của a và a là bội của b.",
+          "example": "12 = 3 × 4",
+          "visual": "Xếp 12 ô thành 3 hàng.",
+          "review": "pending"
+        },
+        {
+          "lesson": 5,
+          "title": "Ước chung lớn nhất",
+          "definition": "Ước chung lớn nhất của hai số nguyên dương là ước chung dương lớn nhất.",
+          "example": "ƯCLN(12,18) = 6",
+          "visual": "Liệt kê hai tập ước.",
+          "review": "pending"
+        },
+        {
+          "lesson": 6,
+          "title": "Bội chung nhỏ nhất",
+          "definition": "Bội chung nhỏ nhất của hai số nguyên dương là bội chung dương nhỏ nhất.",
+          "example": "BCNN(4,6) = 12",
+          "visual": "Hai dãy bội.",
+          "review": "pending"
+        },
+        {
+          "lesson": 7,
+          "title": "So sánh số nguyên",
+          "definition": "Trên trục số ngang hướng sang phải, số bên phải lớn hơn.",
+          "example": "−2 > −5",
+          "visual": "Trục số đánh dấu hai điểm.",
+          "review": "pending"
+        },
+        {
+          "lesson": 8,
+          "title": "Phân số",
+          "definition": "Phân số có dạng a/b với a,b nguyên và b khác không.",
+          "example": "−3/4",
+          "visual": "Trục số chia phần tư.",
+          "review": "pending"
+        },
+        {
+          "lesson": 9,
+          "title": "Trục đối xứng",
+          "definition": "Trục đối xứng là đường thẳng mà phép đối xứng qua nó giữ nguyên hình.",
+          "example": "Trục đối xứng",
+          "visual": "Gấp hình chữ nhật theo đường giữa.",
+          "review": "pending"
+        },
+        {
+          "lesson": 10,
+          "title": "Xác suất thực nghiệm",
+          "definition": "Tần suất thực nghiệm bằng số lần sự kiện xảy ra chia tổng số lần thử.",
+          "example": "7/20 = 35%",
+          "visual": "Bảng 20 lần thử, 7 lần thành công.",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "grade": 7,
+      "lessons": [
+        {
+          "lesson": 2,
+          "title": "Số hữu tỉ",
+          "definition": "Số hữu tỉ viết được dưới dạng a/b với a,b nguyên và b khác không.",
+          "example": "0,75 = 3/4",
+          "visual": "Trục số và phân số.",
+          "review": "pending"
+        },
+        {
+          "lesson": 3,
+          "title": "Giá trị tuyệt đối",
+          "definition": "Giá trị tuyệt đối là khoảng cách từ điểm biểu diễn số đến gốc trên trục số.",
+          "example": "|−4| = 4",
+          "visual": "Trục số từ −4 đến 0.",
+          "review": "pending"
+        },
+        {
+          "lesson": 4,
+          "title": "Số vô tỉ",
+          "definition": "Số vô tỉ là số thực không viết được thành tỉ số hai số nguyên.",
+          "example": "√2",
+          "visual": "Đường chéo hình vuông cạnh 1.",
+          "review": "pending"
+        },
+        {
+          "lesson": 5,
+          "title": "Tỉ lệ thức",
+          "definition": "Tỉ lệ thức là đẳng thức giữa hai tỉ số.",
+          "example": "2/3 = 4/6",
+          "visual": "Hai nhóm có cùng tỉ số.",
+          "review": "pending"
+        },
+        {
+          "lesson": 6,
+          "title": "Đại lượng tỉ lệ nghịch",
+          "definition": "Hai đại lượng tỉ lệ nghịch khi tích của chúng bằng một hằng số khác không.",
+          "example": "xy = 12",
+          "visual": "Bảng cặp (2,6), (3,4).",
+          "review": "pending"
+        },
+        {
+          "lesson": 7,
+          "title": "Tổng góc tam giác",
+          "definition": "Tổng số đo ba góc trong một tam giác bằng 180 độ.",
+          "example": "50° + 60° + 70° = 180°",
+          "visual": "Tam giác ba góc ghi số đo.",
+          "review": "pending"
+        },
+        {
+          "lesson": 8,
+          "title": "Hai tam giác bằng nhau",
+          "definition": "Hai tam giác bằng nhau có các cạnh và góc tương ứng bằng nhau.",
+          "example": "AB = DE",
+          "visual": "Hai tam giác chồng khít.",
+          "review": "pending"
+        },
+        {
+          "lesson": 9,
+          "title": "Biểu thức đại số",
+          "definition": "Biểu thức đại số có thể chứa số, biến và phép toán.",
+          "example": "2x + 3; x = 4 → 11",
+          "visual": "Thay x bằng 4.",
+          "review": "pending"
+        },
+        {
+          "lesson": 10,
+          "title": "Xác suất biến cố",
+          "definition": "Với các kết quả đồng khả năng hữu hạn, xác suất bằng số kết quả thuận lợi chia tổng số kết quả.",
+          "example": "1/6",
+          "visual": "Xúc xắc cân đối, mặt 6.",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "grade": 8,
+      "lessons": [
+        {
+          "lesson": 2,
+          "title": "Đơn thức",
+          "definition": "Đơn thức là biểu thức gồm một số, một biến hoặc tích các số và biến với số mũ nguyên không âm.",
+          "example": "3x²y",
+          "visual": "Tách hệ số và phần biến.",
+          "review": "pending"
+        },
+        {
+          "lesson": 3,
+          "title": "Đa thức",
+          "definition": "Đa thức là tổng các đơn thức.",
+          "example": "x² + 2x + 1",
+          "visual": "Ba hạng tử.",
+          "review": "pending"
+        },
+        {
+          "lesson": 4,
+          "title": "Hằng đẳng thức bình phương tổng",
+          "definition": "Bình phương một tổng bằng bình phương số thứ nhất cộng hai lần tích rồi cộng bình phương số thứ hai.",
+          "example": "(a+b)² = a²+2ab+b²",
+          "visual": "Chia hình vuông cạnh a+b với a,b dương.",
+          "review": "pending"
+        },
+        {
+          "lesson": 5,
+          "title": "Hiệu hai bình phương",
+          "definition": "Hiệu hai bình phương bằng tích tổng và hiệu.",
+          "example": "a²−b² = (a−b)(a+b)",
+          "visual": "Biến đổi diện tích với a>b>0.",
+          "review": "pending"
+        },
+        {
+          "lesson": 6,
+          "title": "Phân thức đại số",
+          "definition": "Phân thức có dạng A/B với A,B là đa thức và B không là đa thức không.",
+          "example": "(x+1)/(x−2), x ≠ 2",
+          "visual": "Tô mẫu và điều kiện.",
+          "review": "pending"
+        },
+        {
+          "lesson": 7,
+          "title": "Định lý Thalès",
+          "definition": "Đường thẳng song song một cạnh tam giác và cắt hai cạnh còn lại tạo các đoạn tương ứng tỉ lệ.",
+          "example": "AD/AB = AE/AC",
+          "visual": "D thuộc AB, E thuộc AC, DE song song BC.",
+          "review": "pending"
+        },
+        {
+          "lesson": 8,
+          "title": "Tam giác đồng dạng",
+          "definition": "Hai tam giác đồng dạng có góc tương ứng bằng nhau và cạnh tương ứng tỉ lệ.",
+          "example": "3/6 = 4/8 = 5/10",
+          "visual": "Hai tam giác vuông cạnh 3,4,5 và 6,8,10.",
+          "review": "pending"
+        },
+        {
+          "lesson": 9,
+          "title": "Hàm số bậc nhất",
+          "definition": "Hàm số bậc nhất có dạng y=ax+b với a khác không.",
+          "example": "y=2x+1",
+          "visual": "Đường thẳng qua (0,1) và (1,3).",
+          "review": "pending"
+        },
+        {
+          "lesson": 10,
+          "title": "Phương trình bậc nhất",
+          "definition": "Phương trình bậc nhất một ẩn có dạng ax+b=0 với a khác không.",
+          "example": "2x−6=0 → x=3",
+          "visual": "Cân bằng hai vế.",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "lessons": [
+        {
+          "lesson": 2,
+          "title": "Căn bậc hai",
+          "definition": "Căn bậc hai số học của số không âm là số không âm có bình phương bằng số đó.",
+          "example": "√49 = 7",
+          "visual": "Hình vuông diện tích 49.",
+          "review": "pending"
+        },
+        {
+          "lesson": 3,
+          "title": "Căn bậc ba",
+          "definition": "Căn bậc ba của a là số thực có lập phương bằng a.",
+          "example": "∛(−8) = −2",
+          "visual": "Phép nhân ba thừa số −2.",
+          "review": "pending"
+        },
+        {
+          "lesson": 4,
+          "title": "Phương trình bậc hai",
+          "definition": "Phương trình bậc hai một ẩn có dạng ax²+bx+c=0 với a khác không.",
+          "example": "x²−9=0 → x=±3",
+          "visual": "Hai giao điểm với trục hoành.",
+          "review": "pending"
+        },
+        {
+          "lesson": 5,
+          "title": "Hệ thức Viète",
+          "definition": "Nếu phương trình bậc hai có hai nghiệm thực, tổng nghiệm bằng −b/a và tích bằng c/a.",
+          "example": "x²−5x+6=0; 2+3=5; 2×3=6",
+          "visual": "Hai nghiệm 2 và 3.",
+          "review": "pending"
+        },
+        {
+          "lesson": 6,
+          "title": "Hàm số y=ax²",
+          "definition": "Với a khác không, đồ thị y=ax² là parabol có đỉnh tại gốc tọa độ.",
+          "example": "y=2x²",
+          "visual": "Vẽ các điểm x=−2,−1,0,1,2.",
+          "review": "pending"
+        },
+        {
+          "lesson": 7,
+          "title": "Tỉ số lượng giác góc nhọn",
+          "definition": "Sin của góc nhọn trong tam giác vuông bằng cạnh đối chia cạnh huyền.",
+          "example": "sin A=3/5",
+          "visual": "Tam giác vuông cạnh 3,4,5 với cạnh đối A dài 3.",
+          "review": "pending"
+        },
+        {
+          "lesson": 8,
+          "title": "Đường tròn",
+          "definition": "Đường tròn tâm O bán kính R dương gồm các điểm cách O đúng R.",
+          "example": "OM=R",
+          "visual": "Quay bán kính quanh tâm.",
+          "review": "pending"
+        },
+        {
+          "lesson": 9,
+          "title": "Góc nội tiếp",
+          "definition": "Góc nội tiếp có đỉnh trên đường tròn và hai cạnh chứa hai dây; số đo bằng nửa số đo cung bị chắn.",
+          "example": "Cung 100° → góc 50°",
+          "visual": "Góc nội tiếp chắn cung 100 độ không chứa đỉnh.",
+          "review": "pending"
+        },
+        {
+          "lesson": 10,
+          "title": "Tần số tương đối",
+          "definition": "Tần số tương đối bằng tần số chia tổng số quan sát.",
+          "example": "8/20=40%",
+          "visual": "Bảng 20 quan sát, 8 thuộc nhóm.",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "lessons": [
+        {
+          "lesson": 2,
+          "title": "Mệnh đề",
+          "definition": "Mệnh đề là câu khẳng định có giá trị đúng hoặc sai xác định.",
+          "example": "2+3=5",
+          "visual": "Phân biệt câu hỏi và khẳng định.",
+          "review": "pending"
+        },
+        {
+          "lesson": 3,
+          "title": "Tập hợp và phép toán",
+          "definition": "Giao hai tập hợp gồm các phần tử thuộc cả hai tập.",
+          "example": "{1,2} ∩ {2,3} = {2}",
+          "visual": "Sơ đồ Venn.",
+          "review": "pending"
+        },
+        {
+          "lesson": 4,
+          "title": "Bất phương trình bậc nhất hai ẩn",
+          "definition": "Bất phương trình bậc nhất hai ẩn có dạng ax+by+c lớn hơn hoặc nhỏ hơn không, có thể kèm dấu bằng, với a,b không đồng thời bằng không.",
+          "example": "x+y≤4",
+          "visual": "Tô nửa mặt phẳng chứa gốc, kể cả biên.",
+          "review": "pending"
+        },
+        {
+          "lesson": 5,
+          "title": "Vectơ",
+          "definition": "Vectơ là đoạn thẳng có hướng.",
+          "example": "AB⃗",
+          "visual": "Mũi tên từ A đến B.",
+          "review": "pending"
+        },
+        {
+          "lesson": 6,
+          "title": "Tích vô hướng",
+          "definition": "Tích vô hướng hai vectơ khác không bằng tích độ dài nhân cosin góc giữa chúng; nếu có vectơ không thì bằng không.",
+          "example": "3×4×cos 60°=6",
+          "visual": "Hai vectơ dài 3 và 4 tạo góc 60 độ.",
+          "review": "pending"
+        },
+        {
+          "lesson": 7,
+          "title": "Hệ thức lượng tam giác",
+          "definition": "Định lý cosin liên hệ một cạnh với hai cạnh còn lại và góc xen giữa.",
+          "example": "a²=b²+c²−2bc cos A",
+          "visual": "Tam giác với A đối diện a.",
+          "review": "pending"
+        },
+        {
+          "lesson": 8,
+          "title": "Phương trình đường thẳng",
+          "definition": "Phương trình tổng quát đường thẳng trong mặt phẳng có dạng ax+by+c=0 với a,b không đồng thời bằng không.",
+          "example": "x+y−3=0",
+          "visual": "Đường qua (0,3), (3,0).",
+          "review": "pending"
+        },
+        {
+          "lesson": 9,
+          "title": "Quy tắc đếm",
+          "definition": "Nếu một công việc có m cách thực hiện bước đầu và mỗi cách có n cách thực hiện bước sau thì có mn cách.",
+          "example": "3×2=6",
+          "visual": "Cây lựa chọn ba áo, hai quần.",
+          "review": "pending"
+        },
+        {
+          "lesson": 10,
+          "title": "Xác suất cổ điển",
+          "definition": "Trong không gian mẫu hữu hạn đồng khả năng, xác suất biến cố bằng số phần tử biến cố chia số phần tử không gian mẫu.",
+          "example": "3/6=1/2",
+          "visual": "Xúc xắc cân đối, các mặt chẵn.",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "lessons": [
+        {
+          "lesson": 2,
+          "title": "Góc lượng giác",
+          "definition": "Góc lượng giác có chiều quay; một vòng dương bằng 360 độ hay 2π radian.",
+          "example": "180°=π rad",
+          "visual": "Nửa vòng ngược chiều kim đồng hồ.",
+          "review": "pending"
+        },
+        {
+          "lesson": 3,
+          "title": "Hàm số sin",
+          "definition": "Sin của góc là tung độ điểm tương ứng trên đường tròn lượng giác.",
+          "example": "sin(π/2)=1",
+          "visual": "Đường tròn đơn vị.",
+          "review": "pending"
+        },
+        {
+          "lesson": 4,
+          "title": "Phương trình lượng giác cơ bản",
+          "definition": "Nghiệm sin x=0 là mọi bội nguyên của π.",
+          "example": "x=kπ, k∈ℤ",
+          "visual": "Các giao điểm đồ thị sin với trục hoành.",
+          "review": "pending"
+        },
+        {
+          "lesson": 5,
+          "title": "Cấp số cộng",
+          "definition": "Cấp số cộng có hiệu hai số hạng liên tiếp không đổi.",
+          "example": "2,5,8,11; d=3",
+          "visual": "Các bước đều trên trục số.",
+          "review": "pending"
+        },
+        {
+          "lesson": 6,
+          "title": "Cấp số nhân",
+          "definition": "Cấp số nhân có mỗi số hạng sau bằng số hạng trước nhân một hằng số.",
+          "example": "2,6,18,54; q=3",
+          "visual": "Các nhóm tăng gấp ba.",
+          "review": "pending"
+        },
+        {
+          "lesson": 7,
+          "title": "Giới hạn dãy số",
+          "definition": "Dãy hội tụ về L nếu các số hạng đủ xa có thể gần L tùy ý.",
+          "example": "lim 1/n=0",
+          "visual": "Các điểm 1/n tiến về 0.",
+          "review": "pending"
+        },
+        {
+          "lesson": 8,
+          "title": "Hàm số liên tục",
+          "definition": "Hàm số liên tục tại điểm nếu xác định tại điểm và giới hạn tại đó bằng giá trị hàm.",
+          "example": "lim x→2 x²=4",
+          "visual": "Parabol qua (2,4).",
+          "review": "pending"
+        },
+        {
+          "lesson": 9,
+          "title": "Hàm số mũ và logarit",
+          "definition": "Logarit cơ số a của b là số mũ để a lũy thừa số đó bằng b, với a dương khác một và b dương.",
+          "example": "log₂8=3",
+          "visual": "Liên kết 2³=8.",
+          "review": "pending"
+        },
+        {
+          "lesson": 10,
+          "title": "Đường thẳng vuông góc mặt phẳng",
+          "definition": "Đường thẳng vuông góc mặt phẳng nếu vuông góc với mọi đường thẳng trong mặt phẳng đó.",
+          "example": "d ⟂ (P)",
+          "visual": "Đường thẳng đứng qua giao điểm hai đường vuông góc trong mặt phẳng.",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "lessons": [
+        {
+          "lesson": 2,
+          "title": "Tính đơn điệu",
+          "definition": "Hàm đồng biến trên khoảng nếu x₁<x₂ kéo theo f(x₁)<f(x₂).",
+          "example": "f(x)=2x+1",
+          "visual": "Đường thẳng tăng.",
+          "review": "pending"
+        },
+        {
+          "lesson": 3,
+          "title": "Cực trị hàm số",
+          "definition": "Cực tiểu địa phương tại x₀ nếu giá trị tại đó nhỏ hơn các giá trị lân cận khác x₀.",
+          "example": "f(x)=x²; x₀=0",
+          "visual": "Parabol có đáy tại gốc.",
+          "review": "pending"
+        },
+        {
+          "lesson": 4,
+          "title": "Tiệm cận",
+          "definition": "Đường y=L là tiệm cận ngang nếu hàm tiến tới L khi x tiến tới dương hoặc âm vô cực.",
+          "example": "y=0 của f(x)=1/x",
+          "visual": "Hai nhánh hyperbol.",
+          "review": "pending"
+        },
+        {
+          "lesson": 5,
+          "title": "Giá trị lớn nhất nhỏ nhất",
+          "definition": "Giá trị lớn nhất là giá trị hàm đạt được và không nhỏ hơn mọi giá trị trên miền xét; nhỏ nhất tương tự.",
+          "example": "x² trên [−1,2]: min=0, max=4",
+          "visual": "Đồ thị đoạn giới hạn.",
+          "review": "pending"
+        },
+        {
+          "lesson": 6,
+          "title": "Nguyên hàm",
+          "definition": "F là nguyên hàm của f trên khoảng nếu F′=f trên khoảng đó.",
+          "example": "∫2x dx=x²+C",
+          "visual": "Liên kết đạo hàm và nguyên hàm.",
+          "review": "pending"
+        },
+        {
+          "lesson": 7,
+          "title": "Tích phân xác định",
+          "definition": "Nếu f liên tục trên [a,b] và F là nguyên hàm thì tích phân từ a đến b bằng F(b)−F(a).",
+          "example": "∫₀² 2x dx=4",
+          "visual": "Tam giác dưới đồ thị.",
+          "review": "pending"
+        },
+        {
+          "lesson": 8,
+          "title": "Diện tích hình phẳng",
+          "definition": "Diện tích giữa hai đồ thị liên tục trên đoạn bằng tích phân trị tuyệt đối hiệu hai hàm.",
+          "example": "∫₀² x dx=2",
+          "visual": "Tô miền giữa y=x và y=0.",
+          "review": "pending"
+        },
+        {
+          "lesson": 9,
+          "title": "Vectơ trong không gian",
+          "definition": "Vectơ trong hệ tọa độ không gian có ba thành phần theo ba trục.",
+          "example": "AB⃗=(2,3,4) nếu A=(0,0,0), B=(2,3,4)",
+          "visual": "Ba trục và mũi tên.",
+          "review": "pending"
+        },
+        {
+          "lesson": 10,
+          "title": "Xác suất có điều kiện",
+          "definition": "Xác suất A khi biết B xảy ra bằng P(A giao B) chia P(B), với P(B)>0.",
+          "example": "P(A|B)=P(A∩B)/P(B)",
+          "visual": "Sơ đồ Venn giới hạn trong B.",
+          "review": "pending"
+        }
+      ]
+    }
+  ]
+}
