@@ -1,0 +1,727 @@
+{
+  "version": 1,
+  "series": "201_toan_ke_chuyen",
+  "status": "draft_pending_curriculum_review",
+  "grades": [
+    {
+      "grade": 1,
+      "existing": "bai_01",
+      "planned": [
+        {
+          "lesson": 2,
+          "id": "toan201-l01-b02",
+          "title": "Đếm đến 100",
+          "status": "planned"
+        },
+        {
+          "lesson": 3,
+          "id": "toan201-l01-b03",
+          "title": "So sánh số",
+          "status": "planned"
+        },
+        {
+          "lesson": 4,
+          "id": "toan201-l01-b04",
+          "title": "Phép trừ",
+          "status": "planned"
+        },
+        {
+          "lesson": 5,
+          "id": "toan201-l01-b05",
+          "title": "Chục và đơn vị",
+          "status": "planned"
+        },
+        {
+          "lesson": 6,
+          "id": "toan201-l01-b06",
+          "title": "Cộng không nhớ",
+          "status": "planned"
+        },
+        {
+          "lesson": 7,
+          "id": "toan201-l01-b07",
+          "title": "Trừ không nhớ",
+          "status": "planned"
+        },
+        {
+          "lesson": 8,
+          "id": "toan201-l01-b08",
+          "title": "Nhận biết hình phẳng",
+          "status": "planned"
+        },
+        {
+          "lesson": 9,
+          "id": "toan201-l01-b09",
+          "title": "Đo độ dài",
+          "status": "planned"
+        },
+        {
+          "lesson": 10,
+          "id": "toan201-l01-b10",
+          "title": "Đọc giờ đúng",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "grade": 2,
+      "existing": "bai_01",
+      "planned": [
+        {
+          "lesson": 2,
+          "id": "toan201-l02-b02",
+          "title": "Phép chia",
+          "status": "planned"
+        },
+        {
+          "lesson": 3,
+          "id": "toan201-l02-b03",
+          "title": "Bảng nhân 2",
+          "status": "planned"
+        },
+        {
+          "lesson": 4,
+          "id": "toan201-l02-b04",
+          "title": "Bảng nhân 5",
+          "status": "planned"
+        },
+        {
+          "lesson": 5,
+          "id": "toan201-l02-b05",
+          "title": "Số đến 1000",
+          "status": "planned"
+        },
+        {
+          "lesson": 6,
+          "id": "toan201-l02-b06",
+          "title": "Cộng có nhớ",
+          "status": "planned"
+        },
+        {
+          "lesson": 7,
+          "id": "toan201-l02-b07",
+          "title": "Trừ có nhớ",
+          "status": "planned"
+        },
+        {
+          "lesson": 8,
+          "id": "toan201-l02-b08",
+          "title": "Độ dài đường gấp khúc",
+          "status": "planned"
+        },
+        {
+          "lesson": 9,
+          "id": "toan201-l02-b09",
+          "title": "Đơn vị khối lượng",
+          "status": "planned"
+        },
+        {
+          "lesson": 10,
+          "id": "toan201-l02-b10",
+          "title": "Đọc đồng hồ",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "grade": 3,
+      "existing": "bai_01",
+      "planned": [
+        {
+          "lesson": 2,
+          "id": "toan201-l03-b02",
+          "title": "Chia có dư",
+          "status": "planned"
+        },
+        {
+          "lesson": 3,
+          "id": "toan201-l03-b03",
+          "title": "Một phần mấy",
+          "status": "planned"
+        },
+        {
+          "lesson": 4,
+          "id": "toan201-l03-b04",
+          "title": "Chu vi hình chữ nhật",
+          "status": "planned"
+        },
+        {
+          "lesson": 5,
+          "id": "toan201-l03-b05",
+          "title": "Diện tích hình vuông",
+          "status": "planned"
+        },
+        {
+          "lesson": 6,
+          "id": "toan201-l03-b06",
+          "title": "Số đến 100000",
+          "status": "planned"
+        },
+        {
+          "lesson": 7,
+          "id": "toan201-l03-b07",
+          "title": "Gấp một số lên nhiều lần",
+          "status": "planned"
+        },
+        {
+          "lesson": 8,
+          "id": "toan201-l03-b08",
+          "title": "Giảm một số đi nhiều lần",
+          "status": "planned"
+        },
+        {
+          "lesson": 9,
+          "id": "toan201-l03-b09",
+          "title": "Góc vuông",
+          "status": "planned"
+        },
+        {
+          "lesson": 10,
+          "id": "toan201-l03-b10",
+          "title": "Bảng số liệu",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "grade": 4,
+      "existing": "bai_01",
+      "planned": [
+        {
+          "lesson": 2,
+          "id": "toan201-l04-b02",
+          "title": "Phân số bằng nhau",
+          "status": "planned"
+        },
+        {
+          "lesson": 3,
+          "id": "toan201-l04-b03",
+          "title": "Rút gọn phân số",
+          "status": "planned"
+        },
+        {
+          "lesson": 4,
+          "id": "toan201-l04-b04",
+          "title": "So sánh phân số",
+          "status": "planned"
+        },
+        {
+          "lesson": 5,
+          "id": "toan201-l04-b05",
+          "title": "Cộng phân số",
+          "status": "planned"
+        },
+        {
+          "lesson": 6,
+          "id": "toan201-l04-b06",
+          "title": "Trừ phân số",
+          "status": "planned"
+        },
+        {
+          "lesson": 7,
+          "id": "toan201-l04-b07",
+          "title": "Nhân phân số",
+          "status": "planned"
+        },
+        {
+          "lesson": 8,
+          "id": "toan201-l04-b08",
+          "title": "Chia phân số",
+          "status": "planned"
+        },
+        {
+          "lesson": 9,
+          "id": "toan201-l04-b09",
+          "title": "Góc và số đo góc",
+          "status": "planned"
+        },
+        {
+          "lesson": 10,
+          "id": "toan201-l04-b10",
+          "title": "Hai đường thẳng song song",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "grade": 5,
+      "existing": "bai_01",
+      "planned": [
+        {
+          "lesson": 2,
+          "id": "toan201-l05-b02",
+          "title": "Số thập phân",
+          "status": "planned"
+        },
+        {
+          "lesson": 3,
+          "id": "toan201-l05-b03",
+          "title": "So sánh số thập phân",
+          "status": "planned"
+        },
+        {
+          "lesson": 4,
+          "id": "toan201-l05-b04",
+          "title": "Cộng số thập phân",
+          "status": "planned"
+        },
+        {
+          "lesson": 5,
+          "id": "toan201-l05-b05",
+          "title": "Nhân số thập phân",
+          "status": "planned"
+        },
+        {
+          "lesson": 6,
+          "id": "toan201-l05-b06",
+          "title": "Chia số thập phân",
+          "status": "planned"
+        },
+        {
+          "lesson": 7,
+          "id": "toan201-l05-b07",
+          "title": "Diện tích tam giác",
+          "status": "planned"
+        },
+        {
+          "lesson": 8,
+          "id": "toan201-l05-b08",
+          "title": "Diện tích hình thang",
+          "status": "planned"
+        },
+        {
+          "lesson": 9,
+          "id": "toan201-l05-b09",
+          "title": "Thể tích hình hộp chữ nhật",
+          "status": "planned"
+        },
+        {
+          "lesson": 10,
+          "id": "toan201-l05-b10",
+          "title": "Vận tốc",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "grade": 6,
+      "existing": "bai_01",
+      "planned": [
+        {
+          "lesson": 2,
+          "id": "toan201-l06-b02",
+          "title": "Tập hợp",
+          "status": "planned"
+        },
+        {
+          "lesson": 3,
+          "id": "toan201-l06-b03",
+          "title": "Số nguyên tố",
+          "status": "planned"
+        },
+        {
+          "lesson": 4,
+          "id": "toan201-l06-b04",
+          "title": "Ước và bội",
+          "status": "planned"
+        },
+        {
+          "lesson": 5,
+          "id": "toan201-l06-b05",
+          "title": "Ước chung lớn nhất",
+          "status": "planned"
+        },
+        {
+          "lesson": 6,
+          "id": "toan201-l06-b06",
+          "title": "Bội chung nhỏ nhất",
+          "status": "planned"
+        },
+        {
+          "lesson": 7,
+          "id": "toan201-l06-b07",
+          "title": "So sánh số nguyên",
+          "status": "planned"
+        },
+        {
+          "lesson": 8,
+          "id": "toan201-l06-b08",
+          "title": "Phân số",
+          "status": "planned"
+        },
+        {
+          "lesson": 9,
+          "id": "toan201-l06-b09",
+          "title": "Trục đối xứng",
+          "status": "planned"
+        },
+        {
+          "lesson": 10,
+          "id": "toan201-l06-b10",
+          "title": "Xác suất thực nghiệm",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "grade": 7,
+      "existing": "bai_01",
+      "planned": [
+        {
+          "lesson": 2,
+          "id": "toan201-l07-b02",
+          "title": "Số hữu tỉ",
+          "status": "planned"
+        },
+        {
+          "lesson": 3,
+          "id": "toan201-l07-b03",
+          "title": "Giá trị tuyệt đối",
+          "status": "planned"
+        },
+        {
+          "lesson": 4,
+          "id": "toan201-l07-b04",
+          "title": "Số vô tỉ",
+          "status": "planned"
+        },
+        {
+          "lesson": 5,
+          "id": "toan201-l07-b05",
+          "title": "Tỉ lệ thức",
+          "status": "planned"
+        },
+        {
+          "lesson": 6,
+          "id": "toan201-l07-b06",
+          "title": "Đại lượng tỉ lệ nghịch",
+          "status": "planned"
+        },
+        {
+          "lesson": 7,
+          "id": "toan201-l07-b07",
+          "title": "Tổng góc tam giác",
+          "status": "planned"
+        },
+        {
+          "lesson": 8,
+          "id": "toan201-l07-b08",
+          "title": "Hai tam giác bằng nhau",
+          "status": "planned"
+        },
+        {
+          "lesson": 9,
+          "id": "toan201-l07-b09",
+          "title": "Biểu thức đại số",
+          "status": "planned"
+        },
+        {
+          "lesson": 10,
+          "id": "toan201-l07-b10",
+          "title": "Xác suất biến cố",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "grade": 8,
+      "existing": "bai_01",
+      "planned": [
+        {
+          "lesson": 2,
+          "id": "toan201-l08-b02",
+          "title": "Đơn thức",
+          "status": "planned"
+        },
+        {
+          "lesson": 3,
+          "id": "toan201-l08-b03",
+          "title": "Đa thức",
+          "status": "planned"
+        },
+        {
+          "lesson": 4,
+          "id": "toan201-l08-b04",
+          "title": "Hằng đẳng thức bình phương tổng",
+          "status": "planned"
+        },
+        {
+          "lesson": 5,
+          "id": "toan201-l08-b05",
+          "title": "Hiệu hai bình phương",
+          "status": "planned"
+        },
+        {
+          "lesson": 6,
+          "id": "toan201-l08-b06",
+          "title": "Phân thức đại số",
+          "status": "planned"
+        },
+        {
+          "lesson": 7,
+          "id": "toan201-l08-b07",
+          "title": "Định lý Thalès",
+          "status": "planned"
+        },
+        {
+          "lesson": 8,
+          "id": "toan201-l08-b08",
+          "title": "Tam giác đồng dạng",
+          "status": "planned"
+        },
+        {
+          "lesson": 9,
+          "id": "toan201-l08-b09",
+          "title": "Hàm số bậc nhất",
+          "status": "planned"
+        },
+        {
+          "lesson": 10,
+          "id": "toan201-l08-b10",
+          "title": "Phương trình bậc nhất",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "existing": "bai_01",
+      "planned": [
+        {
+          "lesson": 2,
+          "id": "toan201-l09-b02",
+          "title": "Căn bậc hai",
+          "status": "planned"
+        },
+        {
+          "lesson": 3,
+          "id": "toan201-l09-b03",
+          "title": "Căn bậc ba",
+          "status": "planned"
+        },
+        {
+          "lesson": 4,
+          "id": "toan201-l09-b04",
+          "title": "Phương trình bậc hai",
+          "status": "planned"
+        },
+        {
+          "lesson": 5,
+          "id": "toan201-l09-b05",
+          "title": "Hệ thức Viète",
+          "status": "planned"
+        },
+        {
+          "lesson": 6,
+          "id": "toan201-l09-b06",
+          "title": "Hàm số y=ax²",
+          "status": "planned"
+        },
+        {
+          "lesson": 7,
+          "id": "toan201-l09-b07",
+          "title": "Tỉ số lượng giác góc nhọn",
+          "status": "planned"
+        },
+        {
+          "lesson": 8,
+          "id": "toan201-l09-b08",
+          "title": "Đường tròn",
+          "status": "planned"
+        },
+        {
+          "lesson": 9,
+          "id": "toan201-l09-b09",
+          "title": "Góc nội tiếp",
+          "status": "planned"
+        },
+        {
+          "lesson": 10,
+          "id": "toan201-l09-b10",
+          "title": "Tần số tương đối",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "existing": "bai_01",
+      "planned": [
+        {
+          "lesson": 2,
+          "id": "toan201-l10-b02",
+          "title": "Mệnh đề",
+          "status": "planned"
+        },
+        {
+          "lesson": 3,
+          "id": "toan201-l10-b03",
+          "title": "Tập hợp và phép toán",
+          "status": "planned"
+        },
+        {
+          "lesson": 4,
+          "id": "toan201-l10-b04",
+          "title": "Bất phương trình bậc nhất hai ẩn",
+          "status": "planned"
+        },
+        {
+          "lesson": 5,
+          "id": "toan201-l10-b05",
+          "title": "Vectơ",
+          "status": "planned"
+        },
+        {
+          "lesson": 6,
+          "id": "toan201-l10-b06",
+          "title": "Tích vô hướng",
+          "status": "planned"
+        },
+        {
+          "lesson": 7,
+          "id": "toan201-l10-b07",
+          "title": "Hệ thức lượng tam giác",
+          "status": "planned"
+        },
+        {
+          "lesson": 8,
+          "id": "toan201-l10-b08",
+          "title": "Phương trình đường thẳng",
+          "status": "planned"
+        },
+        {
+          "lesson": 9,
+          "id": "toan201-l10-b09",
+          "title": "Quy tắc đếm",
+          "status": "planned"
+        },
+        {
+          "lesson": 10,
+          "id": "toan201-l10-b10",
+          "title": "Xác suất cổ điển",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "existing": "bai_01",
+      "planned": [
+        {
+          "lesson": 2,
+          "id": "toan201-l11-b02",
+          "title": "Góc lượng giác",
+          "status": "planned"
+        },
+        {
+          "lesson": 3,
+          "id": "toan201-l11-b03",
+          "title": "Hàm số sin",
+          "status": "planned"
+        },
+        {
+          "lesson": 4,
+          "id": "toan201-l11-b04",
+          "title": "Phương trình lượng giác cơ bản",
+          "status": "planned"
+        },
+        {
+          "lesson": 5,
+          "id": "toan201-l11-b05",
+          "title": "Cấp số cộng",
+          "status": "planned"
+        },
+        {
+          "lesson": 6,
+          "id": "toan201-l11-b06",
+          "title": "Cấp số nhân",
+          "status": "planned"
+        },
+        {
+          "lesson": 7,
+          "id": "toan201-l11-b07",
+          "title": "Giới hạn dãy số",
+          "status": "planned"
+        },
+        {
+          "lesson": 8,
+          "id": "toan201-l11-b08",
+          "title": "Hàm số liên tục",
+          "status": "planned"
+        },
+        {
+          "lesson": 9,
+          "id": "toan201-l11-b09",
+          "title": "Hàm số mũ và logarit",
+          "status": "planned"
+        },
+        {
+          "lesson": 10,
+          "id": "toan201-l11-b10",
+          "title": "Đường thẳng vuông góc mặt phẳng",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "existing": "bai_01",
+      "planned": [
+        {
+          "lesson": 2,
+          "id": "toan201-l12-b02",
+          "title": "Tính đơn điệu",
+          "status": "planned"
+        },
+        {
+          "lesson": 3,
+          "id": "toan201-l12-b03",
+          "title": "Cực trị hàm số",
+          "status": "planned"
+        },
+        {
+          "lesson": 4,
+          "id": "toan201-l12-b04",
+          "title": "Tiệm cận",
+          "status": "planned"
+        },
+        {
+          "lesson": 5,
+          "id": "toan201-l12-b05",
+          "title": "Giá trị lớn nhất nhỏ nhất",
+          "status": "planned"
+        },
+        {
+          "lesson": 6,
+          "id": "toan201-l12-b06",
+          "title": "Nguyên hàm",
+          "status": "planned"
+        },
+        {
+          "lesson": 7,
+          "id": "toan201-l12-b07",
+          "title": "Tích phân xác định",
+          "status": "planned"
+        },
+        {
+          "lesson": 8,
+          "id": "toan201-l12-b08",
+          "title": "Diện tích hình phẳng",
+          "status": "planned"
+        },
+        {
+          "lesson": 9,
+          "id": "toan201-l12-b09",
+          "title": "Vectơ trong không gian",
+          "status": "planned"
+        },
+        {
+          "lesson": 10,
+          "id": "toan201-l12-b10",
+          "title": "Xác suất có điều kiện",
+          "status": "planned"
+        }
+      ]
+    }
+  ]
+}
